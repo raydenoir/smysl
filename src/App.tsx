@@ -77,9 +77,8 @@ export default function App() {
     toggleObject,
     clearSuggestion,
     openExample,
-    cancelAnalysis,
     busy,
-    setPrompt,
+    editPrompt,
   } = form;
   function selectLayer(id: string) {
     setSelected(id);
@@ -277,9 +276,8 @@ export default function App() {
       if (file.size > 300000) throw Error('Файл проекта слишком большой.');
       const data = JSON.parse(await file.text());
       if (!validateScene(data)) throw Error('Этот файл не похож на проект «Смысл».');
-      cancelAnalysis();
       commit(restoreScene(data));
-      setPrompt(data.prompt);
+      editPrompt(data.prompt);
       setSelected(null);
       notify('Проект открыт');
     } catch (e) {

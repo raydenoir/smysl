@@ -3,21 +3,20 @@ import type { useComposition } from '../useComposition';
 export function CompositionForm({ form }: { form: ReturnType<typeof useComposition> }) {
   const {
     mode,
-    setMode,
+    changeMode,
     prompt,
-    setPrompt,
+    editPrompt,
     objectNames,
-    setObjectNames,
+    editNames,
     namedObjects,
     picked,
     busy,
     error,
-    setError,
     interpretation,
     waitingApproval,
     generate,
     tryLexical,
-    compose,
+    acceptSuggestion,
     cancelAnalysis,
   } = form;
   return (
@@ -31,8 +30,7 @@ export function CompositionForm({ form }: { form: ReturnType<typeof useCompositi
           className={mode === 'idea' ? 'active' : ''}
           aria-pressed={mode === 'idea'}
           onClick={() => {
-            cancelAnalysis();
-            setMode('idea');
+            changeMode('idea');
           }}
         >
           По замыслу
@@ -41,8 +39,7 @@ export function CompositionForm({ form }: { form: ReturnType<typeof useCompositi
           className={mode === 'objects' ? 'active' : ''}
           aria-pressed={mode === 'objects'}
           onClick={() => {
-            cancelAnalysis();
-            setMode('objects');
+            changeMode('objects');
           }}
         >
           Из объектов
@@ -59,8 +56,7 @@ export function CompositionForm({ form }: { form: ReturnType<typeof useCompositi
             maxLength={200}
             value={prompt}
             onChange={(e) => {
-              cancelAnalysis();
-              setPrompt(e.target.value);
+              editPrompt(e.target.value);
             }}
             onKeyDown={(e) => {
               if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
@@ -84,8 +80,7 @@ export function CompositionForm({ form }: { form: ReturnType<typeof useCompositi
             aria-describedby={`names-note names-result${error ? ' compose-error' : ''}`}
             aria-invalid={!!error}
             onChange={(e) => {
-              setObjectNames(e.target.value);
-              setError('');
+              editNames(e.target.value);
             }}
             onKeyDown={(e) => {
               if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') generate();
@@ -153,21 +148,7 @@ export function CompositionForm({ form }: { form: ReturnType<typeof useCompositi
               ))}
             </ul>
             {waitingApproval && (
-              <button
-                className="accept-interpretation"
-                onClick={() => {
-                  try {
-                    compose(
-                      interpretation.matches.map((m) => m.key),
-                      undefined,
-                      interpretation,
-                    );
-                    setError('');
-                  } catch (e) {
-                    setError(e instanceof Error ? e.message : 'Не удалось собрать композицию.');
-                  }
-                }}
-              >
+              <button className="accept-interpretation" onClick={acceptSuggestion}>
                 Собрать с этими образами
               </button>
             )}
