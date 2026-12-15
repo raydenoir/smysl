@@ -21,4 +21,3 @@ jobs:
           npm run examples
           git diff --exit-code -- examples
           test -z "$(git ls-files --others --exclude-standard -- examples)"
-

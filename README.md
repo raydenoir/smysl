@@ -4,7 +4,7 @@
 
 ![Редактор «Смысл» с открытой иллюстрацией «Знания открывают двери»](docs/editor.png)
 
-[Открыть SVG](examples/education-album.svg) · [Проект для редактора](examples/education-album.json)
+[Открыть SVG](examples/education-album.svg) · [Проект для редактора](examples/education-album.json) · [Проверка подбора по смыслу](evaluation/README.md)
 
 ## Запуск
 
