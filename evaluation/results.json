@@ -1,0 +1,578 @@
+{
+  "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+  "metrics": {
+    "literal": {
+      "n": 6,
+      "lexical": {
+        "correct": 6,
+        "violations": 0
+      },
+      "editor": {
+        "correct": 6,
+        "violations": 0
+      }
+    },
+    "intent": {
+      "n": 12,
+      "lexical": {
+        "correct": 3,
+        "violations": 0
+      },
+      "editor": {
+        "correct": 5,
+        "violations": 0
+      }
+    },
+    "exclude": {
+      "n": 6,
+      "lexical": {
+        "correct": 6,
+        "violations": 0
+      },
+      "editor": {
+        "correct": 6,
+        "violations": 0
+      }
+    },
+    "absent": {
+      "n": 6,
+      "lexical": {
+        "correct": 5,
+        "violations": 0
+      },
+      "editor": {
+        "correct": 5,
+        "violations": 0
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "literal",
+      "prompt": "Книга на тёмном фоне",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "book"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "book"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "literal",
+      "prompt": "Нарисуй телефон рядом с блокнотом",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "phone"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "phone"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "literal",
+      "prompt": "Нужны большие наушники для студии",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "headphones"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "headphones"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "literal",
+      "prompt": "Покажи пазлы в центре кадра",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "puzzle"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "puzzle"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "literal",
+      "prompt": "Пусть главный объект будет кошелёк",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "wallet"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "wallet"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "literal",
+      "prompt": "Папка на рабочем столе",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "folder"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "folder"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Вечер в библиотеке перед экзаменом",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Слушаю новый альбом в метро",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [
+          "headphones"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "headphones"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Хочу созвониться с родителями из другой страны",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Каждый участник вносит свою часть в общее дело",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [
+          "folder"
+        ],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "puzzle",
+          "lamp",
+          "phone"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Озари рабочий стол, уже стемнело",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Сюрприз маме из оранжереи",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Договор готов к подписанию",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [
+          "pen"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Всё по полочкам в архиве",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Последняя мелочь в кармане",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "coin"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Как растут проценты по вкладу",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "coin",
+          "wallet"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Пишу открытку от руки",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "intent",
+      "prompt": "Озарение пришло в полночь",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [
+          "lamp"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "lamp"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "exclude",
+      "prompt": "Лампа без книги",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "lamp"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "lamp"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "exclude",
+      "prompt": "Только цветы, без телефона",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "flowers"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "flowers"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "exclude",
+      "prompt": "Монета без кошелька",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "coin"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "coin"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "exclude",
+      "prompt": "Ручка без папки",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "pen"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "pen"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "exclude",
+      "prompt": "Музыка без телефона",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [
+          "headphones"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "headphones",
+          "flowers"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "exclude",
+      "prompt": "Не добавляй лампу, нужна книга",
+      "usedEncoder": false,
+      "lexical": {
+        "keys": [
+          "book"
+        ],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "book"
+        ],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "absent",
+      "prompt": "Нарисуй красный автобус",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "absent",
+      "prompt": "Северный олень на снегу",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "absent",
+      "prompt": "Свежий круассан крупным планом",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [
+          "pen"
+        ],
+        "correct": false,
+        "violation": false
+      },
+      "editor": {
+        "keys": [
+          "lamp",
+          "pen",
+          "puzzle"
+        ],
+        "correct": false,
+        "violation": false
+      }
+    },
+    {
+      "group": "absent",
+      "prompt": "Зелёный воздушный шар над морем",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "absent",
+      "prompt": "Три глиняные чашки",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      }
+    },
+    {
+      "group": "absent",
+      "prompt": "Спутник на орбите Земли",
+      "usedEncoder": true,
+      "lexical": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      },
+      "editor": {
+        "keys": [],
+        "correct": true,
+        "violation": false
+      }
+    }
+  ]
+}
