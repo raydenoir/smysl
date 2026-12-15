@@ -79,7 +79,7 @@ export function useComposition(
     notify('Открыли готовую композицию. Можно изменить её или отменить сборку.');
     revealCanvas();
   }
-  function compose(keys: string[], title?: string, analysis?: Interpretation) {
+  function compose(keys: string[], analysis?: Interpretation) {
     const source = sceneRef.current;
     const choices = keys.map((key, index) => ({
       key,
@@ -91,14 +91,13 @@ export function useComposition(
     choices.sort((a, b) => Number(b.role === 'background') - Number(a.role === 'background'));
     const layers = arrangeChoices(choices, source.layout, 0, source);
     const name =
-      title ??
-      (mode === 'objects'
+      mode === 'objects'
         ? keys.map((key) => OBJECTS.find((o) => o.key === key)!.name).join(', ')
-        : prompt.trim() || 'Новая композиция');
+        : prompt.trim() || 'Новая композиция';
     commit({
       ...source,
       title: name,
-      prompt: title ?? (mode === 'objects' ? objectNames : prompt),
+      prompt: mode === 'objects' ? objectNames : prompt,
       layers,
     });
     clearSelection();
@@ -128,30 +127,30 @@ export function useComposition(
     setWaitingApproval(true);
     setError('');
   }
-  async function generate(keysOverride?: string[], titleOverride?: string) {
+  async function generate() {
     if (busy) return;
     setError('');
     setWaitingApproval(false);
-    if (keysOverride || mode === 'objects') {
-      if (!keysOverride && namedObjects.unknown.length) {
+    if (mode === 'objects') {
+      if (namedObjects.unknown.length) {
         setError(
           `Не найдены: ${namedObjects.unknown.join(', ')}. Исправьте названия или замените их объектами из библиотеки. Холст пока не изменён.`,
         );
         return;
       }
-      if (!keysOverride && namedObjects.tooMany) {
+      if (namedObjects.tooMany) {
         setError(
           'Для новой композиции укажите до 6 объектов. Остальные можно добавить на холст по одному.',
         );
         return;
       }
-      const keys = keysOverride ?? picked;
+      const keys = picked;
       if (!keys.length) {
         setError('Введите хотя бы одно название или выберите объект в библиотеке.');
         return;
       }
       try {
-        compose(keys, titleOverride);
+        compose(keys);
         setInterpretation(null);
       } catch (e) {
         setError(e instanceof Error ? e.message : 'Не удалось собрать композицию.');
@@ -191,7 +190,6 @@ export function useComposition(
       } else
         compose(
           result.matches.map((m) => m.key),
-          undefined,
           result,
         );
     } catch (e) {
@@ -218,17 +216,45 @@ export function useComposition(
     [],
   );
 
+  function acceptSuggestion() {
+    if (!interpretation || !waitingApproval) return;
+    try {
+      compose(
+        interpretation.matches.map((m) => m.key),
+        interpretation,
+      );
+      setError('');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Не удалось собрать композицию.');
+    }
+  }
+
+  function editPrompt(text: string) {
+    cancelAnalysis();
+    setPrompt(text);
+  }
+
+  function changeMode(next: typeof mode) {
+    cancelAnalysis();
+    setMode(next);
+  }
+
+  function editNames(text: string) {
+    setError('');
+    setObjectNames(text);
+  }
+
   function clearSuggestion() {
     setInterpretation(null);
     setWaitingApproval(false);
   }
   return {
     mode,
-    setMode,
+    changeMode,
     prompt,
-    setPrompt,
+    editPrompt,
     objectNames,
-    setObjectNames,
+    editNames,
     namedObjects,
     picked,
     isPicked,
@@ -236,13 +262,12 @@ export function useComposition(
     setLibraryRole,
     busy,
     error,
-    setError,
     interpretation,
     waitingApproval,
     generate,
     tryLexical,
     openExample,
-    compose,
+    acceptSuggestion,
     cancelAnalysis,
     toggleObject,
     clearSuggestion,
