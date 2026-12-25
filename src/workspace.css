@@ -7,7 +7,7 @@
 
 .workspace {
   height: calc(100dvh - 208px);
-  min-height: 0;
+  min-height: 478px;
   grid-template-columns: 280px minmax(0, 1fr) 264px;
   margin: 0 24px;
 }
@@ -34,16 +34,39 @@
 .object-card:not(.picked):hover, .object-card:not(.picked):focus-visible { background: #f5f1fc; border-color: #b7a7da; }
 .object-card:hover .object-add { background: #68568d; color: white!important; }
 .canvas-panel .artboard { box-shadow: 0 2px 4px #302b1c0c, 0 8px 26px #302b1c12; }
-.create-panel .library-heading { margin: 15px 0 9px; flex-shrink: 0; }
+.create-panel .library-heading { margin: 8px 0 7px; flex-shrink: 0; gap: 4px; }
+.library-heading h3 { display: flex; align-items: center; flex-wrap: wrap; row-gap: 4px; }
+.library-category { position: relative; flex: none; }
+.library-category select {
+  display: block;
+  appearance: none;
+  padding: 5px 22px 5px 8px;
+  min-height: 28px;
+  color: #5b4976;
+  background: #f5f1fb;
+  border: 1px solid #e8e1f3;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.library-category select:hover { border-color: #b7a7da; }
+.library-category svg { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); pointer-events: none; color: #68548c; }
 .create-panel .search-box { margin-bottom: 9px; flex-shrink: 0; }
+.create-panel .search-box button { margin: -5px; width: 25px; height: 25px; align-items: center; justify-content: center; color: #585b50; }
 .library-roles { display: flex; gap: 4px; padding: 3px; margin-bottom: 8px; background: #f0eee8; border-radius: 6px; flex-shrink: 0; }
-.library-roles button { flex: 1; padding: 6px; font-size: 11px; border-radius: 4px; color: #73766c; }
+.library-roles button { flex: 1; padding: 6px; font-size: 11px; border-radius: 4px; color: #585b50; }
 .library-roles button[aria-pressed="true"] { background: #fffefa; color: #514165; box-shadow: 0 1px 3px #302b1c0c; }
 .composition-fit { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 12px; font-size: 12px; }
 .composition-fit > span { display: flex; align-items: center; gap: 4px; }
 .create-panel .object-grid { flex: 1; min-height: 0; max-height: none; align-content: start; grid-auto-rows: minmax(92px, max-content); }
-.create-panel .object-card { min-height: 92px; display: grid; grid-template-rows: 52px auto; align-content: start; gap: 5px; padding: 8px; }
-.create-panel .object-card > span:not(.object-add) { padding-right: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+.create-panel .object-card { min-height: 92px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 52px auto; align-content: start; gap: 5px; padding: 8px 4px; text-align: center; }
+.create-panel .object-card > span:not(.object-add) { line-height: 1.4; overflow-wrap: anywhere; }
+.object-card .object-add { top: 4px; right: 4px; bottom: auto; opacity: 0; }
+.object-card:is(.picked, :focus-visible, :hover) .object-add { display: grid; opacity: 1; }
+.object-card:focus-visible { outline-offset: -2px; }
+.object-grid .empty-search { grid-column: 1 / -1; color: #585b50; font-size: 12px; }
+.empty-search button { color: #594474; padding: 6px; }
 .create-panel .object-image { height: 52px; min-width: 0; margin: 0; }
 .create-panel .object-image img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
 .build-note { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 8px 0 0; color: #6e7366; font-size: 10px; }
@@ -63,7 +86,11 @@
 .artboard-label { margin-bottom: 10px; }
 .artboard-slot { display: grid; place-items: center; width: 100%; min-width: 0; min-height: 0; overflow: hidden; }
 .canvas-panel .artboard { max-height: none; align-self: auto; aspect-ratio: auto; }
-.canvas-caption { margin-top: 9px; }
+.canvas-caption { margin-top: 9px; color: #626758; font-size: 11px; }
+.create-panel .inline-error, .help-modal .help-note { font-size: 12px; }
+.create-panel .inline-error { color: #83462e; }
+.help-modal .help-note { color: #626758; }
+.help-modal .help-note button { color: #594474; }
 .canvas-bottom { min-height: 46px; padding: 8px 14px; }
 
 .workspace .settings-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 0; padding: 0; overflow: hidden; }
@@ -161,7 +188,8 @@
   .workspace .create-panel, .workspace .settings-panel { display: none; order: 1; height: 460px; border: 0; border-top: 1px solid var(--line); }
   .workspace .create-panel.mobile-visible { display: flex; }
   .workspace .settings-panel.mobile-visible { display: grid; }
-  .create-panel .object-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .create-panel .object-grid { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); }
+  .library-category select, .library-roles button { font-size: 12px; min-height: 36px; }
   .examples-section { padding: 20px 18px 28px; }
 }
 /* Keep the primary action and the format controls within the workspace. */
@@ -225,7 +253,6 @@
 }
 
 @media (max-width: 480px) {
-  .create-panel .object-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .canvas-bottom { gap: 4px; padding-inline: 8px; }
   .canvas-bottom .layout-picker { flex: 1 1 150px; min-width: 0; }
   .layout-picker select { max-width: 100%; }

@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, Download, Grid2X2, Layers, Lightbulb, LoaderCircle, Minus, MousePointer2, Scan, Plus, Redo2, Search, SlidersHorizontal, Sparkles, Trash2, Undo2, Upload, X } from 'lucide-react';
-import { adaptScene, arrangeChoices, exampleScene, EXAMPLES, EXAMPLE_FORMATS, SAVINGS_EXAMPLE, matchesSavingsExample, fitScene, insertLayer, placeNewLayer, matchObjects, searchLibrary, migrateSceneScale, newScene, OBJECTS, PALETTES, parseObjectNames, parsePalette, scaleScene, uid, validateScene, type Detail, type Layer, type Layout, type Scene, type Role } from './model';
+import { ArrowDown, ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, Download, Layers, Lightbulb, LoaderCircle, Minus, MousePointer2, Scan, Plus, Redo2, SlidersHorizontal, Sparkles, Trash2, Undo2, Upload, X } from 'lucide-react';
+import { adaptScene, arrangeChoices, exampleScene, EXAMPLES, EXAMPLE_FORMATS, SAVINGS_EXAMPLE, matchesSavingsExample, fitScene, insertLayer, placeNewLayer, matchObjects, migrateSceneScale, newScene, OBJECTS, PALETTES, parseObjectNames, parsePalette, scaleScene, uid, validateScene, type Detail, type Layer, type Layout, type Scene, type Role } from './model';
 import { MAX_SCENE_SCALE, MIN_SCENE_SCALE } from './layout';
 import { artwork, download, exportSVG, geometry } from './svg';
 import { assetReady, getAssetURL, loadAsset } from './assets';
@@ -12,6 +12,8 @@ import { Dialog } from './components/Dialog';
 import { Artboard } from './components/Artboard';
 import { Hint } from './components/Hint';
 import { InterpretationPanel, type Proposal } from './components/InterpretationPanel';
+import { ObjectLibrary } from './components/ObjectLibrary';
+import { SelectionFeedback, type Selection } from './components/SelectionFeedback';
 import { interpretIdea, type Interpretation } from './interpret';
 
 const STORAGE='ochen-studio-v2';
@@ -59,7 +61,6 @@ export default function App() {
   const [selected,setSelected]=useState<string|null>(null);
   const [mode,setMode]=useState<'idea'|'objects'>('idea');
   const [prompt,setPrompt]=useState(scene.prompt);
-  const [query,setQuery]=useState('');
   const [libraryRole,setLibraryRole]=useState<Role>('main');
   const [objectNames,setObjectNames]=useState('Книга, лампа, ручка');
   const namedObjects=parseObjectNames(objectNames);
@@ -70,7 +71,8 @@ export default function App() {
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
   const [interpretation,setInterpretation]=useState<Proposal|null>(null);
-  const [previewFirst,setPreviewFirst]=useState(false);
+  const [selection,setSelection]=useState<Selection|null>(null);
+  const [previewFirst,setPreviewFirst]=useState(true);
   const [waitingApproval,setWaitingApproval]=useState(false);
   const analysisRequest=useRef<AbortController|null>(null);
   const editVersion=useRef(0);
@@ -78,6 +80,7 @@ export default function App() {
   const [mobilePanel,setMobilePanel]=useState<'create'|'settings'>('create');
   const [showHelp,setShowHelp]=useState(false);
   const [customPalettes,setCustomPalettes]=useState<typeof PALETTES>([]);
+  const createScroll = useRef<HTMLDivElement>(null);
   const svgRef=useRef<SVGSVGElement>(null);
   const sceneRef=useRef(scene);sceneRef.current=scene;
   const drag=useRef<{id:string;pointerId:number;startX:number;startY:number;x:number;y:number;before:Scene;moved:boolean}|null>(null);
@@ -138,11 +141,13 @@ export default function App() {
   }
   function undo() {
     if(!past.length)return;
+    if (!selection?.applied || selection.applied === scene) setSelection(null);
     editVersion.current++;setInterpretation(null);setWaitingApproval(false);
     const previous=past[past.length-1];setFuture(f=>[sceneRef.current,...f]);setPast(p=>p.slice(0,-1));setScene(previous);setSelected(null);
   }
   function redo() {
     if(!future.length)return;
+    if (!selection?.applied) setSelection(null);
     editVersion.current++;setInterpretation(null);setWaitingApproval(false);
     setPast(p=>[...p,sceneRef.current]);setScene(future[0]);setFuture(f=>f.slice(1));setSelected(null);
   }
@@ -171,6 +176,7 @@ export default function App() {
   }
   function cancelAnalysis() {
     analysisRequest.current?.abort();analysisRequest.current=null;
+    setSelection(null);
     setBusy(false);setInterpretation(null);setWaitingApproval(false);setError('');
   }
   function toggleObject(key:typeof OBJECTS[number]['key']) {
@@ -196,7 +202,9 @@ export default function App() {
     choices.sort((a,b)=>Number(b.role==='background')-Number(a.role==='background'));
     const layers=arrangeChoices(choices,source.layout,0,source);
     const name=title??(mode==='objects'?keys.map(key=>OBJECTS.find(o=>o.key===key)!.name).join(', '):prompt.trim()||'Новая композиция');
-    commit({...source,title:name,prompt:title??(mode==='objects'?objectNames:prompt),layers});
+    const next = {...source,title:name,prompt:title??(mode==='objects'?objectNames:prompt),layers};
+    commit(next);
+    setSelection(original => analysis && analysis.source !== 'preset' && original ? { ...original, applied: next } : null);
     setInterpretation(analysis ?? null);
     setSelected(null);setWaitingApproval(false);notify('Композиция готова. Можно подвигать объекты и добавить свои штрихи.');
     revealCanvas();
@@ -212,12 +220,14 @@ export default function App() {
   }
   function useLexical() {
     const matches=matchObjects(prompt).slice(0,6);
-    if(!matches.length){setError('По знакомым словам тоже ничего не нашлось. Укажите названия объектов или попробуйте другой замысел.');return;}
     const result:Interpretation={source:'lexical',confidence:'tentative',matches:matches.map(m=>({...m,reason:'Совпадение со знакомыми словами и ассоциациями.',supporting:false}))};
+    setSelection({ prompt, result, applied: null });
+    if(!matches.length){setError('По знакомым словам совпадений нет. Попробуйте выбрать тему в библиотеке или назвать нужные предметы.');return;}
     setInterpretation(result);setWaitingApproval(true);setError('');
   }
   async function generate(keysOverride?:string[],titleOverride?:string) {
     if(busy || waitingApproval)return;
+    setSelection(null);
     setError('');setWaitingApproval(false);
     if(keysOverride||mode==='objects') {
       if(!keysOverride&&namedObjects.unknown.length){setError(`Не найдены: ${namedObjects.unknown.join(', ')}. Исправьте названия или замените их объектами из библиотеки. Холст пока не изменён.`);return;}
@@ -251,20 +261,26 @@ export default function App() {
     try {
       const result=await interpretIdea(prompt,request.signal);
       if(analysisRequest.current!==request)return;
-      if(!result.matches.length){setError('В этой библиотеке не нашлось уверенного образа для замысла. Попробуйте уточнить мысль или укажите названия объектов. Холст сохранён.');return;}
+      setSelection({ prompt, result, applied: null });
+      if(!result.matches.length){setError('Пока не удалось подобрать образы. Попробуйте назвать хотя бы один предмет или выбрать тему в библиотеке. Холст сохранён.');return;}
       if(previewFirst||result.confidence==='tentative'||version!==editVersion.current){
         setInterpretation(result);
         setWaitingApproval(true);
         if(version!==editVersion.current)setError('Пока шёл подбор, вы изменили холст. Посмотрите предложенные образы и решите, собирать ли новую сцену.');
       } else compose(result.matches.map(m=>m.key),undefined,result);
     } catch(e) {
-      if(analysisRequest.current===request)setError(request.signal.aborted?'Подбор занял слишком много времени. Холст сохранён; можно повторить попытку.':e instanceof Error?e.message:'Не удалось подобрать образы. Холст сохранён.');
+      if(analysisRequest.current===request)setError(request.signal.aborted?'Подбор занял слишком много времени. Холст сохранён. Можно повторить попытку.':e instanceof Error?e.message:'Не удалось подобрать образы. Холст сохранён.');
     } finally {
       clearTimeout(timeout);
       if(analysisRequest.current===request){analysisRequest.current=null;setBusy(false);}
     }
   }
   useEffect(()=>()=>{analysisRequest.current?.abort();},[]);
+  useEffect(() => {
+    if (!error || waitingApproval) return;
+    const panel = createScroll.current;
+    if (panel && panel.scrollHeight > panel.clientHeight) panel.scrollTop = panel.scrollHeight;
+  }, [error, waitingApproval]);
   useEffect(()=>{
     setSaveStatus('Сохраняю…');
     const t=setTimeout(()=>{
@@ -276,7 +292,7 @@ export default function App() {
   useEffect(()=>{
     const handler=(e:KeyboardEvent)=>{
       if (showHelp || e.defaultPrevented || e.isComposing) return;
-      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable], .palette-options, .palette-picker[aria-expanded=true], .idea-review')) return;
+      if (e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable], [role="dialog"], .palette-options, .palette-picker[aria-expanded=true], .idea-review')) return;
       if(e.key==='Escape'){setSelected(null);setShowHelp(false);}
       const command = (e.ctrlKey || e.metaKey) && !e.altKey;
       const key = e.key.toLowerCase();
@@ -323,7 +339,6 @@ export default function App() {
   async function importProject(file?:File) {
     if(!file)return;try{if(file.size>300000)throw Error('Файл проекта слишком большой.');const data=JSON.parse(await file.text());if(!validateScene(data))throw Error('Этот файл не похож на проект «Смысл».');cancelAnalysis();commit(restoreScene(data));setPrompt(data.prompt);setSelected(null);notify('Проект открыт');}catch(e){notify(e instanceof SyntaxError?'Файл проекта должен быть в формате JSON.':e instanceof Error?e.message:'Не удалось открыть проект');}
   }
-  const filtered = useMemo(() => searchLibrary(query), [query]);
   const formats=[{name:'Альбом',w:1200,h:800,label:'3:2'},{name:'Квадрат',w:1000,h:1000,label:'1:1'},{name:'Обложка',w:1200,h:630,label:'1.91:1'},{name:'Портрет',w:800,h:1200,label:'2:3'},{name:'История',w:900,h:1600,label:'9:16'}];
   const canvasBackground = !scene.background ? 'transparent' : scene.backgroundTexture ? backgroundPattern(scene) : 'plain';
   const backgroundSettings = useMemo(() => ({
@@ -345,8 +360,12 @@ export default function App() {
     <nav className="mobile-tabs" aria-label="Панели редактора"><button className={mobilePanel==='create'?'active':''} aria-pressed={mobilePanel==='create'} aria-controls="create-panel" onClick={()=>openMobilePanel('create')}>Идея и объекты</button><button className={mobilePanel==='settings'?'active':''} aria-pressed={mobilePanel==='settings'} aria-controls="settings-panel" onClick={()=>openMobilePanel('settings')}>Настройки и экспорт</button></nav>
     <main className="workspace">
       <aside id="create-panel" className={`create-panel ${mobilePanel==='create'?'mobile-visible':''}`}>
-        <div className="create-scroll"><div className="panel-heading"><h2>С чего начнём?</h2><Lightbulb size={17}/></div>
-        <div className="segmented" aria-label="Способ создания"><button className={mode==='idea'?'active':''} aria-pressed={mode==='idea'} onClick={()=>{cancelAnalysis();setMode('idea');}}>По замыслу</button><button className={mode==='objects'?'active':''} aria-pressed={mode==='objects'} onClick={()=>{cancelAnalysis();setMode('objects');}}>Из объектов</button></div>
+        <div ref={createScroll} className="create-scroll"><div className="panel-heading"><h2>С чего начнём?</h2><Lightbulb size={17}/></div>
+        <div className="segmented" role="group" aria-label="Способ создания">
+          {([['idea', 'По замыслу'], ['objects', 'Из объектов']] as const).map(([value, name]) =>
+            <button key={value} className={mode === value ? 'active' : ''} aria-pressed={mode === value}
+              onClick={() => { if (mode !== value) { cancelAnalysis(); setMode(value); } }}>{name}</button>)}
+        </div>
         {mode==='idea'?<>
           <label className="field-label" htmlFor="idea">О чём ваша иллюстрация?</label>
           <textarea id="idea" aria-describedby={error?'compose-error':undefined} maxLength={200} value={prompt}
@@ -371,16 +390,13 @@ export default function App() {
           onAccept={waitingApproval ? acceptProposal : undefined}
           onCancel={()=>{cancelAnalysis();document.getElementById('idea')?.focus();}}
         />}
-        {mode==='idea'&&error&&!busy&&!waitingApproval&&<button className="lexical-button" onClick={useLexical}>Подобрать по знакомым словам</button>}
-        </div><div className="library-panel"><div className="library-heading">
-          <h3>Библиотека объектов <span aria-live="polite">{query.trim() ? `${filtered.length} из ` : ''}{OBJECTS.length}</span></h3>
-          <Grid2X2 aria-hidden="true" size={15}/>
+        {mode === 'idea' && prompt.trim() && error && !busy && !waitingApproval && selection?.result.source !== 'lexical' &&
+          <button className="lexical-button" onClick={useLexical}>Подобрать по знакомым словам</button>}
+        {selection && !selection.applied && <SelectionFeedback selection={selection} layers={scene.layers}/>}
         </div>
-        <label className="search-box"><Search size={15}/><input aria-label="Найти объект" maxLength={200} value={query} onChange={e=>setQuery(e.target.value)} placeholder="Название или тема"/>{query&&<button aria-label="Очистить поиск" onClick={()=>setQuery('')}><X size={13}/></button>}</label>
-        <div className="library-roles" aria-label="Виды объектов">{([['main','Главные'],['background','Фоновые']] as const).map(([role,label])=><button key={role} aria-pressed={libraryRole===role} onClick={()=>setLibraryRole(role)}>{label}</button>)}</div>
-        <div className="object-grid">{filtered.map(o=><button key={o.key} className={`object-card ${mode==='objects'&&isPicked(o.key)?'picked':''}`} onClick={()=>mode==='objects'?toggleObject(o.key):add(o.key)} title={mode==='objects'?'Изменить список названий':'Добавить на холст'} aria-label={`${mode==='objects'?'Выбрать':'Добавить'} ${o.name}${libraryRole==='background'?' — фоновый':''}`} aria-pressed={mode==='objects'?isPicked(o.key):undefined}><div className="object-image"><Thumb objectKey={o.key} detail={scene.detail} role={libraryRole} palette={scene.palette}/></div><span>{o.name}</span><span className="object-add">{mode==='objects'&&isPicked(o.key)?<Check size={12}/>:<Plus size={12}/>}</span></button>)}</div>
-        {!filtered.length&&<p className="empty-search">Такого объекта пока нет.<button onClick={()=>setQuery('')}>Показать все объекты</button></p>}
-        </div>
+        <ObjectLibrary mode={mode} role={libraryRole} onRoleChange={setLibraryRole}
+          isPicked={isPicked} onChoose={mode === 'objects' ? toggleObject : add}
+          thumbnail={key => <Thumb objectKey={key} detail={scene.detail} role={libraryRole} palette={scene.palette}/>}/>
       </aside>
       <section id="illustration-editor" className="canvas-panel" aria-label="Редактор иллюстрации">
         <div className="canvas-toolbar"><div className="project-label"><span className="project-dot"/><span>{scene.title}</span></div><div className="history-buttons"><button aria-label="Отменить действие" title="Отменить · Ctrl+Z" disabled={!past.length} onClick={undo}><Undo2 size={17}/></button><button aria-label="Повторить действие" title="Повторить · Ctrl+Shift+Z" disabled={!future.length} onClick={redo}><Redo2 size={17}/></button><span/><button aria-label="Снять выделение" title="Снять выделение · Esc" onClick={()=>setSelected(null)}><Scan size={16}/></button></div></div>
@@ -399,7 +415,10 @@ export default function App() {
             {!assets.ready&&<div className={`asset-state ${hasArtwork ? 'asset-state-partial' : ''}`} role={assets.error?'alert':'status'}>{assets.error?<><p>{assets.error}</p><button onClick={assets.retry}>Повторить загрузку</button></>:<><LoaderCircle className="spin" size={24}/><p>Загружаем векторные объекты…</p></>}</div>}
             {!scene.layers.length&&<div className="empty-canvas"><Sparkles size={32}/><h3>Здесь появится ваша идея</h3><p>Опишите замысел или добавьте объект из библиотеки.</p></div>}
           </Artboard>
-          <div className="canvas-caption"><span><MousePointer2 size={13}/>{selected?'Перетаскивайте объект или откройте настройки':'Нажмите на объект, чтобы настроить его'}</span></div>
+          <div className="canvas-caption">
+            <span><MousePointer2 size={13}/>{selected?'Перетаскивайте объект или откройте настройки':'Нажмите на объект, чтобы настроить его'}</span>
+            {selection?.applied && <SelectionFeedback selection={selection} layers={scene.layers}/>}
+          </div>
         </div>
         <div className="canvas-bottom">
           <label className="layout-picker" htmlFor="layout">Раскладка<select id="layout" value={layout} onChange={e=>adapt({layout:e.target.value as Layout})}>
@@ -447,7 +466,20 @@ export default function App() {
     <section className="examples-section"><div className="examples-heading"><div><span className="eyebrow">НЕМНОГО ВДОХНОВЕНИЯ</span><h2>А если начать вот так?</h2></div><span>Готовые замыслы, которые можно сделать своими <ArrowDown size={14}/></span></div><div className="idea-grid" style={ideaGridStyle}>{EXAMPLES.map((example,i)=><IdeaCard key={example.title} index={i} disabled={busy} onChoose={openExample}/>)}</div></section>
     <footer><span className="footer-brand">смысл.</span><span>Мастерская сохраняет геометрию исходных объектов.</span><button onClick={()=>setShowHelp(true)}>О мастерской <ArrowUpRight size={12}/></button></footer>
     {toast&&<div className="toast" role="status"><Check size={15}/>{toast}<button onClick={()=>setToast('')} aria-label="Закрыть уведомление"><X size={14}/></button></div>}
-    {showHelp&&<Dialog titleId="help-title" onClose={()=>setShowHelp(false)}><button className="modal-close" aria-label="Закрыть справку" onClick={()=>setShowHelp(false)}><X size={20}/></button><Sparkles size={30}/><h2 id="help-title">Как устроена мастерская</h2><p>Опишите идею или выберите знакомые объекты. Мастерская предложит композицию, а вы добавите последние штрихи.</p><ol><li>Напишите, например, «Учёба в своём темпе, будильник на фоне, без ручки».</li><li>Чтобы проверить выбор, отметьте «Уточнить перед сборкой». Можно убрать лишнее и выбрать главные и фоновые объекты.</li><li>Соберите композицию, поправьте расположение и цвета. Скачайте SVG или сохраните проект.</li></ol><p className="help-note">Сервис сопоставляет замысел с образами библиотеки. При слабой связи мастерская предложит проверить трактовку или уточнить запрос. Сложные метафоры могут остаться нераспознанными. Мастерская собирает сцену из 13 готовых векторных объектов.</p><p className="help-note">Для своей палитры загрузите JSON с полями name, background и objects. В каждом массиве — 4 цвета #RRGGBB. <button onClick={()=>download(JSON.stringify(PALETTES[0],null,2),'palette-example.json','application/json')}>Скачать образец</button></p><div className="shortcuts"><span>Ctrl Z — отменить</span><span>Ctrl D — копия</span><span>Delete — удалить</span><span>Стрелки — сдвинуть</span></div></Dialog>}
+    {showHelp && <Dialog titleId="help-title" onClose={() => setShowHelp(false)}>
+      <button className="modal-close" aria-label="Закрыть справку" onClick={() => setShowHelp(false)}><X size={20}/></button>
+      <Sparkles size={30}/>
+      <h2 id="help-title">Как устроена мастерская</h2>
+      <p>В библиотеке {OBJECTS.length} готовых векторных объектов. Начните с замысла или составьте свой список.</p>
+      <ol>
+        <li>Опишите идею, например «Учёба в своём темпе, будильник на фоне, без ручки». По умолчанию можно проверить состав и роли перед сборкой. Если снять флажок «Уточнить перед сборкой», уверенные варианты будут собираться сразу.</li>
+        <li>Если предметы уже известны, выберите «Из объектов». Введите названия через запятую или добавьте их из библиотеки. В режиме «По замыслу» нажатие на карточку сразу добавит объект на холст.</li>
+        <li>Поправьте расположение и цвета. Скачайте SVG или сохраните проект.</li>
+      </ol>
+      <p className="help-note">Сложную метафору мастерская может понять иначе. Если связь с предметами слабая, вы сможете проверить подбор или уточнить замысел. Через «Оценить подбор» можно сохранить отдельный JSON с запросом, предложением и своим вариантом. Оценка никуда не отправляется.</p>
+      <p className="help-note">Для своей палитры загрузите JSON с полями name, background и objects. В каждом массиве — 4 цвета #RRGGBB. <button onClick={()=>download(JSON.stringify(PALETTES[0],null,2),'palette-example.json','application/json')}>Скачать образец</button></p>
+      <div className="shortcuts"><span>Ctrl Z — отменить</span><span>Ctrl D — копия</span><span>Delete — удалить</span><span>Стрелки — сдвинуть</span></div>
+    </Dialog>}
     <input ref={paletteInput} type="file" accept=".json,application/json" hidden onChange={e=>{void importPalette(e.target.files?.[0]);e.target.value='';}}/><input ref={projectInput} type="file" accept=".json,application/json" hidden onChange={e=>{void importProject(e.target.files?.[0]);e.target.value='';}}/>
   </div>;
 }
