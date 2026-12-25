@@ -37,6 +37,7 @@
     "cpu:check": "node scripts/cpu/evaluate.mjs --check && node scripts/cpu/evaluate.mjs --check --challenge",
     "cpu:report": "node scripts/cpu/evaluate.mjs --replay && node scripts/cpu/evaluate.mjs --replay --challenge && node scripts/cpu/report.mjs && node scripts/cpu/report.mjs .cache/cpu/challenge-results.json .cache/cpu/challenge.html",
     "sets:audit": "node scripts/sets/audit.mjs",
+    "sets:diagnose": "node scripts/sets/diagnose.mjs --check",
     "sets:train": "node scripts/sets/train.mjs && node scripts/sets/develop.mjs",
     "sets:verify-training": "node scripts/sets/verify-training.mjs",
     "sets:report": "node scripts/sets/evaluate.mjs --replay && node scripts/sets/evaluate.mjs --replay --stress && node scripts/sets/report.mjs",

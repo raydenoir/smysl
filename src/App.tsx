@@ -386,6 +386,7 @@ export default function App() {
         {busy&&<div className="analysis-progress" role="status"><p>Ищем связь между вашим замыслом и образами библиотеки. </p><button onClick={cancelAnalysis}>Отменить подбор</button></div>}
         {mode==='idea' && interpretation && <InterpretationPanel
           result={interpretation}
+          prompt={selection?.prompt ?? prompt}
           thumbnail={match=><Thumb objectKey={match.key} detail={scene.detail} role={match.role} palette={scene.palette}/>}
           onAccept={waitingApproval ? acceptProposal : undefined}
           onCancel={()=>{cancelAnalysis();document.getElementById('idea')?.focus();}}

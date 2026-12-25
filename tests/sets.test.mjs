@@ -6,6 +6,7 @@ import { createSets, decide, logit } from '../server/sets/predict.mjs';
 import { fragments, parse, proposals, terms } from '../server/sets/features.mjs';
 import { dimension } from '../server/cpu/encode.mjs';
 import { describe } from '../server/learning/features.mjs';
+import { alternatives, createEditorProvider } from '../server/editor-provider.mjs';
 
 const model=read('server/sets/model.json');
 const config=read('server/sets/selection.json').config;
@@ -65,4 +66,32 @@ test('listwise scoring adds tree contributions using float32 split boundaries',(
   const model={trees:[[[0,.5,1,2],[-1],[.5]],[[.25]]]};
   assert.equal(logit(model,[.5+1e-10]),-.75);
   assert.equal(logit(model,[.51]),.75);
+});
+
+test('alternatives respect exclusions and do not duplicate the original in another order',()=>{
+  const text='Хочу читать книгу за кофе, без телефона';
+  const input=parse(text,describe(text),gru);
+  const first={matches:[{key:'book'},{key:'cup'}]};
+  const proposals=[['cup','book'],['phone','book'],['book','lamp']].map(keys=>({keys}));
+  const options=alternatives(input,first,proposals);
+  assert.deepEqual(options.map(x=>x.matches.map(m=>m.key)),[['book','lamp']]);
+  assert.equal(options[0].method,'sets-v6');
+  assert.deepEqual(alternatives(input,{matches:[]},proposals),[]);
+});
+
+test('asking for choices leaves the original proposal intact and coalesces simultaneous requests',async()=>{
+  let calls=0;
+  const engine=createEditorProvider({},async xs=>{calls++;return fake(xs);});
+  const exact='Только лампа и книга';
+  assert.deepEqual(await engine.variants(exact),[]);
+  assert.equal(calls,0);
+  const text='Хочу книгу и чашку рядом с окном';
+  const answer=await engine.interpret(text);
+  const before=calls;
+  const [a,b]=await Promise.all([engine.variants(text),engine.variants(text)]);
+  assert.deepEqual(a,b);
+  assert.ok(a.length<=2);
+  assert.ok(calls-before<=2);
+  assert.deepEqual(await engine.interpret(text),answer);
+  await assert.rejects(engine.variants(''),/Invalid prompt/);
 });

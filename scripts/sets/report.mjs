@@ -63,13 +63,19 @@ function prepare({ chosen, split, hash, cases, runs, comparisons }) {
   return report;
 }
 
-export async function renderReport(results, diagnostic) {
+export async function renderReport(results, diagnostic, diagnosis) {
   const primary = prepare(results);
   if (diagnostic) {
     const additional = prepare(diagnostic);
     assert.equal(primary.split, 'sets-blind');
     assert.equal(additional.split, 'sets-stress');
     primary.stress = additional.stress;
+  }
+  if(diagnosis && primary.stress) {
+    const {multi}=diagnosis.stress;
+    assert.equal(multi.pass,primary.stress.multi[primary.chosen].hits);
+    assert.equal(multi.n,primary.stress.multi[primary.chosen].n);
+    primary.inspection=multi;
   }
   const data = JSON.stringify(primary).replaceAll('<', '\\u003c');
   const [template, shared] = await Promise.all(['./report.html', '../learning/report.html']
@@ -94,10 +100,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   assert.notEqual(resolve(input), resolve(output), 'Choose a separate HTML output path');
   const diagnostic = process.argv.length === 2 && existsSync('.cache/sets/stress-results.json')
     ? JSON.parse(await readFile('.cache/sets/stress-results.json', 'utf8')) : undefined;
-  const html = await renderReport(JSON.parse(await readFile(input, 'utf8')), diagnostic);
+  const extra='benchmarks/sets/diagnosis.json';
+  const diagnosis=diagnostic && existsSync(extra) ? JSON.parse(await readFile(extra,'utf8')) : undefined;
+  const html = await renderReport(JSON.parse(await readFile(input, 'utf8')), diagnostic, diagnosis);
   await mkdir(dirname(output), { recursive: true });
   if (diagnostic) {
-    await writeFile('.cache/sets/stress.html', await renderReport(diagnostic));
+    await writeFile('.cache/sets/stress.html', await renderReport(diagnostic,undefined,diagnosis));
     console.log('Готово · .cache/sets/stress.html');
   }
   await writeFile(output, html);

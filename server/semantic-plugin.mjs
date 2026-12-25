@@ -1,5 +1,5 @@
 import { isIP } from 'node:net';
-import { createInterpretProvider } from './active.mjs';
+import { createEditorProvider } from './editor-provider.mjs';
 
 function normalizeIp(value) {
   const ip = value?.trim().replace(/^::ffff:(?=\d+\.)/i, '');
@@ -8,7 +8,7 @@ function normalizeIp(value) {
   return null;
 }
 
-export function semanticMiddleware(analyze = createInterpretProvider().interpret, { trustedProxyIps = '' } = {}) {
+export function semanticMiddleware(analyze = createEditorProvider().interpret, { trustedProxyIps = '', variants } = {}) {
   const trusted = new Set(trustedProxyIps.split(',').map(value => {
     if (!value.trim()) return null;
     const ip = normalizeIp(value);
@@ -48,14 +48,16 @@ export function semanticMiddleware(analyze = createInterpretProvider().interpret
         body += chunk;
         if (Buffer.byteLength(body) > 4096) return send(413, { error: 'Запрос слишком большой.' });
       }
-      let prompt;
-      try { ({ prompt } = JSON.parse(body)); } catch { return send(400, { error: 'Не удалось прочитать запрос.' }); }
+      let prompt, requestVariants;
+      try { ({ prompt, variants: requestVariants } = JSON.parse(body)); } catch { return send(400, { error: 'Не удалось прочитать запрос.' }); }
+      if(requestVariants!==undefined&&typeof requestVariants!=='boolean')return send(400,{error:'Неизвестный режим подбора.'});
       if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 200) return send(400, { error: 'Введите замысел длиной от 1 до 200 символов.' });
       const visitor = visitorAddress(req), now = Date.now();
       if (requests.size > 1000) requests.clear();
       const window = requests.get(visitor);
       if (window && window.until > now && window.count >= 20) return send(429, { error: 'Слишком много запросов. Попробуйте немного позже.' });
       requests.set(visitor, window && window.until > now ? { ...window, count: window.count + 1 } : { until: now + 60000, count: 1 });
+      if(requestVariants)return send(200,{variants:variants?await variants(prompt):[]});
       return send(200, await analyze(prompt));
     } catch {
       return send(503, { error: 'Смысловой анализ сейчас недоступен. Можно повторить попытку или собрать по названиям.' });
@@ -64,10 +66,10 @@ export function semanticMiddleware(analyze = createInterpretProvider().interpret
 }
 
 export default function semanticPlugin(config = process.env) {
-  const provider = createInterpretProvider(config);
+  const provider = createEditorProvider(config);
   return {
     name: 'semantic-library-search',
-    configureServer(server) { server.middlewares.use(semanticMiddleware(provider.interpret)); },
-    configurePreviewServer(server) { server.middlewares.use(semanticMiddleware(provider.interpret)); },
+    configureServer(server) { server.middlewares.use(semanticMiddleware(provider.interpret,provider)); },
+    configurePreviewServer(server) { server.middlewares.use(semanticMiddleware(provider.interpret,provider)); },
   };
 }

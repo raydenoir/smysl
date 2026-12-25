@@ -3,13 +3,13 @@ import { readFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { semanticMiddleware } from './semantic-plugin.mjs';
-import { createInterpretProvider } from './active.mjs';
+import { createEditorProvider } from './editor-provider.mjs';
 
 try { process.loadEnvFile(); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' };
-const provider = createInterpretProvider();
-const interpret = semanticMiddleware(provider.interpret, { trustedProxyIps: process.env.TRUSTED_PROXY_IPS });
+const provider = createEditorProvider();
+const interpret = semanticMiddleware(provider.interpret, { trustedProxyIps: process.env.TRUSTED_PROXY_IPS, variants: provider.variants });
 const server = http.createServer((req, res) => {
   interpret(req, res, async () => {
     if (!['GET','HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }

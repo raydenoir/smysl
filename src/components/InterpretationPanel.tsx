@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ChevronDown, X } from 'lucide-react';
-import type { Interpretation } from '../interpret';
+import { interpretVariants, type Interpretation } from '../interpret';
 import type { Role } from '../model';
 import './InterpretationPanel.css';
 
@@ -9,12 +9,13 @@ export type Proposal = Omit<Interpretation, 'source'> & { source: Interpretation
 
 interface Props {
   result: Proposal;
+  prompt: string;
   thumbnail: (match: Match) => ReactNode;
   onAccept?: (matches: Match[]) => void;
   onCancel: () => void;
 }
 
-export function InterpretationPanel({ result, thumbnail, onAccept, onCancel }: Props) {
+export function InterpretationPanel({ result, prompt, thumbnail, onAccept, onCancel }: Props) {
   if (!onAccept) return (
     <section className="idea-review" aria-label="Почему выбраны эти объекты">
       <details>
@@ -36,13 +37,51 @@ export function InterpretationPanel({ result, thumbnail, onAccept, onCancel }: P
       </details>
     </section>
   );
-  return <ReviewChoices result={result} thumbnail={thumbnail} onAccept={onAccept} onCancel={onCancel}/>;
+  return <ReviewChoices key={prompt} result={result} prompt={prompt} thumbnail={thumbnail} onAccept={onAccept} onCancel={onCancel}/>;
 }
 
-function ReviewChoices({ result, thumbnail, onAccept, onCancel }: Required<Props>) {
-  const [choices, setChoices] = useState(() => result.matches.map(match => ({ match, included: true })));
+function draft({ matches }: Proposal) {
+  return {
+    name: matches.map(({ name, role }) => role === 'background' ? name + ' (фон)' : name).join(', '),
+    choices: matches.map(match => ({ match, included: true })),
+  };
+}
+
+const variantAction = {
+  idle: 'Другие варианты',
+  loading: 'Ищем другие варианты…',
+  empty: 'Других вариантов не нашлось',
+  error: 'Попробовать ещё раз',
+};
+
+function ReviewChoices({ result, prompt, thumbnail, onAccept, onCancel }: Required<Props>) {
+  const [drafts, setDrafts] = useState(() => [draft(result)]);
+  const [current, setCurrent] = useState(0);
+  const [status, setStatus] = useState<keyof typeof variantAction>('idle');
+  const hasVariants = drafts.length > 1;
+  const { choices } = drafts[current];
   const selected = choices.filter(item => item.included).map(item => item.match);
   const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status !== 'loading') return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setStatus('error');
+    }, 120000);
+    interpretVariants(prompt, controller.signal).then(variants => {
+      if (controller.signal.aborted) return;
+      setDrafts(existing => [...existing, ...variants.map(draft)]);
+      setStatus(variants.length ? 'idle' : 'empty');
+    }).catch(() => {
+      if (!controller.signal.aborted) setStatus('error');
+    });
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [prompt, status]);
 
   useEffect(() => {
     // Leave focus on the canvas if a late answer arrived during a manual edit.
@@ -58,11 +97,12 @@ function ReviewChoices({ result, thumbnail, onAccept, onCancel }: Required<Props
   }, []);
 
   function change(index: number, patch: { included?: boolean; role?: Role }) {
-    setChoices(items => items.map((item, i) => {
+    const updated = choices.map((item, i) => {
       if (i !== index) return item;
       const match = patch.role ? { ...item.match, role: patch.role } : item.match;
       return { included: patch.included ?? item.included, match };
-    }));
+    });
+    setDrafts(existing => existing.map((item, i) => i === current ? { ...item, choices: updated } : item));
   }
 
   const hint = result.source === 'lexical' ? 'Подобрали по знакомым словам. Какие образы оставить?'
@@ -80,6 +120,22 @@ function ReviewChoices({ result, thumbnail, onAccept, onCancel }: Required<Props
         <button type="button" onClick={onCancel} aria-label="Отменить подбор"><X size={15}/></button>
       </header>
       <p id="review-hint">{hint}</p>
+      {result.method === 'sets-v6' && (
+        <div className="idea-variants" role="group" aria-label="Варианты подбора" aria-live="polite">
+          {drafts.map(({ name }, index) => (
+            <button type="button" key={index}
+              aria-pressed={hasVariants ? current === index : undefined}
+              aria-disabled={status === 'loading' || status === 'empty'}
+              onClick={() => {
+                if (hasVariants) setCurrent(index);
+                else if (status === 'idle' || status === 'error') setStatus('loading');
+              }}>
+              {hasVariants ? <><span>{index + 1}</span>{name}</> : variantAction[status]}
+            </button>
+          ))}
+        </div>
+      )}
+      {status === 'error' && <p role="alert">Не удалось загрузить другие варианты. Ваш выбор сохранён.</p>}
       <ul>
         {choices.map(({ match, included }, index) => (
           <li key={match.key} data-included={included}>

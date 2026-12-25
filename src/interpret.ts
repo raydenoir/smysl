@@ -21,12 +21,25 @@ export function validateInterpretation(value: unknown): value is Interpretation 
     && new Set(v.matches.map(m => m.key)).size === v.matches.length;
 }
 
-export async function interpretIdea(prompt: string, signal: AbortSignal): Promise<Interpretation> {
+async function requestInterpretation(body: { prompt: string; variants?: true }, signal: AbortSignal): Promise<unknown> {
   const response = await fetch('/api/interpret', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }), signal,
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
   });
   if (!response.ok) throw new Error('Смысловой анализ недоступен. Повторите попытку или используйте подбор по знакомым словам.');
-  const data: unknown = await response.json();
+  return response.json();
+}
+
+export async function interpretIdea(prompt: string, signal: AbortSignal): Promise<Interpretation> {
+  const data = await requestInterpretation({ prompt }, signal);
   if (!validateInterpretation(data)) throw new Error('Получен некорректный подбор. Холст сохранён. Попробуйте ещё раз.');
   return data;
+}
+
+export async function interpretVariants(prompt: string, signal: AbortSignal): Promise<Interpretation[]> {
+  const data = await requestInterpretation({ prompt, variants: true }, signal);
+  const variants = data && typeof data === 'object' && 'variants' in data ? data.variants : null;
+  if (!Array.isArray(variants) || variants.length > 2 || !variants.every(option =>
+    validateInterpretation(option) && option.method === 'sets-v6' && option.matches.length > 0
+  )) throw new Error('Получены некорректные варианты подбора.');
+  return variants;
 }

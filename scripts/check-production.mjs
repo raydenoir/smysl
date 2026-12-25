@@ -64,6 +64,23 @@ try {
     if (keys.includes('clock')) assert.equal(result.matches.find(m => m.key === 'clock').role, 'background');
     console.log(`${prompt} → ${keys.join(', ') || '∅'} (${(performance.now() - start).toFixed(1)} ms)`);
   }
+  const variants = async prompt => {
+    const response=await fetch(url+'/api/interpret',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({prompt,variants:true})});
+    assert.equal(response.status,200);
+    return (await response.json()).variants;
+  };
+  assert.deepEqual(await variants('Только книга и лампа'),[]);
+  if(ranker){
+    const choices=await variants('Как накопить на отпуск');
+    assert.ok(choices.length>0&&choices.length<=2);
+    for(const choice of choices){
+      assert.equal(choice.method,'sets-v6');
+      assert.ok(choice.matches.length>0);
+      assert.notDeepEqual(choice.matches.map(m=>m.key).sort(),['bank','suitcase']);
+    }
+    console.log('On-demand alternatives OK');
+  }
 } finally {
   server.kill();
   await exited;

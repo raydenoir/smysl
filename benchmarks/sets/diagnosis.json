@@ -1,0 +1,83 @@
+{
+  "blind": {
+    "single": {
+      "n": 60,
+      "pass": 54,
+      "reachable": 60,
+      "top": 55,
+      "shortlist": 60,
+      "offered": 58,
+      "withOptions": 58,
+      "missing": 2,
+      "excess": 4
+    },
+    "figurative": {
+      "n": 60,
+      "pass": 58,
+      "reachable": 60,
+      "top": 57,
+      "shortlist": 60,
+      "offered": 60,
+      "withOptions": 60,
+      "missing": 0,
+      "excess": 2
+    },
+    "multi": {
+      "n": 60,
+      "pass": 54,
+      "reachable": 60,
+      "top": 55,
+      "shortlist": 60,
+      "offered": 59,
+      "withOptions": 60,
+      "missing": 5,
+      "excess": 1
+    },
+    "constraints": {
+      "n": 60,
+      "pass": 60,
+      "reachable": 60,
+      "top": 60,
+      "shortlist": 60,
+      "offered": 49,
+      "withOptions": 60,
+      "missing": 0,
+      "excess": 0
+    },
+    "reject": {
+      "n": 60,
+      "pass": 52,
+      "reachable": 60,
+      "top": 51,
+      "shortlist": 59,
+      "offered": 8,
+      "withOptions": 52,
+      "missing": 0,
+      "excess": 8
+    }
+  },
+  "stress": {
+    "multi": {
+      "n": 60,
+      "pass": 15,
+      "reachable": 58,
+      "top": 40,
+      "shortlist": 51,
+      "offered": 59,
+      "withOptions": 50,
+      "missing": 45,
+      "excess": 1
+    },
+    "figurative": {
+      "n": 60,
+      "pass": 50,
+      "reachable": 60,
+      "top": 49,
+      "shortlist": 58,
+      "offered": 55,
+      "withOptions": 54,
+      "missing": 7,
+      "excess": 5
+    }
+  }
+}
