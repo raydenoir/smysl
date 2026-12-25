@@ -1,0 +1,4031 @@
+[
+  {
+    "id": "z-001",
+    "group": "z-g001",
+    "category": "single",
+    "text": "Разрешённый вес ручной клади",
+    "must": [
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "suitcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-002",
+    "group": "z-g002",
+    "category": "single",
+    "text": "Давайте две папки для бумаг рядом, внахлёст",
+    "must": [
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "folder"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-003",
+    "group": "z-g003",
+    "category": "single",
+    "text": "Календарь дачника на апрель",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-004",
+    "group": "z-g004",
+    "category": "single",
+    "text": "Будете чай или кофе?",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-005",
+    "group": "z-g005",
+    "category": "single",
+    "text": "Статистика посещаемости за три года",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-006",
+    "group": "z-g006",
+    "category": "single",
+    "text": "Поставь сюда чемпионский кубок",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-007",
+    "group": "z-g007",
+    "category": "single",
+    "text": "Хранение фотографий в облаке",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-008",
+    "group": "z-g005",
+    "category": "single",
+    "text": "Динамика продаж за квартал",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-009",
+    "group": "z-g008",
+    "category": "single",
+    "text": "Сделай для кружка робототехники с симпатичным роботом",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-010",
+    "group": "z-g009",
+    "category": "single",
+    "text": "Какую шариковую ручку взять на экзамен?",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-011",
+    "group": "z-g010",
+    "category": "single",
+    "text": "кожаный деловой портфель",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-012",
+    "group": "z-g011",
+    "category": "single",
+    "text": "Сделайте пару ключей от новой квартиры",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-013",
+    "group": "z-g012",
+    "category": "single",
+    "text": "Нужна обложка обзора ультрабуков",
+    "must": [
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "laptop"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-014",
+    "group": "z-g013",
+    "category": "single",
+    "text": "Когда у школьников весенние каникулы в этом году",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-015",
+    "group": "z-g014",
+    "category": "single",
+    "text": "про освещение на письменном столе",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-016",
+    "group": "z-g015",
+    "category": "single",
+    "text": "Азимут и стороны света",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-017",
+    "group": "z-g016",
+    "category": "single",
+    "text": "Почему задержали наш рейс?",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-018",
+    "group": "z-g017",
+    "category": "single",
+    "text": "Беспроводная гарнитура для прослушивания музыки",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-019",
+    "group": "z-g018",
+    "category": "single",
+    "text": "Три рубля мелочью",
+    "must": [
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "coin"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-020",
+    "group": "z-g019",
+    "category": "single",
+    "text": "Упаковка чемоданов в дорогу",
+    "must": [
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "suitcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-021",
+    "group": "z-g020",
+    "category": "single",
+    "text": "Сертификат об окончании курсов",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-022",
+    "group": "z-g021",
+    "category": "single",
+    "text": "Что делать, если разрядился мобильник",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-023",
+    "group": "z-g022",
+    "category": "single",
+    "text": "Для статьи про страхование от несчастных случаев",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-024",
+    "group": "z-g023",
+    "category": "single",
+    "text": "Иллюстрация к объявлению о доставке букетов",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-025",
+    "group": "z-g024",
+    "category": "single",
+    "text": "Наличные на карманные расходы",
+    "must": [
+      [
+        "wallet",
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "coin"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-026",
+    "group": "z-g025",
+    "category": "single",
+    "text": "Как упорядочить все эти файлы и документы",
+    "must": [
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "folder"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-027",
+    "group": "z-g026",
+    "category": "single",
+    "text": "Для инструкции по пользованию компасом",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-028",
+    "group": "z-g027",
+    "category": "single",
+    "text": "Хочу ретро-будильник для утренней рубрики",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-029",
+    "group": "z-g028",
+    "category": "single",
+    "text": "Чат-бот ответит на частые вопросы",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-030",
+    "group": "z-g029",
+    "category": "single",
+    "text": "Афиша встречи нашего читательского клуба",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-031",
+    "group": "z-g030",
+    "category": "single",
+    "text": "Рисунок геральдического щита для эмблемы",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-032",
+    "group": "z-g031",
+    "category": "single",
+    "text": "Отправка писем Почтой России",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-033",
+    "group": "z-g032",
+    "category": "single",
+    "text": "Сравниваем процессоры нового поколения",
+    "must": [
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "chip"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-034",
+    "group": "z-g033",
+    "category": "single",
+    "text": "Про стрельбу по мишеням в тире",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-035",
+    "group": "z-g034",
+    "category": "single",
+    "text": "Хочу что-нибудь про красивый почерк и чернила",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-036",
+    "group": "z-g035",
+    "category": "single",
+    "text": "Как перестать просыпать первую пару",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-037",
+    "group": "z-g036",
+    "category": "single",
+    "text": "У моей кредитки истёк срок действия",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-038",
+    "group": "z-g020",
+    "category": "single",
+    "text": "Подтверждение квалификации после переподготовки",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-039",
+    "group": "z-g037",
+    "category": "single",
+    "text": "Оплата по безналу",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-040",
+    "group": "z-g038",
+    "category": "single",
+    "text": "Портмоне в подарок",
+    "must": [
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-041",
+    "group": "z-g039",
+    "category": "single",
+    "text": "Копилка в виде поросёнка на однотонном фоне",
+    "must": [
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "bank"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-042",
+    "group": "z-g040",
+    "category": "single",
+    "text": "Нужен смартфон под небольшим углом, слева будет заголовок",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-043",
+    "group": "z-g041",
+    "category": "single",
+    "text": "Конверт для приглашения на свадьбу",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-044",
+    "group": "z-g042",
+    "category": "single",
+    "text": "Как работать на удалёнке",
+    "must": [
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "laptop"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-045",
+    "group": "z-g043",
+    "category": "single",
+    "text": "Досуг для всей семьи — собираем пазлы",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-046",
+    "group": "z-g044",
+    "category": "single",
+    "text": "Мастерская флористики, нужна заставка",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-047",
+    "group": "z-g045",
+    "category": "single",
+    "text": "добавь настольную лампу в угол",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-048",
+    "group": "z-g046",
+    "category": "single",
+    "text": "Что почитать в длинные выходные",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-049",
+    "group": "z-g047",
+    "category": "single",
+    "text": "Сколько откладывать с каждой зарплаты",
+    "must": [
+      [
+        "bank",
+        "coin",
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin",
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-050",
+    "group": "z-g048",
+    "category": "single",
+    "text": "Как подобрать наушники для пробежек",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-051",
+    "group": "z-g049",
+    "category": "figurative",
+    "text": "С чего начать, если чистый лист пугает начинающего писателя?",
+    "must": [
+      [
+        "pen",
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "pen",
+      "laptop",
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-052",
+    "group": "z-g050",
+    "category": "figurative",
+    "text": "Месяц с чистого листа. Пора распланировать ближайшие тридцать дней",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-053",
+    "group": "z-g051",
+    "category": "figurative",
+    "text": "Беседуем с искусственным разумом на равных",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-054",
+    "group": "z-g052",
+    "category": "figurative",
+    "text": "Продажи вырвались из затяжного пике",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-055",
+    "group": "z-g053",
+    "category": "figurative",
+    "text": "Утро опять выиграло у меня девять минут сна",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-056",
+    "group": "z-g054",
+    "category": "figurative",
+    "text": "Вдруг осенило! Нужен образ для рубрики про изобретения",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-057",
+    "group": "z-g055",
+    "category": "figurative",
+    "text": "Нас разделяют тысячи километров и всего один звонок",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-058",
+    "group": "z-g056",
+    "category": "figurative",
+    "text": "Ни одного свободного окошка до конца недели",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-059",
+    "group": "z-g057",
+    "category": "figurative",
+    "text": "Кому доверить связку паролей от своей цифровой жизни?",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-060",
+    "group": "z-g058",
+    "category": "figurative",
+    "text": "Как не сбиться с курса, когда ориентиров почти не осталось",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-061",
+    "group": "z-g059",
+    "category": "figurative",
+    "text": "Секретный код, который отпирает все двери",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-062",
+    "group": "z-g060",
+    "category": "figurative",
+    "text": "Покажем кремниевое сердце компьютера",
+    "must": [
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "chip",
+      "laptop"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-063",
+    "group": "z-g061",
+    "category": "figurative",
+    "text": "Файлы переезжают с жёсткого диска в небеса",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "folder"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-064",
+    "group": "z-g062",
+    "category": "figurative",
+    "text": "Ставим последние росчерки под договором",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-065",
+    "group": "z-g063",
+    "category": "figurative",
+    "text": "В этом сезоне мы наконец-то на вершине пьедестала",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-066",
+    "group": "z-g064",
+    "category": "figurative",
+    "text": "Каждой справке своё место, или как я укротил бумажный хаос",
+    "must": [
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "folder"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-067",
+    "group": "z-g065",
+    "category": "figurative",
+    "text": "Бизнесу нужна одна чёткая цель. Покажем, куда целиться",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-068",
+    "group": "z-g066",
+    "category": "figurative",
+    "text": "Мой способ выключить весь вагон и остаться наедине с музыкой",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-069",
+    "group": "z-g067",
+    "category": "figurative",
+    "text": "В этом расследовании всё встало на свои места, кроме одного фрагмента",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-070",
+    "group": "z-g068",
+    "category": "figurative",
+    "text": "Выходные над облаками, или каково это — сидеть у иллюминатора",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane",
+      "cloud"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-071",
+    "group": "z-g069",
+    "category": "figurative",
+    "text": "Мой самый громкий враг звонит ровно в семь утра",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-072",
+    "group": "z-g070",
+    "category": "figurative",
+    "text": "Столько лет не виделись, а сегодня из почтового ящика выглянул знакомый почерк",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-073",
+    "group": "z-g071",
+    "category": "figurative",
+    "text": "Как не застрять на первой ступеньке карьерной лестницы",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-074",
+    "group": "z-g072",
+    "category": "figurative",
+    "text": "Вместо тысячи извинений — двенадцать алых роз",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-075",
+    "group": "z-g073",
+    "category": "figurative",
+    "text": "От руки и с маркой, как раньше",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-076",
+    "group": "z-g061",
+    "category": "figurative",
+    "text": "Свой уголок в сети для семейного архива",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "folder"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-077",
+    "group": "z-g066",
+    "category": "figurative",
+    "text": "Личный концерт по пути на работу — просто включи свой плейлист",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-078",
+    "group": "z-g074",
+    "category": "figurative",
+    "text": "Весь мой офис умещается на коленях и работает от батареи",
+    "must": [
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "laptop"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-079",
+    "group": "z-g075",
+    "category": "figurative",
+    "text": "Сначала глоток эспрессо, потом спасаем мир",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-080",
+    "group": "z-g076",
+    "category": "figurative",
+    "text": "Опять зовёт дорога, а застегнуть багаж никак не получается",
+    "must": [
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "suitcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-081",
+    "group": "z-g077",
+    "category": "figurative",
+    "text": "Север внутри нас. Как выбрать своё направление в жизни",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-082",
+    "group": "z-g078",
+    "category": "figurative",
+    "text": "Невидимая броня для ваших персональных данных",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-083",
+    "group": "z-g079",
+    "category": "figurative",
+    "text": "Куда утекают деньги к концу месяца?",
+    "must": [
+      [
+        "wallet",
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "coin"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-084",
+    "group": "z-g080",
+    "category": "figurative",
+    "text": "Подушка на случай, если доходы вдруг иссякнут",
+    "must": [
+      [
+        "bank",
+        "coin",
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin",
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-085",
+    "group": "z-g081",
+    "category": "figurative",
+    "text": "Ещё одна глава перед сном, и вот уже светает",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-086",
+    "group": "z-g063",
+    "category": "figurative",
+    "text": "Победа, которую можно поднять над головой",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-087",
+    "group": "z-g082",
+    "category": "figurative",
+    "text": "Пять минут передышки с ароматом свежей арабики",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-088",
+    "group": "z-g083",
+    "category": "figurative",
+    "text": "Коснулись терминала пластиком и пошли дальше",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-089",
+    "group": "z-g084",
+    "category": "figurative",
+    "text": "Как попасть в компанию мечты и получить своё первое место",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "target"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-090",
+    "group": "z-g085",
+    "category": "figurative",
+    "text": "Утомительную рутину поручим железному коллеге",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-091",
+    "group": "z-g052",
+    "category": "figurative",
+    "text": "Почему кривая выручки снова поползла вниз?",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-092",
+    "group": "z-g086",
+    "category": "figurative",
+    "text": "Как собрать из разрозненных наблюдений цельную картину? Покажем, как сходятся детали",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-093",
+    "group": "z-g087",
+    "category": "figurative",
+    "text": "Между двумя обложками уместилась целая жизнь",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-094",
+    "group": "z-g088",
+    "category": "figurative",
+    "text": "По рублю в день — и к декабрю набежит приличная сумма",
+    "must": [
+      [
+        "coin",
+        "bank",
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "bank",
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-095",
+    "group": "z-g089",
+    "category": "figurative",
+    "text": "Как перестать спускать всё до последней копейки",
+    "must": [
+      [
+        "coin",
+        "bank",
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "bank",
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-096",
+    "group": "z-g054",
+    "category": "figurative",
+    "text": "Как зажечь искру вдохновения, когда в голове пусто",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-097",
+    "group": "z-g090",
+    "category": "figurative",
+    "text": "Как перестать распыляться и попасть прямо в яблочко",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-098",
+    "group": "z-g091",
+    "category": "figurative",
+    "text": "Весна с доставкой на дом от любимого флориста",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-099",
+    "group": "z-g092",
+    "category": "figurative",
+    "text": "Всё, я в отпуске. До встречи через две недели!",
+    "must": [
+      [
+        "suitcase",
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "suitcase",
+      "plane"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-100",
+    "group": "z-g093",
+    "category": "figurative",
+    "text": "Четыре года учёбы ради заветной корочки?",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma",
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-101",
+    "group": "z-g094",
+    "category": "multi",
+    "text": "Что у робота внутри? Нужна микросхема рядом",
+    "must": [
+      [
+        "chip"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "chip",
+      "robot"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-102",
+    "group": "z-g095",
+    "category": "multi",
+    "text": "Как ориентироваться в лесу с помощью мобильного телефона",
+    "must": [
+      [
+        "compass"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "compass",
+      "phone"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-103",
+    "group": "z-g096",
+    "category": "multi",
+    "text": "Отметьте в календаре дату вылета",
+    "must": [
+      [
+        "calendar"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "plane"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-104",
+    "group": "z-g097",
+    "category": "multi",
+    "text": "Про голосовых помощников, можно робота в наушниках",
+    "must": [
+      [
+        "robot"
+      ],
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "robot",
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-105",
+    "group": "z-g098",
+    "category": "multi",
+    "text": "От первого учебника до выпускного диплома",
+    "must": [
+      [
+        "book"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "diploma"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-106",
+    "group": "z-g099",
+    "category": "multi",
+    "text": "Нужно приглашение по почте с датой мероприятия. Предлагаю конверт и календарь",
+    "must": [
+      [
+        "calendar"
+      ],
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "envelope"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-107",
+    "group": "z-g100",
+    "category": "multi",
+    "text": "Рабочий уголок фрилансера. Слева лампа, у ноутбука ручка и чашка",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "laptop"
+      ],
+      [
+        "pen"
+      ],
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "laptop",
+      "pen",
+      "lamp"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-108",
+    "group": "z-g101",
+    "category": "multi",
+    "text": "За чей счёт учиться? Хочу совместить символы образования и денег",
+    "must": [
+      [
+        "book",
+        "diploma"
+      ],
+      [
+        "coin",
+        "wallet",
+        "card"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "diploma",
+      "coin",
+      "wallet",
+      "card",
+      "bank"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-109",
+    "group": "z-g102",
+    "category": "multi",
+    "text": "У подножия золотого кубка рассыпаны детали от пазла",
+    "must": [
+      [
+        "puzzle"
+      ],
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "puzzle",
+      "trophy"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-110",
+    "group": "z-g103",
+    "category": "multi",
+    "text": "Как привязать кредитку к телефону",
+    "must": [
+      [
+        "phone"
+      ],
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "phone",
+      "card"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-111",
+    "group": "z-g104",
+    "category": "multi",
+    "text": "Переносим рабочие папки в облачное хранилище",
+    "must": [
+      [
+        "cloud"
+      ],
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "folder"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-112",
+    "group": "z-g105",
+    "category": "multi",
+    "text": "Дата и время встречи — календарик с часами",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "calendar"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-113",
+    "group": "z-g106",
+    "category": "multi",
+    "text": "Папин старый компас всегда путешествует в моём чемодане",
+    "must": [
+      [
+        "compass"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "compass",
+      "suitcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-114",
+    "group": "z-g107",
+    "category": "multi",
+    "text": "Оплата авиабилетов банковской картой",
+    "must": [
+      [
+        "card"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "plane",
+      "wallet"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-115",
+    "group": "z-g108",
+    "category": "multi",
+    "text": "Утренний кофе и будильник, оставьте место для подписи",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "cup"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-116",
+    "group": "z-g109",
+    "category": "multi",
+    "text": "Защитим личные документы от посторонних глаз",
+    "must": [
+      [
+        "folder"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "folder",
+      "shield",
+      "key"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-117",
+    "group": "z-g110",
+    "category": "multi",
+    "text": "Зачем подтверждать электронную почту по СМС?",
+    "must": [
+      [
+        "envelope"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "envelope",
+      "phone"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-118",
+    "group": "z-g111",
+    "category": "multi",
+    "text": "Тюльпаны и кружка чая на весенней открытке",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-119",
+    "group": "z-g112",
+    "category": "multi",
+    "text": "Что делать после выпуска из вуза и где искать первую работу",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "diploma",
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-120",
+    "group": "z-g113",
+    "category": "multi",
+    "text": "Сколько придётся заплатить за букет к 8 Марта?",
+    "must": [
+      [
+        "coin",
+        "card",
+        "wallet"
+      ],
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "card",
+      "wallet",
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-121",
+    "group": "z-g114",
+    "category": "multi",
+    "text": "Аналитика продаж на экране ноутбука",
+    "must": [
+      [
+        "chart"
+      ],
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "chart",
+      "laptop"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-122",
+    "group": "z-g115",
+    "category": "multi",
+    "text": "Слушаем подкасты в наушниках со смартфона",
+    "must": [
+      [
+        "phone"
+      ],
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "phone",
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-123",
+    "group": "z-g116",
+    "category": "multi",
+    "text": "Рядом с ключами от дома поставим щит. Баннер для страховой",
+    "must": [
+      [
+        "key"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-124",
+    "group": "z-g117",
+    "category": "multi",
+    "text": "Нарисуй облако со щитом и ключом для сервиса авторизации",
+    "must": [
+      [
+        "cloud"
+      ],
+      [
+        "key"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "key",
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-125",
+    "group": "z-g118",
+    "category": "multi",
+    "text": "Ко Дню учителя хочу цветы, книгу и авторучку",
+    "must": [
+      [
+        "flowers"
+      ],
+      [
+        "book"
+      ],
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "flowers",
+      "book",
+      "pen"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-126",
+    "group": "z-g119",
+    "category": "multi",
+    "text": "Бумажные издания и аудиокниги — читать или слушать?",
+    "must": [
+      [
+        "book"
+      ],
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "headphones"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-127",
+    "group": "z-g120",
+    "category": "multi",
+    "text": "настольная лампа, под ней несколько кусочков пазла",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "puzzle"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-128",
+    "group": "z-g121",
+    "category": "multi",
+    "text": "Можно свинку-копилку рядом с мишенью? Пост про финансовые цели",
+    "must": [
+      [
+        "bank"
+      ],
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "target"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-129",
+    "group": "z-g122",
+    "category": "multi",
+    "text": "Вручаем грамоты и кубки призёрам олимпиады",
+    "must": [
+      [
+        "diploma"
+      ],
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "diploma",
+      "trophy"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-130",
+    "group": "z-g123",
+    "category": "multi",
+    "text": "Мой офис в дороге. Между вещами в чемодане всегда помещается ноут",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "suitcase",
+      "briefcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-131",
+    "group": "z-g124",
+    "category": "multi",
+    "text": "Букет для именинницы и конверт, рядом ручка для поздравлений",
+    "must": [
+      [
+        "pen"
+      ],
+      [
+        "envelope"
+      ],
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "pen",
+      "envelope",
+      "flowers"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-132",
+    "group": "z-g125",
+    "category": "multi",
+    "text": "Нейросеть анализирует статистику заказов",
+    "must": [
+      [
+        "robot"
+      ],
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "robot",
+      "chart"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-133",
+    "group": "z-g126",
+    "category": "multi",
+    "text": "Передача ключей от квартиры в запечатанном конверте",
+    "must": [
+      [
+        "envelope"
+      ],
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "envelope",
+      "key"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-134",
+    "group": "z-g127",
+    "category": "multi",
+    "text": "Как научить ребёнка бросать мелочь в копилку",
+    "must": [
+      [
+        "coin"
+      ],
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "bank"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-135",
+    "group": "z-g128",
+    "category": "multi",
+    "text": "Давайте сверим планы на неделю за чашкой чая",
+    "must": [
+      [
+        "calendar"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "cup"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-136",
+    "group": "z-g129",
+    "category": "multi",
+    "text": "Облачные вычисления, покажи чип и облако",
+    "must": [
+      [
+        "chip"
+      ],
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "chip",
+      "cloud"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-137",
+    "group": "z-g130",
+    "category": "multi",
+    "text": "Деловой портфель, ручка и папка с договорами",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "folder"
+      ],
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "folder",
+      "pen"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-138",
+    "group": "z-g131",
+    "category": "multi",
+    "text": "Компас и портфель для курса профориентации",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "compass"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-139",
+    "group": "z-g132",
+    "category": "multi",
+    "text": "Какой процессор лучше выбрать для ноута",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "chip"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-140",
+    "group": "z-g133",
+    "category": "multi",
+    "text": "Как накопить на летний отпуск",
+    "must": [
+      [
+        "bank",
+        "coin",
+        "wallet"
+      ],
+      [
+        "suitcase",
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin",
+      "wallet",
+      "suitcase",
+      "plane"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-141",
+    "group": "z-g134",
+    "category": "multi",
+    "text": "Потеряли чемодан после перелёта",
+    "must": [
+      [
+        "plane"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "plane",
+      "suitcase"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-142",
+    "group": "z-g135",
+    "category": "multi",
+    "text": "Покажем семейный бюджет через график расходов, кошелёк и мелочь",
+    "must": [
+      [
+        "coin"
+      ],
+      [
+        "wallet"
+      ],
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "wallet",
+      "chart"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-143",
+    "group": "z-g136",
+    "category": "multi",
+    "text": "В дорогу беру чемодан, наушники и детектив в мягкой обложке",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "suitcase"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "suitcase",
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-144",
+    "group": "z-g137",
+    "category": "multi",
+    "text": "Банковская карта чуть выглядывает из бумажника",
+    "must": [
+      [
+        "wallet"
+      ],
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "card"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-145",
+    "group": "z-g138",
+    "category": "multi",
+    "text": "Какао и любимый роман — чем заняться в дождливый вечер",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "book"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-146",
+    "group": "z-g139",
+    "category": "multi",
+    "text": "Как программисту использовать нейросети в работе",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "robot"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-147",
+    "group": "z-g140",
+    "category": "multi",
+    "text": "Почему на смартфоне не сработал будильник?",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "phone"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-148",
+    "group": "z-g141",
+    "category": "multi",
+    "text": "Как защитить дебетовую карту от мошенников",
+    "must": [
+      [
+        "card"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "shield"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-149",
+    "group": "z-g142",
+    "category": "multi",
+    "text": "Читаю до утра. Рядом с книгой нужны лампа и будильник",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "book"
+      ],
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "book",
+      "clock"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-150",
+    "group": "z-g143",
+    "category": "multi",
+    "text": "Кубок победителя турнира по стрельбе и мишень",
+    "must": [
+      [
+        "trophy"
+      ],
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "trophy",
+      "target"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "z-151",
+    "group": "z-g144",
+    "category": "constraints",
+    "text": "Облачное хранилище, без роботов и микросхем",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud"
+    ],
+    "forbidden": [
+      "chip",
+      "robot"
+    ]
+  },
+  {
+    "id": "z-152",
+    "group": "z-g145",
+    "category": "constraints",
+    "text": "Мишень убираем, в этот раз используем компас",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": [
+      "target"
+    ]
+  },
+  {
+    "id": "z-153",
+    "group": "z-g146",
+    "category": "constraints",
+    "text": "Сзади будильник, впереди чашка кофе",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "clock"
+    ],
+    "forbidden": [],
+    "roles": {
+      "cup": "main",
+      "clock": "background"
+    }
+  },
+  {
+    "id": "z-154",
+    "group": "z-g147",
+    "category": "constraints",
+    "text": "Поиск верного курса, покажи компас. Самолёты не нужны",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": [
+      "plane"
+    ]
+  },
+  {
+    "id": "z-155",
+    "group": "z-g148",
+    "category": "constraints",
+    "text": "Поменяй смартфон на ноутбук, диаграмму сохрани",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "chart"
+    ],
+    "forbidden": [
+      "phone"
+    ]
+  },
+  {
+    "id": "z-156",
+    "group": "z-g149",
+    "category": "constraints",
+    "text": "Покажи обычное бумажное письмо, никаких смартфонов",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": [
+      "phone"
+    ]
+  },
+  {
+    "id": "z-157",
+    "group": "z-g150",
+    "category": "constraints",
+    "text": "Как начать копить? Без монеток и кошельков, пожалуйста",
+    "must": [
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "bank"
+    ],
+    "forbidden": [
+      "coin",
+      "wallet"
+    ]
+  },
+  {
+    "id": "z-158",
+    "group": "z-g151",
+    "category": "constraints",
+    "text": "Самолёт — главный, календарь — фоновый. Убери часы",
+    "must": [
+      [
+        "plane"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "plane",
+      "calendar"
+    ],
+    "forbidden": [
+      "clock"
+    ],
+    "roles": {
+      "plane": "main",
+      "calendar": "background"
+    }
+  },
+  {
+    "id": "z-159",
+    "group": "z-g152",
+    "category": "constraints",
+    "text": "Копилка на переднем плане, монетки на заднем, кошелёк не нужен",
+    "must": [
+      [
+        "bank"
+      ],
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin"
+    ],
+    "forbidden": [
+      "wallet"
+    ],
+    "roles": {
+      "bank": "main",
+      "coin": "background"
+    }
+  },
+  {
+    "id": "z-160",
+    "group": "z-g153",
+    "category": "constraints",
+    "text": "Об окончании учёбы. Ни книг, ни ручек, только диплом",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma"
+    ],
+    "forbidden": [
+      "book",
+      "pen"
+    ]
+  },
+  {
+    "id": "z-161",
+    "group": "z-g154",
+    "category": "constraints",
+    "text": "Кофейная пауза. Книга и лампа здесь лишние",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": [
+      "book",
+      "lamp"
+    ]
+  },
+  {
+    "id": "z-162",
+    "group": "z-g155",
+    "category": "constraints",
+    "text": "Кошелёк основной, чашка фоном. Вместо монет оставь свободное место",
+    "must": [
+      [
+        "wallet"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "cup"
+    ],
+    "forbidden": [
+      "coin"
+    ],
+    "roles": {
+      "wallet": "main",
+      "cup": "background"
+    }
+  },
+  {
+    "id": "z-163",
+    "group": "z-g156",
+    "category": "constraints",
+    "text": "Хочу стопку книг, ручку добавлять не надо",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": [
+      "pen"
+    ]
+  },
+  {
+    "id": "z-164",
+    "group": "z-g157",
+    "category": "constraints",
+    "text": "Покупки по кредитке. И кошелёк, и монеты исключаем",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": [
+      "coin",
+      "wallet"
+    ]
+  },
+  {
+    "id": "z-165",
+    "group": "z-g158",
+    "category": "constraints",
+    "text": "Искусственный интеллект без изображения процессора",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": [
+      "chip"
+    ]
+  },
+  {
+    "id": "z-166",
+    "group": "z-g159",
+    "category": "constraints",
+    "text": "Нужен кубок вместо грамоты победителя",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "z-167",
+    "group": "z-g160",
+    "category": "constraints",
+    "text": "Фон из монет и банковских карт, спереди диаграмма",
+    "must": [
+      [
+        "chart"
+      ],
+      [
+        "coin"
+      ],
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "chart",
+      "coin",
+      "card"
+    ],
+    "forbidden": [],
+    "roles": {
+      "chart": "main",
+      "coin": "background",
+      "card": "background"
+    }
+  },
+  {
+    "id": "z-168",
+    "group": "z-g161",
+    "category": "constraints",
+    "text": "Впереди чемодан, позади него самолёт. Обойдёмся без компаса",
+    "must": [
+      [
+        "suitcase"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "suitcase",
+      "plane"
+    ],
+    "forbidden": [
+      "compass"
+    ],
+    "roles": {
+      "suitcase": "main",
+      "plane": "background"
+    }
+  },
+  {
+    "id": "z-169",
+    "group": "z-g162",
+    "category": "constraints",
+    "text": "На первом плане процессор, а ноутбук фоном",
+    "must": [
+      [
+        "chip"
+      ],
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "chip",
+      "laptop"
+    ],
+    "forbidden": [],
+    "roles": {
+      "chip": "main",
+      "laptop": "background"
+    }
+  },
+  {
+    "id": "z-170",
+    "group": "z-g163",
+    "category": "constraints",
+    "text": "Лучше кредитка, чем монета. Монету убери",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": [
+      "coin"
+    ]
+  },
+  {
+    "id": "z-171",
+    "group": "z-g164",
+    "category": "constraints",
+    "text": "Наушники на переднем плане, смартфон в роли фона. Без компьютера",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "phone"
+    ],
+    "forbidden": [
+      "laptop"
+    ],
+    "roles": {
+      "headphones": "main",
+      "phone": "background"
+    }
+  },
+  {
+    "id": "z-172",
+    "group": "z-g165",
+    "category": "constraints",
+    "text": "Ранний подъём. Никаких календарей, достаточно будильника",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": [
+      "calendar"
+    ]
+  },
+  {
+    "id": "z-173",
+    "group": "z-g166",
+    "category": "constraints",
+    "text": "Пусть на фоне будет диплом, а главным акцентом станут цветы. Только не добавляй кубок",
+    "must": [
+      [
+        "flowers"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "flowers",
+      "diploma"
+    ],
+    "forbidden": [
+      "trophy"
+    ],
+    "roles": {
+      "flowers": "main",
+      "diploma": "background"
+    }
+  },
+  {
+    "id": "z-174",
+    "group": "z-g167",
+    "category": "constraints",
+    "text": "Покажите рост прибыли, но без ноутбука на картинке",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": [
+      "laptop"
+    ]
+  },
+  {
+    "id": "z-175",
+    "group": "z-g168",
+    "category": "constraints",
+    "text": "Идея соединила команду. Хочу лампу с пазлами, без мишени",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "puzzle"
+    ],
+    "forbidden": [
+      "target"
+    ]
+  },
+  {
+    "id": "z-176",
+    "group": "z-g169",
+    "category": "constraints",
+    "text": "Мне нужен деловой портфель, не дорожный чемодан",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase"
+    ],
+    "forbidden": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "z-177",
+    "group": "z-g170",
+    "category": "constraints",
+    "text": "Уведомления. На первом плане телефон, на заднем — конверт и календарь",
+    "must": [
+      [
+        "phone"
+      ],
+      [
+        "envelope"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "phone",
+      "envelope",
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {
+      "phone": "main",
+      "envelope": "background",
+      "calendar": "background"
+    }
+  },
+  {
+    "id": "z-178",
+    "group": "z-g171",
+    "category": "constraints",
+    "text": "Ключ сделай фоновым, папка с файлами должна быть главной",
+    "must": [
+      [
+        "folder"
+      ],
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "folder",
+      "key"
+    ],
+    "forbidden": [],
+    "roles": {
+      "folder": "main",
+      "key": "background"
+    }
+  },
+  {
+    "id": "z-179",
+    "group": "z-g172",
+    "category": "constraints",
+    "text": "Для статьи про мелочь оставьте монеты, уберите кошелёк и банковскую карту",
+    "must": [
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "coin"
+    ],
+    "forbidden": [
+      "wallet",
+      "card"
+    ]
+  },
+  {
+    "id": "z-180",
+    "group": "z-g173",
+    "category": "constraints",
+    "text": "Напоминание о встрече в телефоне, с календарём, но без будильника",
+    "must": [
+      [
+        "calendar"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "phone"
+    ],
+    "forbidden": [
+      "clock"
+    ]
+  },
+  {
+    "id": "z-181",
+    "group": "z-g174",
+    "category": "constraints",
+    "text": "Диплом на переднем плане, деловой портфель на заднем",
+    "must": [
+      [
+        "diploma"
+      ],
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "diploma",
+      "briefcase"
+    ],
+    "forbidden": [],
+    "roles": {
+      "diploma": "main",
+      "briefcase": "background"
+    }
+  },
+  {
+    "id": "z-182",
+    "group": "z-g175",
+    "category": "constraints",
+    "text": "Букет для мамы, конверт можно убрать совсем",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "z-183",
+    "group": "z-g176",
+    "category": "constraints",
+    "text": "Компас нужен как основной предмет. Чемодан сделай фоновым",
+    "must": [
+      [
+        "compass"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "compass",
+      "suitcase"
+    ],
+    "forbidden": [],
+    "roles": {
+      "compass": "main",
+      "suitcase": "background"
+    }
+  },
+  {
+    "id": "z-184",
+    "group": "z-g177",
+    "category": "constraints",
+    "text": "Замени щит на ключ",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key"
+    ],
+    "forbidden": [
+      "shield"
+    ]
+  },
+  {
+    "id": "z-185",
+    "group": "z-g178",
+    "category": "constraints",
+    "text": "Афиша авиашоу с двумя самолётами. Давайте без чемоданов",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane"
+    ],
+    "forbidden": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "z-186",
+    "group": "z-g179",
+    "category": "constraints",
+    "text": "Вместо портфеля возьмём чемодан. Самолёт пусть остаётся",
+    "must": [
+      [
+        "suitcase"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "suitcase",
+      "plane"
+    ],
+    "forbidden": [
+      "briefcase"
+    ]
+  },
+  {
+    "id": "z-187",
+    "group": "z-g180",
+    "category": "constraints",
+    "text": "Иконка защиты для раздела страхования. Ключ сюда не ставь",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": [
+      "key"
+    ]
+  },
+  {
+    "id": "z-188",
+    "group": "z-g181",
+    "category": "constraints",
+    "text": "Для созвона возьмём ноут и наушники. Чашку со стола уберём",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "headphones"
+    ],
+    "forbidden": [
+      "cup"
+    ]
+  },
+  {
+    "id": "z-189",
+    "group": "z-g182",
+    "category": "constraints",
+    "text": "Пусть будут наушники, а телефона в кадре быть не должно",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": [
+      "phone"
+    ]
+  },
+  {
+    "id": "z-190",
+    "group": "z-g183",
+    "category": "constraints",
+    "text": "На место книги положи папку с документами, ручку оставь",
+    "must": [
+      [
+        "folder"
+      ],
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "folder",
+      "pen"
+    ],
+    "forbidden": [
+      "book"
+    ]
+  },
+  {
+    "id": "z-191",
+    "group": "z-g184",
+    "category": "constraints",
+    "text": "Главный объект — конверт, цветы пусть будут фоном",
+    "must": [
+      [
+        "envelope"
+      ],
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "envelope",
+      "flowers"
+    ],
+    "forbidden": [],
+    "roles": {
+      "envelope": "main",
+      "flowers": "background"
+    }
+  },
+  {
+    "id": "z-192",
+    "group": "z-g185",
+    "category": "constraints",
+    "text": "Робота и чип замени парой деталей пазла",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": [
+      "robot",
+      "chip"
+    ]
+  },
+  {
+    "id": "z-193",
+    "group": "z-g186",
+    "category": "constraints",
+    "text": "Мишень сделай главной, пазлы фоновыми, кубок исключи",
+    "must": [
+      [
+        "puzzle"
+      ],
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "puzzle",
+      "target"
+    ],
+    "forbidden": [
+      "trophy"
+    ],
+    "roles": {
+      "puzzle": "background",
+      "target": "main"
+    }
+  },
+  {
+    "id": "z-194",
+    "group": "z-g187",
+    "category": "constraints",
+    "text": "Робот на первом плане на фоне облака",
+    "must": [
+      [
+        "robot"
+      ],
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "robot",
+      "cloud"
+    ],
+    "forbidden": [],
+    "roles": {
+      "robot": "main",
+      "cloud": "background"
+    }
+  },
+  {
+    "id": "z-195",
+    "group": "z-g188",
+    "category": "constraints",
+    "text": "Вынеси лампу на первый план, книгу оставь на заднем",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {
+      "lamp": "main",
+      "book": "background"
+    }
+  },
+  {
+    "id": "z-196",
+    "group": "z-g189",
+    "category": "constraints",
+    "text": "Ручка на переднем плане. Книгу и настольную лампу отправь на задний",
+    "must": [
+      [
+        "pen"
+      ],
+      [
+        "book"
+      ],
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "pen",
+      "book",
+      "lamp"
+    ],
+    "forbidden": [],
+    "roles": {
+      "pen": "main",
+      "book": "background",
+      "lamp": "background"
+    }
+  },
+  {
+    "id": "z-197",
+    "group": "z-g190",
+    "category": "constraints",
+    "text": "Добавь к кубку мишень на втором плане",
+    "must": [
+      [
+        "trophy"
+      ],
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "trophy",
+      "target"
+    ],
+    "forbidden": [],
+    "roles": {
+      "target": "background"
+    }
+  },
+  {
+    "id": "z-198",
+    "group": "z-g191",
+    "category": "constraints",
+    "text": "Щит на фон, банковскую карту на передний план",
+    "must": [
+      [
+        "card"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {
+      "card": "main",
+      "shield": "background"
+    }
+  },
+  {
+    "id": "z-199",
+    "group": "z-g192",
+    "category": "constraints",
+    "text": "Давай не копилку, а портмоне",
+    "must": [
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "wallet"
+    ],
+    "forbidden": [
+      "bank"
+    ]
+  },
+  {
+    "id": "z-200",
+    "group": "z-g165",
+    "category": "constraints",
+    "text": "Вместо листка календаря пусть будет будильник",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": [
+      "calendar"
+    ]
+  },
+  {
+    "id": "z-201",
+    "group": "z-g193",
+    "category": "reject",
+    "text": "На стене висит политическая карта мира",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-202",
+    "group": "z-g194",
+    "category": "reject",
+    "text": "Нужна звезда, которую крепят к макушке ёлки",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-203",
+    "group": "z-g195",
+    "category": "reject",
+    "text": "Гаечный ключ рядом с шестигранной гайкой",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-204",
+    "group": "z-g196",
+    "category": "reject",
+    "text": "Ледокол прокладывает дорогу во льдах",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-205",
+    "group": "z-g197",
+    "category": "reject",
+    "text": "Передача эстафетной палочки на беговой дорожке",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-206",
+    "group": "z-g198",
+    "category": "reject",
+    "text": "Один кактус в глиняном горшке, с длинными иголками",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-207",
+    "group": "z-g199",
+    "category": "reject",
+    "text": "Как заменить дверную ручку, если она заедает",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-208",
+    "group": "z-g200",
+    "category": "reject",
+    "text": "Облако пыли за колёсами внедорожника",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-209",
+    "group": "z-g201",
+    "category": "reject",
+    "text": "Вода бьёт ключом прямо из-под скалы",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-210",
+    "group": "z-g202",
+    "category": "reject",
+    "text": "Нарисуй семью. Сын тянет папку за рукав, чтобы тот взял его на руки",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-211",
+    "group": "z-g203",
+    "category": "reject",
+    "text": "Покажите, как устроена коробка передач автомобиля",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-212",
+    "group": "z-g204",
+    "category": "reject",
+    "text": "Собака приносит мяч хозяину",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-213",
+    "group": "z-g205",
+    "category": "reject",
+    "text": "Крупным планом личинка майского жука",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-214",
+    "group": "z-g206",
+    "category": "reject",
+    "text": "Плакат про сортировку мусора — три контейнера разных цветов",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-215",
+    "group": "z-g207",
+    "category": "reject",
+    "text": "На заставке нужен поезд метро, прибывающий на станцию",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-216",
+    "group": "z-g208",
+    "category": "reject",
+    "text": "Электросамокат у фонарного столба",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-217",
+    "group": "z-g209",
+    "category": "reject",
+    "text": "Морская свинка жуёт огурец",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-218",
+    "group": "z-g210",
+    "category": "reject",
+    "text": "Производство сыра на семейной ферме",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-219",
+    "group": "z-g211",
+    "category": "reject",
+    "text": "Как правильно пересаживать рассаду томатов? Покажите совок и горшок",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-220",
+    "group": "z-g212",
+    "category": "reject",
+    "text": "К посту про уход за бородой добавь расчёску и ножницы",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-221",
+    "group": "z-g213",
+    "category": "reject",
+    "text": "Поход без чемоданов и компаса, только палатка у реки и тлеющий костёр",
+    "must": [],
+    "allowed": [],
+    "forbidden": [
+      "compass",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "z-222",
+    "group": "z-g214",
+    "category": "reject",
+    "text": "Покажите гребень волны и пену на берегу",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-223",
+    "group": "z-g215",
+    "category": "reject",
+    "text": "Нужен вид с дрона — развязка дорог в форме клевера",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-224",
+    "group": "z-g216",
+    "category": "reject",
+    "text": "Два тёплых носка как символ зимнего уюта",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-225",
+    "group": "z-g217",
+    "category": "reject",
+    "text": "Делаем баскетбольный щит и кольцо своими руками",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-226",
+    "group": "z-g218",
+    "category": "reject",
+    "text": "Шашки на клетчатой доске",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-227",
+    "group": "z-g199",
+    "category": "reject",
+    "text": "Ручка у сковородки плавится от жара",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-228",
+    "group": "z-g219",
+    "category": "reject",
+    "text": "Реклама мятного чая. Покажите только листья мяты без чашки",
+    "must": [],
+    "allowed": [],
+    "forbidden": [
+      "cup"
+    ]
+  },
+  {
+    "id": "z-229",
+    "group": "z-g220",
+    "category": "reject",
+    "text": "Фонтан в центре круглой площади",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-230",
+    "group": "z-g221",
+    "category": "reject",
+    "text": "Скрипичный ключ и несколько нот на линейках",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-231",
+    "group": "z-g222",
+    "category": "reject",
+    "text": "Снежинки на стекле автобуса",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-232",
+    "group": "z-g223",
+    "category": "reject",
+    "text": "Портрет домашнего кота в полосатом шарфе",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-233",
+    "group": "z-g224",
+    "category": "reject",
+    "text": "Крупно покажи рекламный щит у трассы",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-234",
+    "group": "z-g225",
+    "category": "reject",
+    "text": "Для меню нарисуй рисовые чипсы с паприкой",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-235",
+    "group": "z-g226",
+    "category": "reject",
+    "text": "Для детской секции акробатики нужна фигура «самолёт» — ребёнок балансирует на руках тренера",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-236",
+    "group": "z-g227",
+    "category": "reject",
+    "text": "Почему на поверхности моря вырастают ледяные цветы? Нужны кристаллы льда",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-237",
+    "group": "z-g228",
+    "category": "reject",
+    "text": "Кружок юных химиков — колбы и пробирки",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-238",
+    "group": "z-g229",
+    "category": "reject",
+    "text": "Нужна частая сетка из маленьких треугольников",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-239",
+    "group": "z-g230",
+    "category": "reject",
+    "text": "Хочу эмблему с теннисными ракетками",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-240",
+    "group": "z-g231",
+    "category": "reject",
+    "text": "Подводный мир кораллового рифа с рыбками",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-241",
+    "group": "z-g232",
+    "category": "reject",
+    "text": "Колода игральных карт, сверху пиковый валет",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-242",
+    "group": "z-g233",
+    "category": "reject",
+    "text": "Сделай натюрморт из груш и зелёных яблок",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-243",
+    "group": "z-g234",
+    "category": "reject",
+    "text": "Пара фигурных коньков со скрещёнными лезвиями",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-244",
+    "group": "z-g235",
+    "category": "reject",
+    "text": "Для прогноза погоды нужен солнечный диск с лучами",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-245",
+    "group": "z-g236",
+    "category": "reject",
+    "text": "Внутреннее строение коленной чашечки",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-246",
+    "group": "z-g237",
+    "category": "reject",
+    "text": "Про вязание по кругу. Нужна схема петель с накидами",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-247",
+    "group": "z-g238",
+    "category": "reject",
+    "text": "Для пекарни нарисуй круассан и багет",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-248",
+    "group": "z-g239",
+    "category": "reject",
+    "text": "Покажи велосипедную цепь крупным планом",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-249",
+    "group": "z-g240",
+    "category": "reject",
+    "text": "Афиша выступления струнного квартета, покажите скрипку",
+    "must": [],
+    "allowed": [],
+    "forbidden": []
+  },
+  {
+    "id": "z-250",
+    "group": "z-g241",
+    "category": "reject",
+    "text": "Окно с видом на ночной город, настольную лампу уберите",
+    "must": [],
+    "allowed": [],
+    "forbidden": [
+      "lamp"
+    ]
+  }
+]
