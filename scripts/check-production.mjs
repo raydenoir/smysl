@@ -72,6 +72,16 @@ try {
   };
   assert.deepEqual(await variants('Только книга и лампа'),[]);
   if(ranker){
+    for(const variants of [false,true]){
+      const response=await fetch(url+'/api/interpret',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({prompt:'Как накопить на отпуск',multipleThemes:true,variants})});
+      assert.equal(response.status,200);
+      const data=await response.json();
+      const answers=variants?data.variants:[data];
+      assert.ok(answers.length);
+      for(const answer of answers)assert.equal(answer.method,'sets-v6-multi');
+      if(!variants)assert.deepEqual(data.matches.map(m=>m.key).sort(),['bank','suitcase']);
+    }
     const choices=await variants('Как накопить на отпуск');
     assert.ok(choices.length>0&&choices.length<=2);
     for(const choice of choices){

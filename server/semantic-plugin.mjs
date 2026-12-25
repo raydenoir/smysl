@@ -1,5 +1,5 @@
 import { isIP } from 'node:net';
-import { createEditorProvider } from './editor-provider.mjs';
+import { createStudioProvider } from './studio-provider.mjs';
 
 function normalizeIp(value) {
   const ip = value?.trim().replace(/^::ffff:(?=\d+\.)/i, '');
@@ -8,7 +8,7 @@ function normalizeIp(value) {
   return null;
 }
 
-export function semanticMiddleware(analyze = createEditorProvider().interpret, { trustedProxyIps = '', variants } = {}) {
+export function semanticMiddleware(analyze = createStudioProvider().interpret, { trustedProxyIps = '', variants, multiple } = {}) {
   const trusted = new Set(trustedProxyIps.split(',').map(value => {
     if (!value.trim()) return null;
     const ip = normalizeIp(value);
@@ -48,15 +48,20 @@ export function semanticMiddleware(analyze = createEditorProvider().interpret, {
         body += chunk;
         if (Buffer.byteLength(body) > 4096) return send(413, { error: 'Запрос слишком большой.' });
       }
-      let prompt, requestVariants;
-      try { ({ prompt, variants: requestVariants } = JSON.parse(body)); } catch { return send(400, { error: 'Не удалось прочитать запрос.' }); }
-      if(requestVariants!==undefined&&typeof requestVariants!=='boolean')return send(400,{error:'Неизвестный режим подбора.'});
+      let prompt, requestVariants, multipleThemes;
+      try { ({ prompt, variants: requestVariants, multipleThemes } = JSON.parse(body)); } catch { return send(400, { error: 'Не удалось прочитать запрос.' }); }
+      if((requestVariants!==undefined&&typeof requestVariants!=='boolean')||
+        (multipleThemes!==undefined&&typeof multipleThemes!=='boolean'))return send(400,{error:'Неизвестный режим подбора.'});
       if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 200) return send(400, { error: 'Введите замысел длиной от 1 до 200 символов.' });
       const visitor = visitorAddress(req), now = Date.now();
       if (requests.size > 1000) requests.clear();
       const window = requests.get(visitor);
       if (window && window.until > now && window.count >= 20) return send(429, { error: 'Слишком много запросов. Попробуйте немного позже.' });
       requests.set(visitor, window && window.until > now ? { ...window, count: window.count + 1 } : { until: now + 60000, count: 1 });
+      if(multipleThemes){
+        if(!multiple)return send(400,{error:'Несколько тем доступны в локальном режиме E5.'});
+        return send(200,requestVariants?{variants:await multiple.variants(prompt)}:await multiple.interpret(prompt));
+      }
       if(requestVariants)return send(200,{variants:variants?await variants(prompt):[]});
       return send(200, await analyze(prompt));
     } catch {
@@ -66,7 +71,7 @@ export function semanticMiddleware(analyze = createEditorProvider().interpret, {
 }
 
 export default function semanticPlugin(config = process.env) {
-  const provider = createEditorProvider(config);
+  const provider = createStudioProvider(config);
   return {
     name: 'semantic-library-search',
     configureServer(server) { server.middlewares.use(semanticMiddleware(provider.interpret,provider)); },

@@ -55,6 +55,7 @@ export function useComposition(
     namedObjects.entries.some((entry) => entry.key === key && entry.role === libraryRole);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [multipleThemes, setMultipleThemes] = useState(false);
   const [previewFirst, setPreviewFirst] = useState(true);
   const [selection, setSelection] = useState<Selection | null>(null);
   const [review, setReview] = useState<{ proposal: Proposal; applied: Layer[] | null } | null>(null);
@@ -197,7 +198,7 @@ export function useComposition(
       setError('Расскажите, о чём должна быть иллюстрация.');
       return;
     }
-    if (matchesSavingsExample(prompt)) {
+    if (!multipleThemes && matchesSavingsExample(prompt)) {
       if (previewFirst) setReview({ proposal: savingsProposal(), applied: null });
       else openExample(SAVINGS_EXAMPLE);
       return;
@@ -208,7 +209,7 @@ export function useComposition(
     const timeout = setTimeout(() => request.abort(), 120000);
     setBusy(true);
     try {
-      const result = await interpretIdea(prompt, request.signal);
+      const result = await interpretIdea(prompt, request.signal, multipleThemes);
       if (analysisRequest.current !== request) return;
       setSelection({ prompt, result, applied: null });
       if (!result.matches.length) {
@@ -302,6 +303,8 @@ export function useComposition(
     error,
     previewFirst,
     setPreviewFirst,
+    multipleThemes,
+    setMultipleThemes,
     selection,
     interpretation,
     waitingApproval,

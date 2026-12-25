@@ -20,6 +20,8 @@ export function CompositionForm({ form, scene }: { form: ReturnType<typeof useCo
     error,
     previewFirst,
     setPreviewFirst,
+    multipleThemes,
+    setMultipleThemes,
     selection,
     interpretation,
     waitingApproval,
@@ -88,6 +90,13 @@ export function CompositionForm({ form, scene }: { form: ReturnType<typeof useCo
             <span>Ctrl / ⌘ + Enter</span>
             <span>{prompt.length}/200</span>
           </div>
+          {!waitingApproval && (
+            <label className="idea-review-option" title="Для заголовков, где важны сразу несколько тем. В локальном режиме E5">
+              <input type="checkbox" checked={multipleThemes} disabled={busy}
+                onChange={(e) => setMultipleThemes(e.target.checked)} />
+              В замысле несколько тем
+            </label>
+          )}
           {!waitingApproval && (
             <label className="idea-review-option">
               <input

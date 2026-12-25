@@ -3,7 +3,7 @@ import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { parsePrompt } from '../../server/prompt-objects.mjs';
-import { createInterpretProvider } from '../../server/active.mjs';
+import { createStudioProvider } from '../../server/studio-provider.mjs';
 import { semanticMiddleware } from '../../server/semantic-plugin.mjs';
 import { encoders } from '../../server/learning/encoder.mjs';
 import dev from '../../tests/fixtures/ideas-dev.json' with { type: 'json' };
@@ -16,7 +16,7 @@ for (const name of ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'o
   const file = await stat(join(cache, model, revision, name));
   if (!file.isFile() || !file.size) throw Error(`Incomplete local model: ${name}`);
 }
-const provider = createInterpretProvider({ INTERPRET_PROVIDER: ranker ? 'ranker' : 'local', MODEL_CACHE_DIR: cache });
+const provider = createStudioProvider({ INTERPRET_PROVIDER: ranker ? 'ranker' : 'local', MODEL_CACHE_DIR: cache });
 
 // Exclude literal-only requests. Sample across the ordered categories, with
 // disjoint inputs for the two uncached runs and identical inputs for the replay.

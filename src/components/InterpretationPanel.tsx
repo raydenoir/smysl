@@ -70,7 +70,7 @@ function ReviewChoices({ result, prompt, thumbnail, onAccept, onCancel }: Requir
       controller.abort();
       setStatus('error');
     }, 120000);
-    interpretVariants(prompt, controller.signal).then(variants => {
+    interpretVariants(prompt, controller.signal, result.method === 'sets-v6-multi').then(variants => {
       if (controller.signal.aborted) return;
       setDrafts(existing => [...existing, ...variants.map(draft)]);
       setStatus(variants.length ? 'idle' : 'empty');
@@ -81,7 +81,7 @@ function ReviewChoices({ result, prompt, thumbnail, onAccept, onCancel }: Requir
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [prompt, status]);
+  }, [prompt, status, result.method]);
 
   useEffect(() => {
     // Leave focus on the canvas if a late answer arrived during a manual edit.
@@ -120,7 +120,7 @@ function ReviewChoices({ result, prompt, thumbnail, onAccept, onCancel }: Requir
         <button type="button" onClick={onCancel} aria-label="Отменить подбор"><X size={15}/></button>
       </header>
       <p id="review-hint">{hint}</p>
-      {result.method === 'sets-v6' && (
+      {(result.method === 'sets-v6' || result.method === 'sets-v6-multi') && (
         <div className="idea-variants" role="group" aria-label="Варианты подбора" aria-live="polite">
           {drafts.map(({ name }, index) => (
             <button type="button" key={index}

@@ -33,6 +33,20 @@ function proposal(...keys: string[]): Interpretation {
 const original = proposal('book', 'pen');
 const variants = [proposal('phone', 'lamp'), proposal('headphones')];
 
+it('keeps the explicit multi-theme choice for the initial answer and alternatives', async () => {
+  const multi = (value: Interpretation) => ({...value, method:'sets-v6-multi'});
+  vi.mocked(fetch).mockResolvedValueOnce(reply(multi(original)))
+    .mockResolvedValueOnce(reply({variants: variants.map(multi)}));
+  render(<App/>);
+  fireEvent.change(idea(), { target: { value: prompt } });
+  fireEvent.click(screen.getByLabelText('В замысле несколько тем'));
+  fireEvent.click(button('Подобрать образы'));
+  fireEvent.click(await screen.findByRole('button',{name:'Другие варианты'}));
+  await screen.findByRole('button',{name:/Телефон, Лампа/});
+  const requests=vi.mocked(fetch).mock.calls.map(([,init])=>JSON.parse(String(init?.body)));
+  expect(requests).toEqual([{prompt,multipleThemes:true},{prompt,variants:true,multipleThemes:true}]);
+});
+
 async function review(result = original) {
   vi.mocked(fetch).mockResolvedValueOnce(reply(result));
   const view = render(<App/>);
