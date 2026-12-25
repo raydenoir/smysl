@@ -1,0 +1,877 @@
+[
+  {
+    "id": "revision-pairs-001",
+    "rules": [
+      "headphones"
+    ],
+    "previous": [
+      "headphones",
+      "book"
+    ],
+    "current": [
+      "headphones",
+      "book"
+    ]
+  },
+  {
+    "id": "revision-pairs-002",
+    "rules": [
+      "bank",
+      "book"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "revision-pairs-003",
+    "rules": [
+      "plane",
+      "phone"
+    ],
+    "previous": [
+      "plane",
+      "phone"
+    ],
+    "current": [
+      "plane",
+      "phone"
+    ]
+  },
+  {
+    "id": "revision-pairs-004",
+    "rules": [
+      "phone"
+    ],
+    "previous": [
+      "phone"
+    ],
+    "current": [
+      "phone"
+    ]
+  },
+  {
+    "id": "revision-pairs-005",
+    "rules": [
+      "trophy",
+      "puzzle"
+    ],
+    "previous": [
+      "trophy",
+      "puzzle"
+    ],
+    "current": [
+      "trophy",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "revision-pairs-006",
+    "rules": [
+      "puzzle",
+      "lamp"
+    ],
+    "previous": [
+      "lamp",
+      "puzzle"
+    ],
+    "current": [
+      "lamp",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "revision-pairs-007",
+    "rules": [
+      "coin"
+    ],
+    "previous": [
+      "coin",
+      "chart"
+    ],
+    "current": [
+      "coin",
+      "chart"
+    ]
+  },
+  {
+    "id": "revision-pairs-008",
+    "rules": [
+      "coin",
+      "clock"
+    ],
+    "previous": [
+      "coin",
+      "clock"
+    ],
+    "current": [
+      "coin",
+      "clock"
+    ]
+  },
+  {
+    "id": "revision-pairs-009",
+    "rules": [
+      "cup",
+      "wallet"
+    ],
+    "previous": [
+      "cup",
+      "wallet"
+    ],
+    "current": [
+      "cup",
+      "wallet"
+    ]
+  },
+  {
+    "id": "revision-pairs-010",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase",
+      "wallet"
+    ],
+    "current": [
+      "suitcase",
+      "wallet"
+    ]
+  },
+  {
+    "id": "revision-pairs-011",
+    "rules": [
+      "headphones",
+      "pen"
+    ],
+    "previous": [
+      "headphones",
+      "laptop"
+    ],
+    "current": [
+      "headphones",
+      "laptop"
+    ]
+  },
+  {
+    "id": "revision-pairs-012",
+    "rules": [
+      "compass",
+      "headphones"
+    ],
+    "previous": [
+      "headphones",
+      "compass"
+    ],
+    "current": [
+      "headphones",
+      "compass"
+    ]
+  },
+  {
+    "id": "revision-pairs-013",
+    "rules": [
+      "robot",
+      "lamp"
+    ],
+    "previous": [
+      "robot",
+      "lamp"
+    ],
+    "current": [
+      "robot",
+      "lamp"
+    ]
+  },
+  {
+    "id": "revision-pairs-014",
+    "rules": [
+      "book",
+      "lamp",
+      "pen"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "book",
+      "lamp",
+      "pen"
+    ]
+  },
+  {
+    "id": "revision-pairs-015",
+    "rules": [
+      "diploma",
+      "book",
+      "flowers"
+    ],
+    "previous": [
+      "diploma",
+      "flowers"
+    ],
+    "current": [
+      "diploma",
+      "flowers"
+    ]
+  },
+  {
+    "id": "revision-pairs-016",
+    "rules": [
+      "flowers",
+      "envelope"
+    ],
+    "previous": [
+      "flowers",
+      "envelope"
+    ],
+    "current": [
+      "flowers",
+      "envelope"
+    ]
+  },
+  {
+    "id": "revision-pairs-017",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "folder",
+      "cloud"
+    ],
+    "current": [
+      "folder",
+      "cloud"
+    ]
+  },
+  {
+    "id": "revision-pairs-018",
+    "rules": [
+      "briefcase",
+      "folder"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "briefcase",
+      "folder"
+    ]
+  },
+  {
+    "id": "revision-pairs-019",
+    "rules": [
+      "pen"
+    ],
+    "previous": [
+      "pen",
+      "calendar"
+    ],
+    "current": [
+      "pen",
+      "calendar"
+    ]
+  },
+  {
+    "id": "revision-pairs-020",
+    "rules": [
+      "book",
+      "pen"
+    ],
+    "previous": [
+      "book",
+      "pen"
+    ],
+    "current": [
+      "book",
+      "pen"
+    ]
+  },
+  {
+    "id": "revision-pairs-021",
+    "rules": [
+      "clock",
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "target",
+      "calendar"
+    ]
+  },
+  {
+    "id": "revision-pairs-022",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "clock",
+      "chip"
+    ]
+  },
+  {
+    "id": "revision-pairs-023",
+    "rules": [
+      "shield",
+      "envelope"
+    ],
+    "previous": [
+      "shield",
+      "envelope"
+    ],
+    "current": [
+      "shield",
+      "envelope"
+    ]
+  },
+  {
+    "id": "revision-pairs-024",
+    "rules": [
+      "key",
+      "envelope"
+    ],
+    "previous": [
+      "key",
+      "envelope"
+    ],
+    "current": [
+      "key",
+      "envelope"
+    ]
+  },
+  {
+    "id": "revision-pairs-025",
+    "rules": [
+      "card",
+      "target"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "target",
+      "card"
+    ]
+  },
+  {
+    "id": "revision-pairs-026",
+    "rules": [
+      "puzzle",
+      "target"
+    ],
+    "previous": [
+      "puzzle",
+      "target"
+    ],
+    "current": [
+      "puzzle",
+      "target"
+    ]
+  },
+  {
+    "id": "revision-pairs-027",
+    "rules": [
+      "laptop"
+    ],
+    "previous": [
+      "plane"
+    ],
+    "current": [
+      "plane"
+    ]
+  },
+  {
+    "id": "revision-pairs-028",
+    "rules": [
+      "laptop",
+      "key",
+      "clock"
+    ],
+    "previous": [
+      "laptop",
+      "key"
+    ],
+    "current": [
+      "laptop",
+      "key"
+    ]
+  },
+  {
+    "id": "revision-pairs-029",
+    "rules": [
+      "chip",
+      "robot",
+      "book"
+    ],
+    "previous": [
+      "chip",
+      "robot"
+    ],
+    "current": [
+      "chip",
+      "robot"
+    ]
+  },
+  {
+    "id": "revision-pairs-030",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy",
+      "chip"
+    ],
+    "current": [
+      "trophy",
+      "chip"
+    ]
+  },
+  {
+    "id": "revision-pairs-031",
+    "rules": [
+      "cloud",
+      "phone"
+    ],
+    "previous": [
+      "phone",
+      "cloud"
+    ],
+    "current": [
+      "phone",
+      "cloud"
+    ]
+  },
+  {
+    "id": "revision-pairs-032",
+    "rules": [
+      "cloud",
+      "shield"
+    ],
+    "previous": [
+      "cloud",
+      "shield"
+    ],
+    "current": [
+      "cloud",
+      "shield"
+    ]
+  },
+  {
+    "id": "revision-pairs-033",
+    "rules": [
+      "robot",
+      "folder",
+      "envelope"
+    ],
+    "previous": [
+      "folder",
+      "robot"
+    ],
+    "current": [
+      "folder",
+      "robot"
+    ]
+  },
+  {
+    "id": "revision-pairs-034",
+    "rules": [
+      "robot",
+      "cup"
+    ],
+    "previous": [
+      "robot",
+      "cup"
+    ],
+    "current": [
+      "robot",
+      "cup"
+    ]
+  },
+  {
+    "id": "revision-pairs-035",
+    "rules": [
+      "laptop",
+      "briefcase"
+    ],
+    "previous": [
+      "briefcase",
+      "laptop"
+    ],
+    "current": [
+      "briefcase",
+      "laptop"
+    ]
+  },
+  {
+    "id": "revision-pairs-036",
+    "rules": [
+      "briefcase",
+      "coin"
+    ],
+    "previous": [
+      "briefcase",
+      "coin"
+    ],
+    "current": [
+      "briefcase",
+      "coin"
+    ]
+  },
+  {
+    "id": "revision-pairs-037",
+    "rules": [
+      "diploma",
+      "calendar"
+    ],
+    "previous": [
+      "calendar",
+      "diploma"
+    ],
+    "current": [
+      "calendar",
+      "diploma"
+    ]
+  },
+  {
+    "id": "revision-pairs-038",
+    "rules": [
+      "diploma",
+      "bank",
+      "book"
+    ],
+    "previous": [
+      "diploma",
+      "bank"
+    ],
+    "current": [
+      "diploma",
+      "bank"
+    ]
+  },
+  {
+    "id": "revision-pairs-039",
+    "rules": [
+      "trophy",
+      "chart"
+    ],
+    "previous": [
+      "trophy",
+      "chart"
+    ],
+    "current": [
+      "trophy",
+      "chart"
+    ]
+  },
+  {
+    "id": "revision-pairs-040",
+    "rules": [
+      "trophy",
+      "envelope"
+    ],
+    "previous": [
+      "envelope",
+      "trophy"
+    ],
+    "current": [
+      "envelope",
+      "trophy"
+    ]
+  },
+  {
+    "id": "revision-pairs-041",
+    "rules": [
+      "card"
+    ],
+    "previous": [
+      "card",
+      "wallet"
+    ],
+    "current": [
+      "card",
+      "wallet"
+    ]
+  },
+  {
+    "id": "revision-pairs-042",
+    "rules": [
+      "card"
+    ],
+    "previous": [
+      "card",
+      "chip"
+    ],
+    "current": [
+      "card",
+      "chip"
+    ]
+  },
+  {
+    "id": "revision-pairs-043",
+    "rules": [
+      "bank",
+      "coin",
+      "target"
+    ],
+    "previous": [
+      "target",
+      "bank"
+    ],
+    "current": [
+      "target",
+      "bank"
+    ]
+  },
+  {
+    "id": "revision-pairs-044",
+    "rules": [
+      "bank"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "revision-pairs-045",
+    "rules": [
+      "briefcase"
+    ],
+    "previous": [
+      "briefcase",
+      "chart"
+    ],
+    "current": [
+      "briefcase",
+      "chart"
+    ]
+  },
+  {
+    "id": "revision-pairs-046",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "revision-pairs-047",
+    "rules": [
+      "compass"
+    ],
+    "previous": [
+      "plane",
+      "compass"
+    ],
+    "current": [
+      "plane",
+      "compass"
+    ]
+  },
+  {
+    "id": "revision-pairs-048",
+    "rules": [
+      "plane",
+      "headphones"
+    ],
+    "previous": [
+      "headphones",
+      "plane"
+    ],
+    "current": [
+      "headphones",
+      "plane"
+    ]
+  },
+  {
+    "id": "revision-pairs-049",
+    "rules": [
+      "compass",
+      "book"
+    ],
+    "previous": [
+      "compass",
+      "book"
+    ],
+    "current": [
+      "compass",
+      "book"
+    ]
+  },
+  {
+    "id": "revision-pairs-050",
+    "rules": [
+      "compass",
+      "lamp",
+      "flowers"
+    ],
+    "previous": [
+      "lamp",
+      "compass"
+    ],
+    "current": [
+      "lamp",
+      "compass"
+    ]
+  },
+  {
+    "id": "revision-pairs-051",
+    "rules": [
+      "suitcase",
+      "folder"
+    ],
+    "previous": [
+      "folder",
+      "suitcase"
+    ],
+    "current": [
+      "folder",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "revision-pairs-052",
+    "rules": [
+      "suitcase",
+      "pen"
+    ],
+    "previous": [
+      "pen",
+      "suitcase"
+    ],
+    "current": [
+      "pen",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "revision-pairs-053",
+    "rules": [
+      "card"
+    ],
+    "previous": [
+      "card",
+      "shield"
+    ],
+    "current": [
+      "card",
+      "shield"
+    ]
+  },
+  {
+    "id": "revision-pairs-054",
+    "rules": [
+      "shield",
+      "phone"
+    ],
+    "previous": [
+      "shield",
+      "phone"
+    ],
+    "current": [
+      "shield",
+      "phone"
+    ]
+  },
+  {
+    "id": "revision-pairs-055",
+    "rules": [
+      "key"
+    ],
+    "previous": [
+      "key",
+      "cloud"
+    ],
+    "current": [
+      "key",
+      "cloud"
+    ]
+  },
+  {
+    "id": "revision-pairs-056",
+    "rules": [
+      "key",
+      "coin"
+    ],
+    "previous": [
+      "key",
+      "coin"
+    ],
+    "current": [
+      "key",
+      "coin"
+    ]
+  },
+  {
+    "id": "revision-pairs-057",
+    "rules": [
+      "cup",
+      "flowers"
+    ],
+    "previous": [
+      "cup",
+      "flowers"
+    ],
+    "current": [
+      "cup",
+      "flowers"
+    ]
+  },
+  {
+    "id": "revision-pairs-058",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup",
+      "clock"
+    ],
+    "current": [
+      "cup",
+      "clock"
+    ]
+  },
+  {
+    "id": "revision-pairs-059",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "wallet",
+      "calendar"
+    ],
+    "current": [
+      "wallet",
+      "calendar"
+    ]
+  },
+  {
+    "id": "revision-pairs-060",
+    "rules": [
+      "suitcase",
+      "calendar"
+    ],
+    "previous": [
+      "calendar",
+      "suitcase"
+    ],
+    "current": [
+      "calendar",
+      "suitcase"
+    ]
+  }
+]

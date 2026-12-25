@@ -1,0 +1,800 @@
+[
+  {
+    "id": "rev-fig-01",
+    "rules": [
+      "suitcase",
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-02",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-03",
+    "rules": [
+      "cup",
+      "phone"
+    ],
+    "previous": [
+      "cup",
+      "phone"
+    ],
+    "current": [
+      "cup",
+      "phone"
+    ]
+  },
+  {
+    "id": "rev-fig-04",
+    "rules": [],
+    "previous": [
+      "clock"
+    ],
+    "current": [
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-fig-05",
+    "rules": [
+      "puzzle",
+      "target"
+    ],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy"
+    ]
+  },
+  {
+    "id": "rev-fig-06",
+    "rules": [
+      "laptop",
+      "puzzle"
+    ],
+    "previous": [
+      "laptop",
+      "puzzle"
+    ],
+    "current": [
+      "laptop",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-fig-07",
+    "rules": [
+      "suitcase",
+      "coin"
+    ],
+    "previous": [
+      "coin"
+    ],
+    "current": [
+      "coin",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-08",
+    "rules": [
+      "folder",
+      "coin"
+    ],
+    "previous": [
+      "coin",
+      "trophy"
+    ],
+    "current": [
+      "coin",
+      "trophy"
+    ]
+  },
+  {
+    "id": "rev-fig-09",
+    "rules": [
+      "cup",
+      "coin"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup",
+      "wallet"
+    ]
+  },
+  {
+    "id": "rev-fig-10",
+    "rules": [
+      "suitcase",
+      "wallet"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet"
+    ]
+  },
+  {
+    "id": "rev-fig-11",
+    "rules": [
+      "headphones"
+    ],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones"
+    ]
+  },
+  {
+    "id": "rev-fig-12",
+    "rules": [],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones"
+    ]
+  },
+  {
+    "id": "rev-fig-13",
+    "rules": [
+      "lamp"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp",
+      "plane"
+    ]
+  },
+  {
+    "id": "rev-fig-14",
+    "rules": [
+      "book",
+      "lamp"
+    ],
+    "previous": [
+      "book",
+      "lamp"
+    ],
+    "current": [
+      "book",
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-fig-15",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers",
+      "book"
+    ],
+    "current": [
+      "flowers",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-16",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "rev-fig-17",
+    "rules": [
+      "folder",
+      "wallet"
+    ],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder"
+    ]
+  },
+  {
+    "id": "rev-fig-18",
+    "rules": [
+      "suitcase",
+      "folder"
+    ],
+    "previous": [
+      "suitcase",
+      "folder"
+    ],
+    "current": [
+      "suitcase",
+      "folder"
+    ]
+  },
+  {
+    "id": "rev-fig-19",
+    "rules": [
+      "book",
+      "pen"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book",
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-fig-20",
+    "rules": [
+      "cup",
+      "book",
+      "pen"
+    ],
+    "previous": [
+      "cup",
+      "pen"
+    ],
+    "current": [
+      "cup",
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-fig-21",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book",
+      "clock"
+    ],
+    "current": [
+      "book",
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-fig-22",
+    "rules": [
+      "plane"
+    ],
+    "previous": [
+      "plane",
+      "clock"
+    ],
+    "current": [
+      "plane",
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-fig-23",
+    "rules": [
+      "envelope"
+    ],
+    "previous": [
+      "envelope"
+    ],
+    "current": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "rev-fig-24",
+    "rules": [
+      "briefcase",
+      "envelope"
+    ],
+    "previous": [
+      "envelope",
+      "briefcase"
+    ],
+    "current": [
+      "envelope",
+      "briefcase"
+    ]
+  },
+  {
+    "id": "rev-fig-25",
+    "rules": [
+      "suitcase",
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "suitcase",
+      "target"
+    ]
+  },
+  {
+    "id": "rev-fig-26",
+    "rules": [
+      "book",
+      "target"
+    ],
+    "previous": [
+      "target",
+      "book"
+    ],
+    "current": [
+      "target",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-27",
+    "rules": [
+      "laptop"
+    ],
+    "previous": [
+      "laptop"
+    ],
+    "current": [
+      "laptop"
+    ]
+  },
+  {
+    "id": "rev-fig-28",
+    "rules": [
+      "pen"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-29",
+    "rules": [
+      "clock",
+      "chip"
+    ],
+    "previous": [
+      "clock",
+      "chip"
+    ],
+    "current": [
+      "clock",
+      "chip"
+    ]
+  },
+  {
+    "id": "rev-fig-30",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup",
+      "chip"
+    ],
+    "current": [
+      "cup",
+      "chip"
+    ]
+  },
+  {
+    "id": "rev-fig-31",
+    "rules": [
+      "suitcase",
+      "flowers"
+    ],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-32",
+    "rules": [],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-fig-33",
+    "rules": [
+      "robot",
+      "cup"
+    ],
+    "previous": [
+      "cup",
+      "robot"
+    ],
+    "current": [
+      "cup",
+      "robot"
+    ]
+  },
+  {
+    "id": "rev-fig-34",
+    "rules": [
+      "robot",
+      "envelope"
+    ],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "robot"
+    ]
+  },
+  {
+    "id": "rev-fig-35",
+    "rules": [
+      "briefcase",
+      "plane"
+    ],
+    "previous": [
+      "plane",
+      "briefcase"
+    ],
+    "current": [
+      "plane",
+      "briefcase"
+    ]
+  },
+  {
+    "id": "rev-fig-36",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "cup",
+      "briefcase"
+    ]
+  },
+  {
+    "id": "rev-fig-37",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "rev-fig-38",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma",
+      "card"
+    ]
+  },
+  {
+    "id": "rev-fig-39",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy",
+      "card"
+    ]
+  },
+  {
+    "id": "rev-fig-40",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy",
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-fig-41",
+    "rules": [
+      "cup",
+      "wallet"
+    ],
+    "previous": [
+      "cup",
+      "card"
+    ],
+    "current": [
+      "cup",
+      "card"
+    ]
+  },
+  {
+    "id": "rev-fig-42",
+    "rules": [
+      "card"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "card"
+    ]
+  },
+  {
+    "id": "rev-fig-43",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-44",
+    "rules": [
+      "bank"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "rev-fig-45",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "chart",
+      "book"
+    ],
+    "current": [
+      "chart",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-46",
+    "rules": [
+      "plane",
+      "cup"
+    ],
+    "previous": [
+      "cup",
+      "chart"
+    ],
+    "current": [
+      "cup",
+      "chart"
+    ]
+  },
+  {
+    "id": "rev-fig-47",
+    "rules": [
+      "plane",
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "plane",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-48",
+    "rules": [],
+    "previous": [],
+    "current": [
+      "plane"
+    ]
+  },
+  {
+    "id": "rev-fig-49",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass"
+    ]
+  },
+  {
+    "id": "rev-fig-50",
+    "rules": [],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass"
+    ]
+  },
+  {
+    "id": "rev-fig-51",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy",
+      "suitcase"
+    ],
+    "current": [
+      "trophy",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-52",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-fig-53",
+    "rules": [
+      "bank",
+      "shield"
+    ],
+    "previous": [
+      "shield",
+      "bank"
+    ],
+    "current": [
+      "shield",
+      "bank"
+    ]
+  },
+  {
+    "id": "rev-fig-54",
+    "rules": [
+      "shield",
+      "book"
+    ],
+    "previous": [
+      "shield",
+      "book"
+    ],
+    "current": [
+      "shield",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-55",
+    "rules": [
+      "key",
+      "book"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "key"
+    ]
+  },
+  {
+    "id": "rev-fig-56",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "key",
+      "book"
+    ],
+    "current": [
+      "key",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-fig-57",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "rev-fig-58",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "rev-fig-59",
+    "rules": [
+      "key",
+      "book"
+    ],
+    "previous": [
+      "key",
+      "calendar"
+    ],
+    "current": [
+      "key",
+      "calendar"
+    ]
+  },
+  {
+    "id": "rev-fig-60",
+    "rules": [
+      "suitcase",
+      "calendar"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "calendar",
+      "suitcase"
+    ]
+  }
+]

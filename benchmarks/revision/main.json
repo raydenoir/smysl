@@ -1,0 +1,1835 @@
+[
+  {
+    "id": "rev-main-single-01",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book"
+    ]
+  },
+  {
+    "id": "rev-main-single-02",
+    "rules": [
+      "phone"
+    ],
+    "previous": [
+      "phone"
+    ],
+    "current": [
+      "phone"
+    ]
+  },
+  {
+    "id": "rev-main-single-03",
+    "rules": [
+      "puzzle"
+    ],
+    "previous": [
+      "puzzle"
+    ],
+    "current": [
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-single-04",
+    "rules": [
+      "coin"
+    ],
+    "previous": [
+      "coin"
+    ],
+    "current": [
+      "coin"
+    ]
+  },
+  {
+    "id": "rev-main-single-05",
+    "rules": [
+      "headphones"
+    ],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones"
+    ]
+  },
+  {
+    "id": "rev-main-single-06",
+    "rules": [
+      "lamp"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-main-single-07",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "rev-main-single-08",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder"
+    ]
+  },
+  {
+    "id": "rev-main-single-09",
+    "rules": [
+      "pen"
+    ],
+    "previous": [
+      "pen"
+    ],
+    "current": [
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-main-single-10",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet"
+    ]
+  },
+  {
+    "id": "rev-main-single-11",
+    "rules": [
+      "clock"
+    ],
+    "previous": [
+      "clock"
+    ],
+    "current": [
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-main-single-12",
+    "rules": [
+      "envelope"
+    ],
+    "previous": [
+      "envelope"
+    ],
+    "current": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "rev-main-single-13",
+    "rules": [
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "target"
+    ]
+  },
+  {
+    "id": "rev-main-single-14",
+    "rules": [
+      "laptop"
+    ],
+    "previous": [],
+    "current": [
+      "laptop"
+    ]
+  },
+  {
+    "id": "rev-main-single-15",
+    "rules": [
+      "chip",
+      "pen"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "rev-main-single-16",
+    "rules": [],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-main-single-17",
+    "rules": [
+      "robot"
+    ],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "robot"
+    ]
+  },
+  {
+    "id": "rev-main-single-18",
+    "rules": [
+      "briefcase"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "briefcase"
+    ]
+  },
+  {
+    "id": "rev-main-single-19",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "rev-main-single-20",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy"
+    ]
+  },
+  {
+    "id": "rev-main-single-21",
+    "rules": [
+      "card"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "card"
+    ]
+  },
+  {
+    "id": "rev-main-single-22",
+    "rules": [
+      "bank"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "rev-main-single-23",
+    "rules": [
+      "chart"
+    ],
+    "previous": [
+      "chart"
+    ],
+    "current": [
+      "chart"
+    ]
+  },
+  {
+    "id": "rev-main-single-24",
+    "rules": [
+      "plane"
+    ],
+    "previous": [
+      "plane"
+    ],
+    "current": [
+      "plane"
+    ]
+  },
+  {
+    "id": "rev-main-single-25",
+    "rules": [
+      "compass"
+    ],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass"
+    ]
+  },
+  {
+    "id": "rev-main-single-26",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-main-single-27",
+    "rules": [
+      "shield"
+    ],
+    "previous": [
+      "shield"
+    ],
+    "current": [
+      "shield"
+    ]
+  },
+  {
+    "id": "rev-main-single-28",
+    "rules": [
+      "key"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "key"
+    ]
+  },
+  {
+    "id": "rev-main-single-29",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "rev-main-single-30",
+    "rules": [
+      "calendar"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "calendar"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-01",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-02",
+    "rules": [],
+    "previous": [
+      "phone"
+    ],
+    "current": [
+      "phone"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-03",
+    "rules": [],
+    "previous": [
+      "puzzle"
+    ],
+    "current": [
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-04",
+    "rules": [
+      "coin",
+      "clock"
+    ],
+    "previous": [
+      "coin"
+    ],
+    "current": [
+      "coin"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-05",
+    "rules": [
+      "headphones"
+    ],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-06",
+    "rules": [
+      "lamp"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-07",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-08",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-09",
+    "rules": [
+      "book",
+      "pen"
+    ],
+    "previous": [
+      "pen"
+    ],
+    "current": [
+      "pen",
+      "book"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-10",
+    "rules": [
+      "coin"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-11",
+    "rules": [
+      "phone"
+    ],
+    "previous": [
+      "phone"
+    ],
+    "current": [
+      "phone"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-12",
+    "rules": [
+      "envelope"
+    ],
+    "previous": [
+      "envelope"
+    ],
+    "current": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-13",
+    "rules": [
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "target"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-14",
+    "rules": [
+      "laptop",
+      "pen"
+    ],
+    "previous": [
+      "laptop"
+    ],
+    "current": [
+      "laptop",
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-15",
+    "rules": [
+      "chip"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-16",
+    "rules": [],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-17",
+    "rules": [],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "robot"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-18",
+    "rules": [
+      "briefcase",
+      "pen"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "briefcase",
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-19",
+    "rules": [
+      "diploma",
+      "book"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-20",
+    "rules": [
+      "trophy",
+      "puzzle"
+    ],
+    "previous": [
+      "trophy",
+      "puzzle"
+    ],
+    "current": [
+      "trophy",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-21",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "card",
+      "wallet"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-22",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-23",
+    "rules": [
+      "plane"
+    ],
+    "previous": [
+      "chart"
+    ],
+    "current": [
+      "chart"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-24",
+    "rules": [
+      "plane"
+    ],
+    "previous": [
+      "plane"
+    ],
+    "current": [
+      "plane",
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-25",
+    "rules": [],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-26",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-27",
+    "rules": [
+      "shield"
+    ],
+    "previous": [
+      "shield"
+    ],
+    "current": [
+      "shield"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-28",
+    "rules": [
+      "key",
+      "pen"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "key",
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-29",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "rev-main-figurative-30",
+    "rules": [
+      "diploma",
+      "calendar"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "calendar",
+      "diploma"
+    ]
+  },
+  {
+    "id": "rev-main-multi-01",
+    "rules": [
+      "book",
+      "headphones"
+    ],
+    "previous": [
+      "book",
+      "headphones"
+    ],
+    "current": [
+      "book",
+      "headphones"
+    ]
+  },
+  {
+    "id": "rev-main-multi-02",
+    "rules": [
+      "phone",
+      "card"
+    ],
+    "previous": [
+      "phone",
+      "card"
+    ],
+    "current": [
+      "phone",
+      "card"
+    ]
+  },
+  {
+    "id": "rev-main-multi-03",
+    "rules": [
+      "puzzle",
+      "trophy"
+    ],
+    "previous": [
+      "puzzle",
+      "trophy"
+    ],
+    "current": [
+      "puzzle",
+      "trophy"
+    ]
+  },
+  {
+    "id": "rev-main-multi-04",
+    "rules": [
+      "coin"
+    ],
+    "previous": [
+      "coin",
+      "chart"
+    ],
+    "current": [
+      "coin",
+      "chart"
+    ]
+  },
+  {
+    "id": "rev-main-multi-05",
+    "rules": [
+      "headphones",
+      "suitcase",
+      "plane"
+    ],
+    "previous": [
+      "headphones",
+      "suitcase",
+      "plane"
+    ],
+    "current": [
+      "headphones",
+      "suitcase",
+      "plane"
+    ]
+  },
+  {
+    "id": "rev-main-multi-06",
+    "rules": [
+      "lamp",
+      "pen"
+    ],
+    "previous": [
+      "pen",
+      "lamp"
+    ],
+    "current": [
+      "pen",
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-main-multi-07",
+    "rules": [
+      "flowers",
+      "envelope"
+    ],
+    "previous": [
+      "flowers",
+      "envelope"
+    ],
+    "current": [
+      "flowers",
+      "envelope"
+    ]
+  },
+  {
+    "id": "rev-main-multi-08",
+    "rules": [
+      "folder",
+      "shield"
+    ],
+    "previous": [
+      "folder",
+      "shield"
+    ],
+    "current": [
+      "folder",
+      "shield"
+    ]
+  },
+  {
+    "id": "rev-main-multi-09",
+    "rules": [
+      "pen",
+      "calendar"
+    ],
+    "previous": [
+      "pen",
+      "calendar"
+    ],
+    "current": [
+      "pen",
+      "calendar"
+    ]
+  },
+  {
+    "id": "rev-main-multi-10",
+    "rules": [
+      "wallet",
+      "bank"
+    ],
+    "previous": [
+      "wallet",
+      "bank"
+    ],
+    "current": [
+      "wallet",
+      "bank"
+    ]
+  },
+  {
+    "id": "rev-main-multi-11",
+    "rules": [
+      "cup",
+      "phone",
+      "clock"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup",
+      "phone",
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-main-multi-12",
+    "rules": [
+      "envelope",
+      "briefcase"
+    ],
+    "previous": [
+      "envelope",
+      "briefcase",
+      "flowers"
+    ],
+    "current": [
+      "envelope",
+      "briefcase",
+      "flowers"
+    ]
+  },
+  {
+    "id": "rev-main-multi-13",
+    "rules": [
+      "target",
+      "compass"
+    ],
+    "previous": [
+      "target",
+      "compass"
+    ],
+    "current": [
+      "target",
+      "compass"
+    ]
+  },
+  {
+    "id": "rev-main-multi-14",
+    "rules": [
+      "laptop",
+      "robot"
+    ],
+    "previous": [
+      "bg:laptop",
+      "robot"
+    ],
+    "current": [
+      "bg:laptop",
+      "robot"
+    ]
+  },
+  {
+    "id": "rev-main-multi-15",
+    "rules": [
+      "chip",
+      "phone"
+    ],
+    "previous": [
+      "chip",
+      "phone"
+    ],
+    "current": [
+      "chip",
+      "phone"
+    ]
+  },
+  {
+    "id": "rev-main-multi-16",
+    "rules": [
+      "laptop",
+      "phone",
+      "folder"
+    ],
+    "previous": [
+      "laptop",
+      "phone",
+      "cloud"
+    ],
+    "current": [
+      "laptop",
+      "phone",
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-main-multi-17",
+    "rules": [
+      "robot",
+      "puzzle"
+    ],
+    "previous": [
+      "robot",
+      "puzzle"
+    ],
+    "current": [
+      "robot",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-multi-18",
+    "rules": [
+      "diploma",
+      "briefcase"
+    ],
+    "previous": [
+      "diploma",
+      "briefcase"
+    ],
+    "current": [
+      "diploma",
+      "briefcase"
+    ]
+  },
+  {
+    "id": "rev-main-multi-19",
+    "rules": [
+      "diploma",
+      "book",
+      "pen"
+    ],
+    "previous": [
+      "diploma",
+      "book",
+      "pen"
+    ],
+    "current": [
+      "diploma",
+      "book",
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-main-multi-20",
+    "rules": [
+      "trophy",
+      "chart"
+    ],
+    "previous": [
+      "trophy",
+      "chart",
+      "puzzle"
+    ],
+    "current": [
+      "trophy",
+      "chart",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-multi-21",
+    "rules": [
+      "card",
+      "shield"
+    ],
+    "previous": [
+      "card",
+      "shield"
+    ],
+    "current": [
+      "card",
+      "shield"
+    ]
+  },
+  {
+    "id": "rev-main-multi-22",
+    "rules": [
+      "bank",
+      "suitcase"
+    ],
+    "previous": [
+      "bank",
+      "suitcase"
+    ],
+    "current": [
+      "bank",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-main-multi-23",
+    "rules": [
+      "chart",
+      "folder"
+    ],
+    "previous": [
+      "chart",
+      "folder"
+    ],
+    "current": [
+      "chart",
+      "folder"
+    ]
+  },
+  {
+    "id": "rev-main-multi-24",
+    "rules": [
+      "plane",
+      "calendar",
+      "book"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "plane",
+      "calendar"
+    ]
+  },
+  {
+    "id": "rev-main-multi-25",
+    "rules": [
+      "compass",
+      "lamp"
+    ],
+    "previous": [
+      "compass",
+      "lamp"
+    ],
+    "current": [
+      "compass",
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-main-multi-26",
+    "rules": [
+      "suitcase",
+      "laptop"
+    ],
+    "previous": [
+      "suitcase",
+      "laptop"
+    ],
+    "current": [
+      "suitcase",
+      "laptop"
+    ]
+  },
+  {
+    "id": "rev-main-multi-27",
+    "rules": [
+      "cloud",
+      "shield"
+    ],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "shield",
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-main-multi-28",
+    "rules": [
+      "key",
+      "envelope"
+    ],
+    "previous": [
+      "key",
+      "envelope"
+    ],
+    "current": [
+      "key",
+      "envelope"
+    ]
+  },
+  {
+    "id": "rev-main-multi-29",
+    "rules": [
+      "cup",
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book",
+      "cup"
+    ]
+  },
+  {
+    "id": "rev-main-multi-30",
+    "rules": [
+      "calendar",
+      "target",
+      "clock"
+    ],
+    "previous": [
+      "calendar",
+      "target",
+      "clock"
+    ],
+    "current": [
+      "calendar",
+      "target",
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-01",
+    "rules": [
+      "book",
+      "flowers",
+      "pen"
+    ],
+    "previous": [
+      "book",
+      "bg:flowers"
+    ],
+    "current": [
+      "book",
+      "bg:flowers"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-02",
+    "rules": [
+      "phone",
+      "bg:cloud"
+    ],
+    "previous": [
+      "phone",
+      "bg:cloud"
+    ],
+    "current": [
+      "phone",
+      "bg:cloud"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-03",
+    "rules": [
+      "puzzle"
+    ],
+    "previous": [
+      "puzzle"
+    ],
+    "current": [
+      "puzzle"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-04",
+    "rules": [
+      "coin",
+      "bg:wallet"
+    ],
+    "previous": [
+      "coin",
+      "bg:wallet"
+    ],
+    "current": [
+      "coin",
+      "bg:wallet"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-05",
+    "rules": [
+      "headphones",
+      "bg:book"
+    ],
+    "previous": [
+      "headphones",
+      "bg:book"
+    ],
+    "current": [
+      "headphones",
+      "bg:book"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-06",
+    "rules": [
+      "lamp"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-07",
+    "rules": [
+      "flowers",
+      "envelope"
+    ],
+    "previous": [
+      "flowers",
+      "bg:envelope"
+    ],
+    "current": [
+      "flowers",
+      "bg:envelope"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-08",
+    "rules": [
+      "folder",
+      "calendar"
+    ],
+    "previous": [
+      "folder",
+      "calendar"
+    ],
+    "current": [
+      "folder",
+      "calendar"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-09",
+    "rules": [
+      "pen",
+      "book"
+    ],
+    "previous": [
+      "pen",
+      "bg:book"
+    ],
+    "current": [
+      "pen",
+      "bg:book"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-10",
+    "rules": [
+      "wallet",
+      "card",
+      "pen"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-11",
+    "rules": [
+      "clock",
+      "cup"
+    ],
+    "previous": [
+      "clock",
+      "bg:cup"
+    ],
+    "current": [
+      "clock",
+      "bg:cup"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-12",
+    "rules": [
+      "envelope",
+      "bg:flowers"
+    ],
+    "previous": [
+      "envelope",
+      "bg:flowers"
+    ],
+    "current": [
+      "envelope",
+      "bg:flowers"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-13",
+    "rules": [
+      "target",
+      "compass"
+    ],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-14",
+    "rules": [
+      "bg:chip",
+      "laptop"
+    ],
+    "previous": [
+      "bg:chip",
+      "bg:laptop"
+    ],
+    "current": [
+      "bg:chip",
+      "bg:laptop"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-15",
+    "rules": [
+      "chip"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-16",
+    "rules": [
+      "shield",
+      "cloud",
+      "key"
+    ],
+    "previous": [
+      "bg:shield",
+      "cloud"
+    ],
+    "current": [
+      "bg:shield",
+      "cloud"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-17",
+    "rules": [
+      "robot",
+      "bg:laptop"
+    ],
+    "previous": [
+      "robot",
+      "bg:laptop"
+    ],
+    "current": [
+      "robot",
+      "bg:laptop"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-18",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-constraints-19",
+    "rules": [
+      "diploma",
+      "book"
+    ],
+    "previous": [
+      "diploma",
+      "bg:book"
+    ],
+    "current": [
+      "diploma",
+      "bg:book"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-20",
+    "rules": [
+      "trophy",
+      "bg:target"
+    ],
+    "previous": [
+      "trophy",
+      "bg:target"
+    ],
+    "current": [
+      "trophy",
+      "bg:target"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-21",
+    "rules": [
+      "card",
+      "bg:wallet"
+    ],
+    "previous": [
+      "card",
+      "bg:wallet"
+    ],
+    "current": [
+      "card",
+      "bg:wallet"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-22",
+    "rules": [
+      "bank",
+      "bg:chart",
+      "coin"
+    ],
+    "previous": [
+      "bank",
+      "bg:chart"
+    ],
+    "current": [
+      "bank",
+      "bg:chart"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-23",
+    "rules": [
+      "chart"
+    ],
+    "previous": [
+      "chart"
+    ],
+    "current": [
+      "chart"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-24",
+    "rules": [
+      "plane",
+      "bg:cloud",
+      "suitcase"
+    ],
+    "previous": [
+      "plane",
+      "bg:cloud"
+    ],
+    "current": [
+      "plane",
+      "bg:cloud"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-25",
+    "rules": [
+      "compass",
+      "bg:suitcase"
+    ],
+    "previous": [
+      "compass",
+      "bg:suitcase"
+    ],
+    "current": [
+      "compass",
+      "bg:suitcase"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-26",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-27",
+    "rules": [
+      "shield",
+      "bg:key"
+    ],
+    "previous": [
+      "shield",
+      "bg:key"
+    ],
+    "current": [
+      "shield",
+      "bg:key"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-28",
+    "rules": [
+      "key",
+      "bg:shield"
+    ],
+    "previous": [
+      "key",
+      "bg:shield"
+    ],
+    "current": [
+      "key",
+      "bg:shield"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-29",
+    "rules": [
+      "cup",
+      "clock"
+    ],
+    "previous": [
+      "cup",
+      "bg:clock"
+    ],
+    "current": [
+      "cup",
+      "bg:clock"
+    ]
+  },
+  {
+    "id": "rev-main-constraints-30",
+    "rules": [
+      "calendar"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "calendar"
+    ]
+  },
+  {
+    "id": "rev-main-reject-01",
+    "rules": [
+      "card"
+    ],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-02",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-03",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-04",
+    "rules": [
+      "pen"
+    ],
+    "previous": [],
+    "current": [
+      "pen"
+    ]
+  },
+  {
+    "id": "rev-main-reject-05",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-06",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-07",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-08",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-09",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-10",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-11",
+    "rules": [
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "target"
+    ]
+  },
+  {
+    "id": "rev-main-reject-12",
+    "rules": [
+      "chip"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "rev-main-reject-13",
+    "rules": [
+      "cup"
+    ],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-14",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-15",
+    "rules": [
+      "clock"
+    ],
+    "previous": [
+      "clock"
+    ],
+    "current": [
+      "clock"
+    ]
+  },
+  {
+    "id": "rev-main-reject-16",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-17",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-18",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-19",
+    "rules": [],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "rev-main-reject-20",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book"
+    ]
+  },
+  {
+    "id": "rev-main-reject-21",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-22",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-23",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-24",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-25",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-26",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-27",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-28",
+    "rules": [],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "rev-main-reject-29",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "rev-main-reject-30",
+    "rules": [],
+    "previous": [],
+    "current": []
+  }
+]

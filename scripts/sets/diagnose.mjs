@@ -14,7 +14,8 @@ const {spec}=verify();
 const model=read('server/sets/model.json');
 const project=projection(model.auxiliary);
 const report={};
-const served=process.argv.includes('--live') ? createEditorProvider({INTERPRET_PROVIDER:'ranker'}) : null;
+// This command reconstructs the original v6 experiment, including its policy.
+const served=process.argv.includes('--live') ? createEditorProvider({INTERPRET_PROVIDER:'ranker'},undefined,spec.config) : null;
 for(const name of ['blind','stress']){
   const rows=read(file(name));
   const records=read(home+(name==='stress'?'stress-':'')+'records.json').predictions.sets;

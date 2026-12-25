@@ -1,0 +1,1485 @@
+[
+  {
+    "id": "ss-001",
+    "rules": [
+      "book",
+      "pen"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "pen",
+      "book"
+    ]
+  },
+  {
+    "id": "ss-002",
+    "rules": [],
+    "previous": [
+      "puzzle"
+    ],
+    "current": [
+      "puzzle"
+    ]
+  },
+  {
+    "id": "ss-003",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "ss-004",
+    "rules": [
+      "trophy",
+      "chart"
+    ],
+    "previous": [
+      "trophy",
+      "chart"
+    ],
+    "current": [
+      "trophy",
+      "chart"
+    ]
+  },
+  {
+    "id": "ss-005",
+    "rules": [
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "target"
+    ]
+  },
+  {
+    "id": "ss-006",
+    "rules": [
+      "flowers",
+      "suitcase"
+    ],
+    "previous": [
+      "flowers",
+      "suitcase"
+    ],
+    "current": [
+      "flowers",
+      "suitcase"
+    ]
+  },
+  {
+    "id": "ss-007",
+    "rules": [
+      "envelope"
+    ],
+    "previous": [
+      "envelope"
+    ],
+    "current": [
+      "envelope",
+      "calendar"
+    ]
+  },
+  {
+    "id": "ss-008",
+    "rules": [],
+    "previous": [
+      "plane"
+    ],
+    "current": [
+      "plane"
+    ]
+  },
+  {
+    "id": "ss-009",
+    "rules": [],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "robot"
+    ]
+  },
+  {
+    "id": "ss-010",
+    "rules": [
+      "phone"
+    ],
+    "previous": [
+      "clock"
+    ],
+    "current": [
+      "phone",
+      "clock"
+    ]
+  },
+  {
+    "id": "ss-011",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-012",
+    "rules": [
+      "key"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "key",
+      "headphones"
+    ]
+  },
+  {
+    "id": "ss-013",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "card"
+    ]
+  },
+  {
+    "id": "ss-014",
+    "rules": [],
+    "previous": [
+      "shield",
+      "chip"
+    ],
+    "current": [
+      "shield",
+      "chip"
+    ]
+  },
+  {
+    "id": "ss-015",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder"
+    ]
+  },
+  {
+    "id": "ss-016",
+    "rules": [
+      "phone",
+      "pen"
+    ],
+    "previous": [
+      "phone"
+    ],
+    "current": [
+      "phone"
+    ]
+  },
+  {
+    "id": "ss-017",
+    "rules": [],
+    "previous": [],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "ss-018",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma",
+      "shield"
+    ],
+    "current": [
+      "diploma",
+      "shield"
+    ]
+  },
+  {
+    "id": "ss-019",
+    "rules": [
+      "coin",
+      "envelope"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "ss-020",
+    "rules": [
+      "lamp"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "ss-021",
+    "rules": [
+      "cup"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "ss-022",
+    "rules": [],
+    "previous": [
+      "chart"
+    ],
+    "current": [
+      "chip",
+      "chart"
+    ]
+  },
+  {
+    "id": "ss-023",
+    "rules": [
+      "cloud"
+    ],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud"
+    ]
+  },
+  {
+    "id": "ss-024",
+    "rules": [
+      "plane",
+      "wallet"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "plane",
+      "wallet"
+    ]
+  },
+  {
+    "id": "ss-025",
+    "rules": [],
+    "previous": [],
+    "current": [
+      "puzzle"
+    ]
+  },
+  {
+    "id": "ss-026",
+    "rules": [],
+    "previous": [
+      "shield"
+    ],
+    "current": [
+      "shield"
+    ]
+  },
+  {
+    "id": "ss-027",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy",
+      "lamp"
+    ]
+  },
+  {
+    "id": "ss-028",
+    "rules": [],
+    "previous": [
+      "laptop"
+    ],
+    "current": [
+      "laptop"
+    ]
+  },
+  {
+    "id": "ss-029",
+    "rules": [
+      "phone",
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "phone",
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-030",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book"
+    ]
+  },
+  {
+    "id": "ss-031",
+    "rules": [],
+    "previous": [
+      "plane"
+    ],
+    "current": [
+      "plane"
+    ]
+  },
+  {
+    "id": "ss-032",
+    "rules": [
+      "briefcase",
+      "phone"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "phone",
+      "briefcase"
+    ]
+  },
+  {
+    "id": "ss-033",
+    "rules": [],
+    "previous": [
+      "clock"
+    ],
+    "current": [
+      "clock"
+    ]
+  },
+  {
+    "id": "ss-034",
+    "rules": [
+      "headphones",
+      "clock"
+    ],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones",
+      "clock"
+    ]
+  },
+  {
+    "id": "ss-035",
+    "rules": [
+      "key",
+      "wallet"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "wallet",
+      "key"
+    ]
+  },
+  {
+    "id": "ss-036",
+    "rules": [
+      "bank"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "ss-037",
+    "rules": [
+      "chip"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "ss-038",
+    "rules": [],
+    "previous": [
+      "pen"
+    ],
+    "current": [
+      "pen"
+    ]
+  },
+  {
+    "id": "ss-039",
+    "rules": [
+      "cup",
+      "phone"
+    ],
+    "previous": [
+      "cup",
+      "phone"
+    ],
+    "current": [
+      "cup",
+      "phone"
+    ]
+  },
+  {
+    "id": "ss-040",
+    "rules": [
+      "card",
+      "plane"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "plane",
+      "card"
+    ]
+  },
+  {
+    "id": "ss-041",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "ss-042",
+    "rules": [
+      "bank",
+      "compass"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank",
+      "compass"
+    ]
+  },
+  {
+    "id": "ss-043",
+    "rules": [],
+    "previous": [],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "ss-044",
+    "rules": [
+      "calendar",
+      "flowers"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "calendar",
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-045",
+    "rules": [
+      "robot"
+    ],
+    "previous": [
+      "robot",
+      "chart"
+    ],
+    "current": [
+      "robot",
+      "chart"
+    ]
+  },
+  {
+    "id": "ss-046",
+    "rules": [],
+    "previous": [],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-047",
+    "rules": [
+      "folder",
+      "wallet"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "ss-048",
+    "rules": [
+      "briefcase",
+      "coin"
+    ],
+    "previous": [
+      "briefcase",
+      "coin"
+    ],
+    "current": [
+      "briefcase",
+      "coin"
+    ]
+  },
+  {
+    "id": "ss-049",
+    "rules": [
+      "shield"
+    ],
+    "previous": [
+      "shield"
+    ],
+    "current": [
+      "shield"
+    ]
+  },
+  {
+    "id": "ss-050",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "card"
+    ]
+  },
+  {
+    "id": "ss-051",
+    "rules": [
+      "laptop"
+    ],
+    "previous": [
+      "laptop"
+    ],
+    "current": [
+      "laptop"
+    ]
+  },
+  {
+    "id": "ss-052",
+    "rules": [
+      "cloud",
+      "folder"
+    ],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud",
+      "folder"
+    ]
+  },
+  {
+    "id": "ss-053",
+    "rules": [
+      "key"
+    ],
+    "previous": [
+      "key",
+      "book"
+    ],
+    "current": [
+      "key",
+      "book"
+    ]
+  },
+  {
+    "id": "ss-054",
+    "rules": [
+      "compass",
+      "book"
+    ],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass",
+      "book"
+    ]
+  },
+  {
+    "id": "ss-055",
+    "rules": [
+      "briefcase"
+    ],
+    "previous": [
+      "briefcase",
+      "calendar"
+    ],
+    "current": [
+      "briefcase",
+      "calendar"
+    ]
+  },
+  {
+    "id": "ss-056",
+    "rules": [
+      "envelope"
+    ],
+    "previous": [
+      "envelope"
+    ],
+    "current": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "ss-057",
+    "rules": [
+      "plane",
+      "headphones"
+    ],
+    "previous": [
+      "plane"
+    ],
+    "current": [
+      "plane",
+      "headphones"
+    ]
+  },
+  {
+    "id": "ss-058",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "ss-059",
+    "rules": [],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "ss-060",
+    "rules": [
+      "cloud",
+      "wallet"
+    ],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet",
+      "cloud"
+    ]
+  },
+  {
+    "id": "ss-061",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book",
+      "pen"
+    ]
+  },
+  {
+    "id": "ss-062",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy",
+      "puzzle"
+    ],
+    "current": [
+      "trophy",
+      "puzzle"
+    ]
+  },
+  {
+    "id": "ss-063",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase",
+      "wallet"
+    ]
+  },
+  {
+    "id": "ss-064",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy"
+    ]
+  },
+  {
+    "id": "ss-065",
+    "rules": [
+      "briefcase",
+      "target"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "briefcase",
+      "target"
+    ]
+  },
+  {
+    "id": "ss-066",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-067",
+    "rules": [
+      "calendar",
+      "phone"
+    ],
+    "previous": [
+      "calendar"
+    ],
+    "current": [
+      "calendar"
+    ]
+  },
+  {
+    "id": "ss-068",
+    "rules": [
+      "compass"
+    ],
+    "previous": [
+      "plane",
+      "compass"
+    ],
+    "current": [
+      "plane",
+      "compass"
+    ]
+  },
+  {
+    "id": "ss-069",
+    "rules": [
+      "robot"
+    ],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "robot"
+    ]
+  },
+  {
+    "id": "ss-070",
+    "rules": [
+      "clock"
+    ],
+    "previous": [
+      "clock"
+    ],
+    "current": [
+      "clock",
+      "laptop"
+    ]
+  },
+  {
+    "id": "ss-071",
+    "rules": [
+      "coin"
+    ],
+    "previous": [
+      "coin"
+    ],
+    "current": [
+      "coin"
+    ]
+  },
+  {
+    "id": "ss-072",
+    "rules": [
+      "key"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "key"
+    ]
+  },
+  {
+    "id": "ss-073",
+    "rules": [
+      "card"
+    ],
+    "previous": [
+      "card",
+      "chip"
+    ],
+    "current": [
+      "card",
+      "chip"
+    ]
+  },
+  {
+    "id": "ss-074",
+    "rules": [
+      "chip"
+    ],
+    "previous": [
+      "chip"
+    ],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "ss-075",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "folder",
+      "key"
+    ],
+    "current": [
+      "folder",
+      "key"
+    ]
+  },
+  {
+    "id": "ss-076",
+    "rules": [],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book"
+    ]
+  },
+  {
+    "id": "ss-077",
+    "rules": [],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "compass",
+      "phone"
+    ]
+  },
+  {
+    "id": "ss-078",
+    "rules": [
+      "diploma",
+      "book",
+      "envelope"
+    ],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "envelope",
+      "diploma"
+    ]
+  },
+  {
+    "id": "ss-079",
+    "rules": [
+      "envelope"
+    ],
+    "previous": [
+      "envelope"
+    ],
+    "current": [
+      "envelope"
+    ]
+  },
+  {
+    "id": "ss-080",
+    "rules": [
+      "lamp"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp",
+      "book"
+    ]
+  },
+  {
+    "id": "ss-081",
+    "rules": [
+      "trophy"
+    ],
+    "previous": [
+      "trophy",
+      "cup"
+    ],
+    "current": [
+      "trophy",
+      "cup"
+    ]
+  },
+  {
+    "id": "ss-082",
+    "rules": [
+      "chart"
+    ],
+    "previous": [
+      "chart"
+    ],
+    "current": [
+      "chart"
+    ]
+  },
+  {
+    "id": "ss-083",
+    "rules": [
+      "book",
+      "headphones"
+    ],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones",
+      "cloud"
+    ]
+  },
+  {
+    "id": "ss-084",
+    "rules": [],
+    "previous": [],
+    "current": []
+  },
+  {
+    "id": "ss-085",
+    "rules": [
+      "folder"
+    ],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder"
+    ]
+  },
+  {
+    "id": "ss-086",
+    "rules": [
+      "shield",
+      "pen"
+    ],
+    "previous": [
+      "pen"
+    ],
+    "current": [
+      "shield",
+      "laptop"
+    ]
+  },
+  {
+    "id": "ss-087",
+    "rules": [],
+    "previous": [
+      "trophy"
+    ],
+    "current": [
+      "trophy"
+    ]
+  },
+  {
+    "id": "ss-088",
+    "rules": [
+      "laptop",
+      "suitcase",
+      "pen"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "laptop",
+      "suitcase",
+      "pen"
+    ]
+  },
+  {
+    "id": "ss-089",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-090",
+    "rules": [
+      "book",
+      "target"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book",
+      "target"
+    ]
+  },
+  {
+    "id": "ss-091",
+    "rules": [
+      "plane",
+      "folder"
+    ],
+    "previous": [
+      "plane",
+      "folder"
+    ],
+    "current": [
+      "plane",
+      "folder"
+    ]
+  },
+  {
+    "id": "ss-092",
+    "rules": [
+      "briefcase"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "briefcase"
+    ]
+  },
+  {
+    "id": "ss-093",
+    "rules": [],
+    "previous": [
+      "diploma"
+    ],
+    "current": [
+      "diploma"
+    ]
+  },
+  {
+    "id": "ss-094",
+    "rules": [],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones"
+    ]
+  },
+  {
+    "id": "ss-095",
+    "rules": [
+      "key"
+    ],
+    "previous": [
+      "key"
+    ],
+    "current": [
+      "key"
+    ]
+  },
+  {
+    "id": "ss-096",
+    "rules": [
+      "card",
+      "bank"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank"
+    ]
+  },
+  {
+    "id": "ss-097",
+    "rules": [],
+    "previous": [],
+    "current": [
+      "chip"
+    ]
+  },
+  {
+    "id": "ss-098",
+    "rules": [
+      "folder",
+      "pen"
+    ],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder"
+    ]
+  },
+  {
+    "id": "ss-099",
+    "rules": [
+      "headphones",
+      "phone"
+    ],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "phone",
+      "headphones"
+    ]
+  },
+  {
+    "id": "ss-100",
+    "rules": [
+      "suitcase"
+    ],
+    "previous": [
+      "suitcase"
+    ],
+    "current": [
+      "suitcase"
+    ]
+  },
+  {
+    "id": "ss-101",
+    "rules": [
+      "diploma"
+    ],
+    "previous": [
+      "diploma",
+      "key"
+    ],
+    "current": [
+      "diploma",
+      "key"
+    ]
+  },
+  {
+    "id": "ss-102",
+    "rules": [
+      "target"
+    ],
+    "previous": [
+      "target"
+    ],
+    "current": [
+      "target"
+    ]
+  },
+  {
+    "id": "ss-103",
+    "rules": [
+      "lamp",
+      "pen"
+    ],
+    "previous": [
+      "lamp"
+    ],
+    "current": [
+      "lamp"
+    ]
+  },
+  {
+    "id": "ss-104",
+    "rules": [
+      "calendar"
+    ],
+    "previous": [
+      "calendar",
+      "cloud"
+    ],
+    "current": [
+      "calendar",
+      "cloud"
+    ]
+  },
+  {
+    "id": "ss-105",
+    "rules": [],
+    "previous": [
+      "chart"
+    ],
+    "current": [
+      "chart"
+    ]
+  },
+  {
+    "id": "ss-106",
+    "rules": [
+      "robot"
+    ],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "robot",
+      "book"
+    ]
+  },
+  {
+    "id": "ss-107",
+    "rules": [],
+    "previous": [
+      "wallet"
+    ],
+    "current": [
+      "wallet"
+    ]
+  },
+  {
+    "id": "ss-108",
+    "rules": [
+      "coin"
+    ],
+    "previous": [
+      "coin",
+      "chart"
+    ],
+    "current": [
+      "coin",
+      "chart"
+    ]
+  },
+  {
+    "id": "ss-109",
+    "rules": [
+      "flowers"
+    ],
+    "previous": [
+      "flowers"
+    ],
+    "current": [
+      "flowers"
+    ]
+  },
+  {
+    "id": "ss-110",
+    "rules": [
+      "wallet"
+    ],
+    "previous": [
+      "card"
+    ],
+    "current": [
+      "card"
+    ]
+  },
+  {
+    "id": "ss-111",
+    "rules": [
+      "laptop",
+      "cup"
+    ],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup",
+      "laptop"
+    ]
+  },
+  {
+    "id": "ss-112",
+    "rules": [],
+    "previous": [
+      "folder"
+    ],
+    "current": [
+      "folder"
+    ]
+  },
+  {
+    "id": "ss-113",
+    "rules": [
+      "book"
+    ],
+    "previous": [
+      "book"
+    ],
+    "current": [
+      "book"
+    ]
+  },
+  {
+    "id": "ss-114",
+    "rules": [
+      "compass",
+      "pen"
+    ],
+    "previous": [
+      "compass"
+    ],
+    "current": [
+      "pen",
+      "compass"
+    ]
+  },
+  {
+    "id": "ss-115",
+    "rules": [
+      "briefcase"
+    ],
+    "previous": [
+      "briefcase"
+    ],
+    "current": [
+      "briefcase"
+    ]
+  },
+  {
+    "id": "ss-116",
+    "rules": [
+      "robot",
+      "envelope"
+    ],
+    "previous": [
+      "robot"
+    ],
+    "current": [
+      "envelope",
+      "robot"
+    ]
+  },
+  {
+    "id": "ss-117",
+    "rules": [],
+    "previous": [
+      "headphones"
+    ],
+    "current": [
+      "headphones"
+    ]
+  },
+  {
+    "id": "ss-118",
+    "rules": [],
+    "previous": [
+      "cup"
+    ],
+    "current": [
+      "cup"
+    ]
+  },
+  {
+    "id": "ss-119",
+    "rules": [
+      "coin",
+      "bank"
+    ],
+    "previous": [
+      "bank"
+    ],
+    "current": [
+      "bank",
+      "wallet"
+    ]
+  },
+  {
+    "id": "ss-120",
+    "rules": [
+      "cloud"
+    ],
+    "previous": [
+      "cloud"
+    ],
+    "current": [
+      "cloud"
+    ]
+  }
+]

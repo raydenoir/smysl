@@ -1,0 +1,401 @@
+{
+  "pairs": {
+    "metrics": {
+      "rules": {
+        "n": 60,
+        "hits": 34,
+        "strict": 0.5666666666666667,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.825,
+        "precision": 0.926605504587156,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 0,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 60
+      },
+      "previous": {
+        "n": 60,
+        "hits": 50,
+        "strict": 0.8333333333333334,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.9166666666666666,
+        "precision": 1,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 0,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 60
+      },
+      "current": {
+        "n": 60,
+        "hits": 54,
+        "strict": 0.9,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.95,
+        "precision": 1,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 0,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 60
+      }
+    },
+    "slices": {
+      "multi": 54
+    },
+    "vsRules": {
+      "groups": 60,
+      "wins": 22,
+      "losses": 2,
+      "change": 0.3333333333333333,
+      "interval95": [
+        0.2,
+        0.4666666666666667
+      ]
+    },
+    "vsPrevious": {
+      "groups": 60,
+      "wins": 4,
+      "losses": 0,
+      "change": 0.06666666666666667,
+      "interval95": [
+        0.016666666666666666,
+        0.13333333333333333
+      ]
+    }
+  },
+  "single": {
+    "metrics": {
+      "rules": {
+        "n": 60,
+        "hits": 14,
+        "strict": 0.23333333333333334,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.6166666666666667,
+        "precision": 0.4588235294117647,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 5,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 55
+      },
+      "previous": {
+        "n": 60,
+        "hits": 29,
+        "strict": 0.48333333333333334,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.8666666666666667,
+        "precision": 0.6341463414634146,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 1,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 59
+      },
+      "current": {
+        "n": 60,
+        "hits": 20,
+        "strict": 0.3333333333333333,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.9333333333333333,
+        "precision": 0.5876288659793815,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 0,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 60
+      }
+    },
+    "slices": {
+      "figurative": 20
+    },
+    "vsRules": {
+      "groups": 30,
+      "wins": 11,
+      "losses": 5,
+      "change": 0.1,
+      "interval95": [
+        -0.03333333333333333,
+        0.23333333333333334
+      ]
+    },
+    "vsPrevious": {
+      "groups": 30,
+      "wins": 1,
+      "losses": 10,
+      "change": -0.15,
+      "interval95": [
+        -0.25,
+        -0.05
+      ]
+    }
+  },
+  "main": {
+    "metrics": {
+      "rules": {
+        "n": 150,
+        "hits": 109,
+        "strict": 0.7266666666666667,
+        "roles": 51,
+        "roleErrors": 9,
+        "recall": 0.9257142857142857,
+        "precision": 0.8645833333333334,
+        "rejected": 23,
+        "negatives": 30,
+        "violations": 6,
+        "prohibitions": 30,
+        "missedAll": 7,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 120
+      },
+      "previous": {
+        "n": 150,
+        "hits": 131,
+        "strict": 0.8733333333333333,
+        "roles": 51,
+        "roleErrors": 4,
+        "recall": 0.9542857142857143,
+        "precision": 0.9382022471910112,
+        "rejected": 24,
+        "negatives": 30,
+        "violations": 1,
+        "prohibitions": 30,
+        "missedAll": 2,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 124
+      },
+      "current": {
+        "n": 150,
+        "hits": 128,
+        "strict": 0.8533333333333334,
+        "roles": 51,
+        "roleErrors": 4,
+        "recall": 0.9828571428571429,
+        "precision": 0.9015544041450777,
+        "rejected": 23,
+        "negatives": 30,
+        "violations": 1,
+        "prohibitions": 30,
+        "missedAll": 1,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 126
+      }
+    },
+    "slices": {
+      "single": 30,
+      "figurative": 22,
+      "multi": 27,
+      "constraints": 26,
+      "reject": 23
+    },
+    "vsRules": {
+      "groups": 48,
+      "wins": 26,
+      "losses": 7,
+      "change": 0.12666666666666668,
+      "interval95": [
+        0.050955414012738856,
+        0.2054794520547945
+      ]
+    },
+    "vsPrevious": {
+      "groups": 48,
+      "wins": 4,
+      "losses": 7,
+      "change": -0.02,
+      "interval95": [
+        -0.0547945205479452,
+        0.0136986301369863
+      ]
+    }
+  },
+  "blind": {
+    "metrics": {
+      "rules": {
+        "n": 300,
+        "hits": 248,
+        "strict": 0.8266666666666667,
+        "roles": 70,
+        "roleErrors": 6,
+        "recall": 0.9257142857142857,
+        "precision": 0.9187675070028011,
+        "rejected": 52,
+        "negatives": 60,
+        "violations": 6,
+        "prohibitions": 52,
+        "missedAll": 10,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 238
+      },
+      "previous": {
+        "n": 300,
+        "hits": 278,
+        "strict": 0.9266666666666666,
+        "roles": 70,
+        "roleErrors": 0,
+        "recall": 0.9742857142857143,
+        "precision": 0.9578651685393258,
+        "rejected": 52,
+        "negatives": 60,
+        "violations": 0,
+        "prohibitions": 52,
+        "missedAll": 2,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 246
+      },
+      "current": {
+        "n": 300,
+        "hits": 279,
+        "strict": 0.93,
+        "roles": 70,
+        "roleErrors": 0,
+        "recall": 0.9828571428571429,
+        "precision": 0.958217270194986,
+        "rejected": 52,
+        "negatives": 60,
+        "violations": 0,
+        "prohibitions": 52,
+        "missedAll": 2,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 246
+      }
+    },
+    "slices": {
+      "single": 55,
+      "figurative": 57,
+      "multi": 55,
+      "constraints": 60,
+      "reject": 52
+    },
+    "vsRules": {
+      "groups": 275,
+      "wins": 43,
+      "losses": 12,
+      "change": 0.10333333333333333,
+      "interval95": [
+        0.05423728813559322,
+        0.1513157894736842
+      ]
+    },
+    "vsPrevious": {
+      "groups": 275,
+      "wins": 4,
+      "losses": 3,
+      "change": 0.0033333333333333335,
+      "interval95": [
+        -0.013559322033898305,
+        0.020202020202020204
+      ]
+    }
+  },
+  "stress": {
+    "metrics": {
+      "rules": {
+        "n": 120,
+        "hits": 51,
+        "strict": 0.425,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.6111111111111112,
+        "precision": 0.8931297709923665,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 27,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 93
+      },
+      "previous": {
+        "n": 120,
+        "hits": 65,
+        "strict": 0.5416666666666666,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.6944444444444444,
+        "precision": 0.9545454545454546,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 6,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 114
+      },
+      "current": {
+        "n": 120,
+        "hits": 89,
+        "strict": 0.7416666666666667,
+        "roles": 0,
+        "roleErrors": 0,
+        "recall": 0.8722222222222222,
+        "precision": 0.9195402298850575,
+        "rejected": 0,
+        "negatives": 0,
+        "violations": 0,
+        "prohibitions": 0,
+        "missedAll": 1,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 119
+      }
+    },
+    "slices": {
+      "multi": 40,
+      "figurative": 49
+    },
+    "vsRules": {
+      "groups": 120,
+      "wins": 42,
+      "losses": 4,
+      "change": 0.31666666666666665,
+      "interval95": [
+        0.225,
+        0.4166666666666667
+      ]
+    },
+    "vsPrevious": {
+      "groups": 120,
+      "wins": 28,
+      "losses": 4,
+      "change": 0.2,
+      "interval95": [
+        0.11666666666666667,
+        0.2833333333333333
+      ]
+    }
+  }
+}

@@ -9,7 +9,10 @@ import prior from './learning/e5.json' with { type: 'json' };
 import gru from './cpu/slots.json' with { type: 'json' };
 import base from './cpu/selection.json' with { type: 'json' };
 import model from './sets/model.json' with { type: 'json' };
-import selection from './sets/selection.json' with { type: 'json' };
+
+// Keep the learned order. Length and cardinality already enter the trees.
+// The original v6 calibration is used only when replaying the old experiment.
+export const livePolicy=Object.freeze({cost:0,context:0,anchor:0});
 
 // Only an explicit second request opens the ranked alternatives. Neither the
 // default answer nor its recorded feedback proposal is modified.
@@ -23,11 +26,11 @@ export function alternatives(input,first,ranked){
     .slice(0,2).map(({keys})=>asResult(input,keys,'sets-v6'));
 }
 
-export function createEditorProvider(config=process.env,encoder){
+export function createEditorProvider(config=process.env,encoder,decision=livePolicy){
   const mode=config.INTERPRET_PROVIDER || (config.TYPESAFE_API_KEY?'jev':'ranker');
   if(mode!=='ranker')return primary(config);
   const encode=encoder??makeContextEncoder(config.MODEL_CACHE_DIR);
-  const engine=createSets(model,selection.config,encode);
+  const engine=createSets(model,decision,encode);
   const auxiliary=projection(model.auxiliary);
   const policy=base.models.find(row=>row.name==='cpu').config;
   const evidence=createEvidence(weights,prior,gru,policy,model.vocab);
