@@ -14,17 +14,20 @@ jobs:
           cache: npm
       - run: npm ci --include=dev
       - run: npm test
+      - run: npm run ml:replay
+      - run: node tests/learning-report.mjs
       - run: npm run check:svg
       - run: npm run build
       - uses: actions/cache@v4
         with:
           path: .cache/models
-          key: minilm-q8-${{ runner.os }}-${{ hashFiles('server/semantic.mjs', 'package-lock.json') }}
+          key: encoders-q8-${{ runner.os }}-${{ hashFiles('server/semantic.mjs', 'server/learning/encoder.mjs', 'package-lock.json') }}
       - run: npm run check:quality
       - run: npm run evaluate:scenes -- transfer
       - run: npm run bench:http
       - run: node scripts/evaluation/report.mjs
       - run: npm run test:production
+      - run: npm run test:production -- --ranker
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -32,5 +35,8 @@ jobs:
           path: |
             .cache/evaluation/*.json
             .cache/evaluation/*.html
+            .cache/ml/report.html
+            .cache/ml/audit.json
+            .cache/ml/results.json
           if-no-files-found: ignore
           retention-days: 14

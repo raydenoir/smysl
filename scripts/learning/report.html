@@ -50,6 +50,14 @@ nav a:hover { text-decoration:underline }
 .panel,article { background:white; border:1px solid var(--line); border-radius:18px; padding:clamp(16px,2.2vw,26px) }
 .panel h3 { margin:9px 0 12px }
 .panel p+p { margin-top:7px }
+#conclusions { background:#eee9fc; border-color:#d9ccff; break-inside:avoid }
+#conclusions .line { margin:0 }
+#conclusions h2 { font-size:clamp(22px,2.4vw,27px) }
+#conclusions p { max-width:100ch; margin:14px 0 0; user-select:all }
+#copy { background:var(--ink); color:white; border-color:var(--ink) }
+#copy:hover,#copy:focus-visible { background:var(--accent) }
+#copyState { display:block; margin-top:10px }
+#copyState:empty { margin:0 }
 mark { display:inline-block; font-size:14px; border-radius:16px; padding:4px 12px; background:var(--sun); color:inherit; font-weight:600 }
 mark.done { background:#e4ddfa }
 details { padding:14px 0; border-bottom:1px solid var(--line); margin-top:6px }
@@ -112,7 +120,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
 @media print {
   body { width:100%; print-color-adjust:exact }
   .scroll { overflow:visible }
-  nav,.bar,#more { display:none !important }
+  nav,.bar,#more,#copy,#copyState { display:none !important }
   table,th,td { font-size:10pt; padding:5px }
   .hero,.panel,table { break-inside:avoid }
 }
@@ -128,7 +136,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
 <main>
   <noscript>Для просмотра локального отчёта включите JavaScript.</noscript>
   <h1>Насколько точно подобраны образы?</h1>
-  <p class="lead">Проверяем, какие предметы мастерская предлагает по запросу на русском языке. Оцениваем первый ответ до правок человека, включая предложения, которые требуют подтверждения.</p>
+  <p class="lead">Редактор подбирает предметы по запросу на русском языке. В зачёт идёт первый ответ до правок пользователя, даже если он требует подтверждения.</p>
   <div class="hero">
     <div id="score"></div>
     <div>
@@ -142,8 +150,8 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
   </div>
   <details>
     <summary>Как считали результат и что осталось за рамками проверки</summary>
-    <p>Для полного совпадения нужен хотя бы один предмет из каждой обязательной группы. Все предложенные предметы должны входить в список допустимых. Проверяем также запреты и заданные роли. Там, где подходящих объектов нет, правильный ответ — пустой список.</p>
-    <p>Каждый запрос имеет одинаковый вес. Для 95%-го интервала разницы берём повторные выборки целых семейств формулировок и сохраняем пары ответов двух методов на один запрос. Это парный бутстрэп по семействам.</p>
+    <p>Для полного совпадения нужен хотя бы один предмет из каждой обязательной группы. Все предметы должны входить в список допустимых, а подбор должен учитывать запреты и заданные роли. Если подходящих объектов нет, правильный ответ — пустой список.</p>
+    <p>У всех запросов одинаковый вес. Для расчёта 95%-го интервала разницы используется парный бутстрэп по семействам. В каждую повторную выборку попадают целые семейства формулировок вместе с ответами обоих методов на каждый запрос.</p>
     <p>В проверке только синтетические запросы. Доля правильных ответов на реальном трафике неизвестна. Разметка отражает один набор допустимых трактовок. Композицию, повторы одного объекта и художественное качество здесь не оценивали.</p>
     <p class="note" id="source"></p>
   </details>
@@ -157,6 +165,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
       </table>
     </div>
     <p class="note">p50 — медиана времени подбора. В 95% случаев подбор занял не больше времени, чем указано в столбце p95. Прочерк означает, что замера нет.</p>
+    <div id="tradeoff" class="panel" hidden></div>
     <details>
       <summary>Полнота подбора, точность, отказы и нарушения условий</summary>
       <div class="scroll" tabindex="0" role="region" aria-label="Подробные метрики подбора">
@@ -166,8 +175,16 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
         </table>
       </div>
       <p class="note">Полнота показывает, какую долю обязательных групп покрыли предложенные предметы. Точность — долю допустимых предметов среди всех предложенных.</p>
-      <p class="note">Верные отказы считаем среди запросов без подходящих образов, ложные — среди остальных. Нарушения запретов считаем по запросам с ограничением, ошибки ролей — по заданным ролям. Если нужного предмета нет, его роль тоже не выполнена.</p>
+      <p class="note">Верные отказы относятся к запросам без подходящих образов, ложные — к остальным. Доля нарушений рассчитана среди запросов с запретами, доля ошибок в ролях — среди заданных ролей. Пропуск предмета с заданной ролью тоже считается ошибкой роли.</p>
     </details>
+  </section>
+  <section id="conclusions" class="panel" aria-labelledby="conclusionsTitle">
+    <div class="line">
+      <h2 id="conclusionsTitle">Краткие выводы</h2>
+      <button id="copy" type="button">Скопировать текст</button>
+    </div>
+    <p id="conclusionsText"></p>
+    <small role="status" id="copyState"></small>
   </section>
   <section id="changes">
     <div class="line" id="pairing">
@@ -211,7 +228,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
 <script>
 'use strict';
 const el = id => document.getElementById(id);
-const { chosen, split, hash, cases, runs, comparisons, names } = JSON.parse(el('data').textContent);
+const { chosen, split, hash, cases, runs, comparisons, names, cpu } = JSON.parse(el('data').textContent);
 const selected = runs[chosen], total = selected.metrics, primary = comparisons.lexical;
 const categories = { single:'Одна тема', figurative:'Метафоры', multi:'Несколько тем', constraints:'Условия', reject:'Отказы' };
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -243,6 +260,43 @@ el('source').textContent = 'Набор ' + split + ' · Семейств фор�
 const digest = document.createElement('code');
 digest.textContent = hash;
 el('source').append(digest);
+if (cpu) {
+  const c = comparisons.e5, d = cpu.difference;
+  const tradeoff = el('tradeoff');
+  tradeoff.hidden = false;
+  tradeoff.innerHTML = '<div class="kicker">Сравнение без дополнительной проверки</div><h3>E5 и бустинг на CPU</h3>' +
+    '<p>Без Qwen верно ' + ratio(runs.e5.metrics) + ' (' + pct(runs.e5.metrics.strict) + '). Разница с правилами ' +
+    delta(d.change) + ' п. п., ' + range(d) + '</p>' +
+    '<p>Проверка через Qwen потребовалась для ' + cpu.calls + ' из ' + total.n + ' запросов. Она исправила ' + c.wins +
+    ' ответов и испортила ' + c.losses + '. Разница с CPU ' + delta(c.change) + ' п. п., ' + range(c) + '</p>' +
+    (c.interval95[0] <= 0 && c.interval95[1] >= 0 ? '<p>Интервал включает ноль. Данных пока недостаточно, чтобы подтвердить преимущество проверки через Qwen.</p>' : '') +
+    '<p class="note">Сравнение с CPU — дополнительный анализ. Для основного сравнения с правилами метод выбрали на отдельных 150 запросах.</p>';
+}
+
+const method = chosen === 'review' ? 'E5 с бустингом и выборочной проверкой через Qwen3-8B' : selected.label;
+el('conclusionsText').textContent = 'На ' + (locked ? 'контрольной ' : '') + 'выборке из ' + total.n +
+  ' синтетических запросов доля полностью верных ответов у метода «' + method + '» составила ' +
+  pct(total.strict) + ', у правил — ' + pct(runs.lexical.metrics.strict) + '. Разница ' +
+  delta(primary.change) + ' п. п., ' + range(primary);
+
+el('copy').onclick = async () => {
+  const paragraph = el('conclusionsText'), status = el('copyState');
+  status.textContent = '';
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(paragraph.textContent);
+    copied = true;
+  } catch {
+    // Local file viewers may disallow the Clipboard API. Keep the text selected if both paths fail.
+    const selection = document.getSelection();
+    selection?.selectAllChildren(paragraph);
+    try {
+      copied = selection?.toString() === paragraph.textContent && document.execCommand('copy');
+    } catch { /* Manual copying is still available. */ }
+    if (copied) selection.removeAllRanges();
+  }
+  status.textContent = copied ? 'Текст скопирован' : 'Скопируйте текст вручную с помощью Ctrl+C или ⌘C.';
+};
 
 function addOption(id, key, label) {
   const option = document.createElement('option');

@@ -35,7 +35,7 @@ test('Qwen provider sends the prompt as data to loopback and forbids redirects',
 });
 
 test('Qwen and cascade accept port boundaries and reject malformed endpoints at startup', () => {
-  for (const mode of ['qwen', 'cascade']) {
+  for (const mode of ['qwen', 'cascade', 'review']) {
     const make = port => createInterpretProvider({ INTERPRET_PROVIDER: mode, QWEN_PORT: port });
     for (const port of ['1', '65535']) assert.doesNotThrow(() => make(port));
     for (const port of ['', '0', '-1', '65536', '1.2', '1e3', ' 80', '80/path', '80@host']) {

@@ -3,11 +3,46 @@ import test from 'node:test';
 import { candidates, describe, labels, projection, relevance } from '../server/learning/features.mjs';
 import { asResult, createRanker, decide, scorer } from '../server/learning/predict.mjs';
 import { reviewer } from '../server/learning/review.mjs';
+import { needsReview, withReview } from '../server/learning/pipeline.mjs';
 import weights from '../server/learning/e5.json' with { type: 'json' };
 
 const keys = result => result.matches.map(m => m.key);
 const vector = () => new Float32Array(weights.meta.dimension);
 const completion = keys => Response.json({ choices: [{ message: { content: JSON.stringify({ keys }) } }] });
+
+test('routing skips confident single intentions and empty drafts but sends role requests', () => {
+  const input = describe('Тихое чтение перед сном');
+  const base = { input, ranking: [{ p: .93 }, { p: .01 }], result: asResult(input, ['book']) };
+  assert.equal(needsReview(base, 'uncertain'), false);
+  assert.equal(needsReview({ ...base, ranking: [{ p: .8 }, { p: .1 }] }, 'uncertain'), true);
+  assert.equal(needsReview({ ...base, result: asResult(input, []) }, 'uncertain'), false);
+  assert.equal(needsReview({ ...base, input: describe('Робот на фоне') , ranking: [] }, 'always'), true);
+  assert.equal(needsReview({ ...base, input: describe('Вечернее чтение, на фоне лампа') }, 'uncertain'), true);
+});
+
+test('production keeps a draft during an outage, live experiments propagate the error', async () => {
+  const result = asResult(describe('Лампа'), ['lamp']);
+  const local = { analyze: async () => ({ result }) };
+  const unavailable = async () => { throw Error('unavailable'); };
+  assert.equal(await withReview(local, unavailable, 'always').interpret('Лампа'), result);
+  await assert.rejects(withReview(local, unavailable, 'always', { strict: true }).interpret('Лампа'), /unavailable/);
+});
+
+test('only three local reviews can be active or queued, failures release the next slot', async () => {
+  const seen = [];
+  const provider = withReview({ analyze: async () => ({}) }, async text => {
+    seen.push(text);
+    if (text === 'a') throw Error('cancelled');
+    return text;
+  }, 'always', { strict: true });
+  const tasks = ['a', 'b', 'c', 'd'].map(provider.interpret);
+  const results = await Promise.allSettled(tasks);
+  assert.match(results[0].reason.message, /cancelled/);
+  assert.deepEqual(results.slice(1, 3).map(r => r.value), ['b', 'c']);
+  assert.match(results[3].reason.message, /busy/);
+  assert.equal(await provider.interpret('e'), 'e');
+  assert.deepEqual(seen, ['a', 'b', 'c', 'e']);
+});
 
 test('description preserves the normalized title, distinct residual clauses and explicit constraints', () => {
   const item = describe('  Книга, на фоне лампа, без монеты. Полёт и закат и закат  ');

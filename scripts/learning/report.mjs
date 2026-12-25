@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { objectNames } from '../../server/concepts.mjs';
-import { categories, summarize } from '../evaluation/metrics.mjs';
+import { categories, summarize, pairedDelta } from '../evaluation/metrics.mjs';
 
 const [input = '.cache/ml/locked.json', output = '.cache/ml/report.html'] = process.argv.slice(2);
 assert.notEqual(resolve(input), resolve(output), 'Choose a separate HTML output path');
@@ -29,7 +29,11 @@ for (const [key, { label, rows, metrics, latency }] of Object.entries(runs)) {
       ({ keys, background, pass, missed, extra, violations, roleErrors })),
   };
 }
-const payload = { chosen, split, hash, cases, runs: compact, comparisons, names: objectNames };
+const cpu = chosen === 'review' && runs.e5 && comparisons.e5 ? {
+  difference: pairedDelta(runs.lexical.rows, runs.e5.rows),
+  calls: runs.review.rows.filter(row => row.llm).length,
+} : null;
+const payload = { chosen, split, hash, cases, runs: compact, comparisons, cpu, names: objectNames };
 const template = await readFile(new URL('./report.html', import.meta.url), 'utf8');
 const data = JSON.stringify(payload).replaceAll('<', '\\u003c');
 await mkdir(dirname(output), { recursive: true });
