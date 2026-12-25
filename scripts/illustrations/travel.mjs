@@ -189,8 +189,8 @@ function compass(p, detail) {
   const disk = p.plane(0,0,1,0,0,ratio);
   const loop = disk.spin(0,49,-41);
   const ring = 'M-69 -336C-69 -428 69 -428 69 -336C69 -244 -69 -244 -69 -336ZM49 -336C49 -401 -49 -401 -49 -336C-49 -271 49 -271 49 -336Z';
-  p.oval(130,17,239,239*ratio,ink,0);
-  p.path('M-101 -73L29 -108L231 142L101 177Z',ink,0);
+  p.oval(82,31,239,239*ratio,ink,0);
+  p.path('M-97 -74L-15 -95L179 157L97 178Z',ink,0);
   disk.spin(45,76,-41).path(ring,ink,0);
   loop.plane(0,12).path(ring,ink);
   loop.path(ring,yellow);
@@ -204,28 +204,30 @@ function compass(p, detail) {
   disk.oval(0,0,239,239,yellow);
   disk.oval(0,0,217,217,ink);
   disk.path('M-216 17C-203 -255 203 -255 216 17C208 128 117 217 0 217C-117 217 -208 128 -216 17Z',white,2.4);
-  const dial = disk.spin(0,10,26);
+  // Keep the pivot, bearings and both tips in one frame. Reserve separate
+  // radial bands for the wind rose, lettering and graduation marks.
+  const dial = disk.spin(0,12,32);
   const count = detail ? 48 : 16;
   repeat(count,i => {
     const major = i % (count/8) === 0;
-    dial.spin(0,0,i*360/count).line(major ? 'M0 -192L0 -179' : 'M0 -192L0 -185',major ? 5 : 2.8);
+    dial.spin(0,0,i*360/count).line(major ? 'M0 -188L0 -175' : 'M0 -188L0 -181',major ? 5 : 2.8);
   });
   if (detail) {
-    dial.oval(0,0,114,114,'none',2);
-    repeat(4,i => dial.spin(0,0,i*90+45).path('M-20 0L0 -124L20 0Z',lilac,2.2));
-    dial.line('M-12 -138L-12 -167L12 -138L12 -167M162 -14L143 -14L143 14L162 14M143 0L158 0M-167 -14L-159 14L-152 -3L-145 14L-137 -14M10 141C-3 130 -24 149 0 153C24 157 3 176 -10 165',5);
+    dial.oval(0,0,106,106,'none',2);
+    repeat(4,i => dial.spin(0,0,i*90+45).path('M-15 0L0 -104L15 0Z',lilac,2.2));
+    dial.line('M-10 -139L-10 -165L10 -139L10 -165M162 -13L143 -13L143 13L162 13M143 0L158 0M-166 -13L-159 13L-152 -3L-145 13L-138 -13M9 142C4 136 -11 138 -10 146C-9 154 10 150 10 159C10 167 -5 168 -10 162',4.6);
   }
   dial.path('M-126 0L0 -23L126 0L0 23Z',white,2.3);
   dial.line('M-124 0L124 0',2);
-  const needle = disk.spin(0,0,45);
-  needle.plane(16,3).path('M0 -171L38 0L0 171L-38 0Z',ink);
-  needle.path('M0 -171L38 0L-38 0Z',rose);
-  needle.path('M0 171L38 0L-38 0Z',iris);
-  needle.path('M0 -171L38 0L0 0Z',blush,2.4);
-  needle.path('M0 171L-38 0L0 0Z',lilac,2.4);
-  p.oval(0,-1,25,25*ratio,ink);
-  p.oval(0,-10,25,25*ratio,yellow);
-  if (detail) p.oval(0,-10,7,7*ratio,ink,0);
+  const tip = detail ? 121 : 145;
+  dial.plane(8,5).path(`M0 -${tip}L33 0L0 ${tip}L-33 0Z`,ink);
+  dial.path(`M0 -${tip}L33 0L-33 0Z`,rose);
+  dial.path(`M0 ${tip}L33 0L-33 0Z`,iris);
+  dial.path(`M0 -${tip}L33 0L0 0Z`,blush,2.4);
+  dial.path(`M0 ${tip}L-33 0L0 0Z`,lilac,2.4);
+  dial.oval(0,0,22,22,ink);
+  dial.oval(-4,-6,22,22,yellow);
+  if (detail) dial.oval(-4,-6,6,6,ink,0);
 }
 
 // A folded calendar. The page drops 384 units and advances 120 toward us.

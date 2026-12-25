@@ -62,7 +62,7 @@ function target(index: number, layout: Layout, variant: number): Point {
 export function positionLayers(layers: Layer[], layout: Layout, format: CompositionFormat, variant = 0): Layer[] {
   if (!layers.length) return [];
   const pad = Math.min(format.width, format.height) * .04;
-  const gap = pad * .4;
+  const gap = pad * .65;
   if (layout === 'cropped' && layers.some(l => l.role === 'background')) return positionCropped(layers, format);
   const boxes = layers.map(l => layerBounds(l, format));
   const bases = layers.map(l => l.key === 'lamp' ? lampBase(l, format) : null);
@@ -81,8 +81,19 @@ export function positionLayers(layers: Layer[], layout: Layout, format: Composit
     Number(layers[a].role === 'background') - Number(layers[b].role === 'background')
     || boxes[b].width * boxes[b].height - boxes[a].width * boxes[a].height || a - b);
   const rank = new Map(order.map((i, r) => [i, r]));
+  const solo = layout === 'balanced' && layers.length > 1 && layers.filter(l => l.role === 'main').length === 1;
   const targets = boxes.map((b, i) => {
     const preferred = target(rank.get(i)!, layout, variant);
+    if (solo) {
+      // Compose depth as well as stack order. Leave the near side of the
+      // table to the featured object and the opposite side to its context.
+      if (layers[i].role === 'main') preferred.y = .69;
+      else if (rank.get(i) === 1) preferred.y = .29;
+      else if (rank.get(i) === 2) {
+        preferred.y = .31;
+        preferred.x = variant % 2 ? .65 : .35;
+      }
+    }
     return {
       x: clamp(region.left + preferred.x * spanX, region.left + b.width / 2, region.right - b.width / 2),
       y: clamp(region.top + preferred.y * spanY, region.top + b.height / 2, region.bottom - b.height / 2),
@@ -98,11 +109,9 @@ export function positionLayers(layers: Layer[], layout: Layout, format: Composit
       const overlapY = Math.max(0, (box.height + b.height) / 2 + gap - Math.abs(p.y - other.y));
       const ratio = overlapX * overlapY / Math.min(box.width * box.height, b.width * b.height);
       const backgroundPair = layers[i].role === 'background' || layers[j].role === 'background';
-      const excess = Math.max(0, ratio - (backgroundPair ? .25 : .1));
-      value += (backgroundPair ? 3 : 6) * excess * excess;
-      const lampAndPhone = (layers[i].key === 'lamp' && layers[j].key === 'phone')
-        || (layers[i].key === 'phone' && layers[j].key === 'lamp');
-      if (lampAndPhone) value += 8 * ratio;
+      // Background is a palette and stack position. Its silhouette (including
+      // the cast shadow) needs clearance just like the main object.
+      value += 8 * ratio;
       // A foreground lamp must not appear to stand on a foreground book.
       // Ordinary envelope overlap is allowed elsewhere, but not at this support.
       if (!backgroundPair && ((layers[i].key === 'lamp' && layers[j].key === 'book') || (layers[j].key === 'lamp' && layers[i].key === 'book'))) {
@@ -140,6 +149,10 @@ export function positionLayers(layers: Layer[], layout: Layout, format: Composit
       if (i === j) continue;
       const dx = (box.width + boxes[j].width) / 2 + gap;
       const dy = (box.height + boxes[j].height) / 2 + gap;
+      consider(other.x - dx, targets[i].y);
+      consider(other.x + dx, targets[i].y);
+      consider(targets[i].x, other.y - dy);
+      consider(targets[i].x, other.y + dy);
       for (const x of [other.x - dx, other.x, other.x + dx]) {
         for (const y of [other.y - dy, other.y, other.y + dy]) consider(x, y);
       }
@@ -156,7 +169,12 @@ export function positionLayers(layers: Layer[], layout: Layout, format: Composit
   // Let the primary object move too: freezing the book at the center can force
   // the later lamp onto its pages even when a clear arrangement fits the canvas.
   for (let pass = 0; pass < 2; pass++) for (const i of order) place(i);
-  return layers.map((layer, i) => ({ ...layer, x: placed.get(i)!.x / format.width, y: placed.get(i)!.y / format.height }));
+  const result = layers.map((layer, i) => ({ ...layer, x: placed.get(i)!.x / format.width, y: placed.get(i)!.y / format.height }));
+  if (layout !== 'balanced' || layers.length < 2) return result;
+  const group = compositionBounds(result, format);
+  const dx = .5 - (group.left + group.right) / (2 * format.width);
+  const dy = .5 - (group.top + group.bottom) / (2 * format.height);
+  return result.map(layer => ({ ...layer, x: layer.x + dx, y: layer.y + dy }));
 }
 
 function positionCropped(layers: Layer[], format: CompositionFormat): Layer[] {
@@ -216,7 +234,28 @@ export function fitLayers(layers: Layer[], layout: Layout, format: CompositionFo
   const area = native.reduce((sum, b) => sum + b.width * b.height, 0);
   const largestFit = Math.min(...native.map(b => Math.min(width / b.width, height / b.height))) * .92;
   const size = Math.max(MIN_SCENE_SCALE, Math.min(MAX_SCENE_SCALE, largestFit, Math.sqrt(width * height * .55 / area)));
-  return positionLayers(layers.map(l => ({ ...l, size })), layout, format, variant);
+  const place = (scale: number) => positionLayers(layers.map(l => ({ ...l, size: scale })), layout, format, variant);
+  const initial = place(size);
+  // Only fitting a new small scene may change its scale. Rearrangement at a
+  // user-selected scale, manual placements and cropped scenes stay independent.
+  if (layers.length < 2 || layers.length > 6) return initial;
+  const clearance = (placed: Layer[]) => {
+    const boxes = placed.map(layer => layerBounds(layer, format));
+    let distance = Infinity;
+    for (const [i, a] of boxes.entries()) for (let j = 0; j < i; j++) {
+      const b = boxes[j];
+      distance = Math.min(distance, Math.max(Math.abs(a.x - b.x) - (a.width + b.width) / 2,
+        Math.abs(a.y - b.y) - (a.height + b.height) / 2));
+    }
+    return distance;
+  };
+  let best = initial, distance = clearance(initial);
+  for (let step = 1; step <= 7 && distance < pad * .5 - 1e-6; step++) {
+    const next = place(Math.max(MIN_SCENE_SCALE, size * (1 - .04 * step)));
+    const room = clearance(next);
+    if (room > distance) { best = next; distance = room; }
+  }
+  return best;
 }
 
 export function compositionBounds(layers: Layer[], format: CompositionFormat) {

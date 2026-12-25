@@ -510,7 +510,7 @@
       "role": "main",
       "path": "assets/L/main/compass.svg",
       "svgGeometry": {
-        "viewBox": "0 0 674 364"
+        "viewBox": "0 0 626 364"
       }
     },
     {
@@ -519,7 +519,7 @@
       "role": "background",
       "path": "assets/L/background/compass.svg",
       "svgGeometry": {
-        "viewBox": "0 0 674 364"
+        "viewBox": "0 0 626 364"
       }
     },
     {
@@ -528,7 +528,7 @@
       "role": "main",
       "path": "assets/S/main/compass.svg",
       "svgGeometry": {
-        "viewBox": "0 0 337 182"
+        "viewBox": "0 0 313 182"
       }
     },
     {
@@ -537,7 +537,7 @@
       "role": "background",
       "path": "assets/S/background/compass.svg",
       "svgGeometry": {
-        "viewBox": "0 0 337 182"
+        "viewBox": "0 0 313 182"
       }
     },
     {

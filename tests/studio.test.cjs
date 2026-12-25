@@ -202,6 +202,30 @@ test('automatic layouts keep every source object inside safe margins in all supp
   }
 });
 
+test('a featured object clears both background silhouettes in balanced compositions',()=>{
+  const choices = [
+    {key:'target', role:'background'}, {key:'puzzle', role:'background'}, {key:'compass', role:'main'},
+  ];
+  for (const [width,height] of [[1200,800],[1000,1000],[1200,630],[800,1200],[900,1600]]) {
+    for (const detail of ['S','L']) for (const variant of [0,1]) {
+      const format={width,height,detail};
+      const result=model.arrangeChoices(choices,'balanced',variant,format);
+      assertInside(result,format);
+      assert.deepEqual(result.map(({key,role})=>({key,role})),choices);
+      assert.equal(new Set(result.map(l=>l.size)).size,1);
+      const boxes=result.map(l=>layout.layerBounds(l,format));
+      for (const [i,a] of boxes.entries()) for (const b of boxes.slice(0,i)) {
+        const gap=Math.max(Math.abs(a.x-b.x)-(a.width+b.width)/2, Math.abs(a.y-b.y)-(a.height+b.height)/2);
+        assert.ok(gap>=Math.min(width,height)*.02-1e-6);
+      }
+      if(width===1200 && height===800) {
+        assert.ok(boxes[2].y > boxes[0].y && boxes[2].y > boxes[1].y);
+        assert.ok(boxes[2].width>width*.33);
+      }
+    }
+  }
+});
+
 test('rotated copies and monochrome objects keep their properties and remain on canvas',()=>{
   for(const detail of ['L','S']) for(const [width,height] of [[1200,800],[1000,1000],[1200,630],[800,1200],[900,1600]]) {
     const format={width,height,detail};

@@ -17,7 +17,7 @@
 <path id="scene-decoration-Line 5" d="M566.371 889.934L635.891 848.124" stroke-width="2" stroke="#7864D7"/>
 </g>
 </svg>
-</g></defs><svg x="0" y="0" width="400" height="400" viewBox="0 0 500 500" overflow="hidden"><use href="#scene-decoration-source"/></svg><svg x="0" y="600" width="200" height="200" viewBox="0 750 250 250" overflow="hidden"><use href="#scene-decoration-source"/></svg><svg x="800" y="560" width="400" height="240" viewBox="500 700 500 300" overflow="hidden"><use href="#scene-decoration-source"/></svg></g><g id="layer-79f506c8-ce61-49e5-99c8-ee56192e4f3d" aria-label="chip" transform="translate(246.4388943428659 641.0931424057898) rotate(0) translate(-214.4388943428659 -123.22685759421026) scale(0.6040532235010306)"><svg width="710" height="408" viewBox="0 0 710 408" fill="none" xmlns="http://www.w3.org/2000/svg">
+</g></defs><svg x="0" y="0" width="400" height="400" viewBox="0 0 500 500" overflow="hidden"><use href="#scene-decoration-source"/></svg><svg x="0" y="600" width="200" height="200" viewBox="0 750 250 250" overflow="hidden"><use href="#scene-decoration-source"/></svg><svg x="800" y="560" width="400" height="240" viewBox="500 700 500 300" overflow="hidden"><use href="#scene-decoration-source"/></svg></g><g id="layer-318a1688-f5d9-4047-b27c-f04b0f8bec14" aria-label="chip" transform="translate(829.067266907373 606.717297637835) rotate(0) translate(-214.4388943428659 -123.22685759421026) scale(0.6040532235010306)"><svg width="710" height="408" viewBox="0 0 710 408" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g stroke-linecap="round" stroke-linejoin="round" transform="scale(1) translate(311.53 223.5)">
 <path d="M-141.16 -28.12L104.79 -170.12Q120.38 -179.12 135.97 -170.12L381.92 -28.12Q397.51 -19.12 381.92 -10.12L135.97 131.88Q120.38 140.88 104.79 131.88L-141.16 -10.12Q-156.75 -19.12 -141.16 -28.12Z" fill="#181817"/>
 <path d="M2.49 147.38L122.87 136.26L117.88 -174.5L-2.49 -163.38Z" fill="#181817"/>
@@ -187,7 +187,7 @@
 </g>
 </svg>
 </g>
-<g id="layer-c96d2795-8668-4e83-ab25-bc1f69ec7852" aria-label="cloud" transform="translate(564.2134533814747 379.4821043556717) rotate(0) translate(-218.66726690737312 -210.2105217783587) scale(0.6040532235010307)"><svg width="724" height="696" viewBox="0 0 724 696" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="layer-c71a5214-8dbf-42c2-9e10-082bd0733b88" aria-label="cloud" transform="translate(372.7448927631299 398.85314240578975) rotate(0) translate(-218.66726690737312 -210.2105217783587) scale(0.6040532235010307)"><svg width="724" height="696" viewBox="0 0 724 696" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g stroke-linecap="round" stroke-linejoin="round" transform="scale(1) translate(-2.09 602.35)">
 <path d="M159.35 -23.54L552.52 -250.54Q570.71 -261.04 588.9 -250.54L708.41 -181.54Q726.6 -171.04 708.41 -160.54L315.23 66.46Q297.05 76.96 278.86 66.46L159.35 -2.54Q141.16 -13.04 159.35 -23.54Z" fill="#181817"/>
 <path d="M158.79 84.62L299.96 71.58L567.8 -255.66L426.64 -242.62Z" fill="#181817"/>
@@ -236,7 +236,7 @@
 </g>
 </svg>
 </g>
-<g id="layer-648efb4a-5c10-4b25-b56d-d7d1237c0294" aria-label="shield" transform="translate(951.14489276313 251.61383811026798) rotate(0) translate(-216.85510723687003 -196.31729763783497) scale(0.6040532235010307)"><svg width="718" height="650" viewBox="0 0 718 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="layer-fe72cb37-c21f-44cb-b110-f3bf1b64378a" aria-label="shield" transform="translate(829.067266907373 266.3731424057897) rotate(0) translate(-216.85510723687003 -196.31729763783497) scale(0.6040532235010307)"><svg width="718" height="650" viewBox="0 0 718 650" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g stroke-linecap="round" stroke-linejoin="round" transform="scale(1) translate(268.54 71)">
 <path d="M-47 543L32 468Q167 397 311 407C488 420 476 495 331 528Q101 574 0 570Z" fill="#181817"/>
 <path d="M-261.54 186C-261.54 378 -237.55 476.02 -164.87 517.98L-119.84 543.98L-216.51 212Z" fill="#AA9BF0" stroke="#181817" stroke-width="3"/>

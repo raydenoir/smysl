@@ -14,12 +14,13 @@ const vite = await createServer({
 try {
   const { newScene, arrangeChoices, validateScene } = await vite.ssrLoadModule('/src/model.ts');
   const { loadSceneAssets } = await vite.ssrLoadModule('/src/assets.ts');
+  const { layerBounds } = await vite.ssrLoadModule('/src/layout.ts');
   const { exportSVG } = await vite.ssrLoadModule('/src/svg.ts');
   const formats = [[1200, 800], [1000, 1000], [1200, 630], [800, 1200], [900, 1600]];
   const base = newScene();
   const out = '.cache/evaluation/scenes/' + split;
   await mkdir(out, { recursive: true });
-  let exported = 0, nonempty = 0;
+  let exported = 0, nonempty = 0, spaced = 0;
   for (const { id, text } of rows) {
     const { matches } = await interpreter.interpret(text);
     if (!matches.length) continue;
@@ -32,6 +33,16 @@ try {
       assert.ok(validateScene(scene), id);
       assert.deepEqual(scene.layers.map(l => [l.key, l.role]), choices.map(c => [c.key, c.role]), id);
       assert.equal(new Set(scene.layers.map(l => l.size)).size, 1, id);
+      if (scene.layers.length > 1) {
+        const boxes = scene.layers.map(layer => layerBounds(layer, scene));
+        for (const [i, a] of boxes.entries()) for (const b of boxes.slice(0,i)) {
+          const dx = Math.abs(a.x-b.x) - (a.width+b.width)/2;
+          const dy = Math.abs(a.y-b.y) - (a.height+b.height)/2;
+          assert.ok(Math.max(dx,dy) >= .02 * Math.min(width,height) - 1e-6,
+            `${id} · ${width}×${height} ${detail} · layer gap ${Math.max(dx,dy)}`);
+        }
+        spaced++;
+      }
       await loadSceneAssets(scene);
       const svg = exportSVG(scene);
       assert.doesNotMatch(svg, /<image\b|\b(?:NaN|Infinity)\b/, id);
@@ -40,7 +51,7 @@ try {
       exported++;
     }
   }
-  console.log(`${nonempty}/${rows.length} non-empty suggestions × ${formats.length} formats × S/L: ${exported} valid exports.`);
+  console.log(`${nonempty}/${rows.length} non-empty suggestions × ${formats.length} formats × S/L: ${exported} valid exports. ${spaced} multi-layer layouts with at least 2% clearance.`);
 } finally {
   await vite.close();
 }
