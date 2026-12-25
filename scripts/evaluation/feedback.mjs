@@ -13,7 +13,7 @@ function valid(row) {
   return record(row) && Object.keys(row).every(key => fields.includes(key)) && row.schemaVersion === 1
     && typeof row.prompt === 'string' && row.prompt.trim().length > 0 && row.prompt.length <= 200
     && ['semantic', 'lexical'].includes(row.source)
-    && (row.method === undefined || (row.source === 'semantic' && ['hybrid-v2', 'hybrid-v3', 'qwen3', 'jev'].includes(row.method)))
+    && (row.method === undefined || (row.source === 'semantic' && ['hybrid-v2', 'hybrid-v3', 'ranker', 'qwen3', 'jev'].includes(row.method)))
     && ['confident', 'tentative'].includes(row.confidence)
     && ['good', 'partial', 'poor'].includes(row.rating)
     && validChoices(row.proposal, 6) && new Set(row.proposal.map(item => item.key)).size === row.proposal.length

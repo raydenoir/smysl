@@ -9,7 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "start": "node server/start.mjs",
     "test": "npm run test:unit && npm run test:ui",
-    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs",
+    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs",
     "test:ui": "vitest run",
     "test:production": "node scripts/check-production.mjs",
     "examples": "node scripts/export-examples.mjs",
@@ -24,7 +24,14 @@
     "study:report": "npm run study && npm run bench:http && npm run evaluate:scenes -- transfer && node scripts/evaluation/report.mjs",
     "bench:http": "node scripts/evaluation/load.mjs",
     "check:svg": "node scripts/build-illustrations.mjs --check",
-    "check:quality": "npm run calibrate -- --check && npm run study:regression -- --gate && npm run study -- --gate"
+    "check:quality": "npm run calibrate -- --check && npm run study:regression -- --gate && npm run study -- --gate",
+    "ml:audit": "node scripts/learning/audit.mjs",
+    "ml:train": "node scripts/learning/train.mjs mini && node scripts/learning/train.mjs e5",
+    "ml:dev": "node scripts/learning/develop.mjs",
+    "ml:select": "node scripts/learning/review-dev.mjs --standalone && node scripts/learning/review-dev.mjs && node scripts/learning/review-dev.mjs --broad && node scripts/learning/select.mjs",
+    "ml:live": "node scripts/learning/evaluate.mjs --live && node scripts/learning/report.mjs",
+    "ml:replay": "npm run ml:audit && node scripts/learning/evaluate.mjs && node scripts/learning/report.mjs",
+    "ml:cpu": "node scripts/learning/evaluate.mjs --cpu"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

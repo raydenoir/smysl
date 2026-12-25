@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Смысл · Проверка подбора образов</title>
+<style>
+:root {
+  --ink:#242328; --dim:#625e67; --paper:#f7f6f1; --line:#d9d7d0;
+  --violet:#d9ccff; --accent:#58429a; --sun:#ffe57e; --error:#973b29;
+  background:var(--paper); color:var(--ink); font:16px/1.48 "Segoe UI",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums; scroll-padding-top:20px;
+}
+* { box-sizing:border-box }
+body { width:min(1136px,92%); margin:0 auto 72px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { letter-spacing:-.04em; font-weight:650; line-height:1.12; text-wrap:balance; overflow-wrap:anywhere }
+h1 { font-size:clamp(34px,5vw,62px); margin:40px 0 14px }
+h2 { font-size:clamp(25px,3.2vw,36px) }
+h3 { font-size:clamp(19px,2.4vw,25px); letter-spacing:-.022em }
+section { margin-top:48px }
+section>p { margin:12px 0; max-width:90ch }
+a { color:inherit; text-underline-offset:4px }
+small,.note { font-size:14px; color:var(--dim) }
+button,input,select { color:inherit; font:inherit; border:1px solid #b1adb6; background:#fff; border-radius:11px; padding:9px 13px; max-width:100% }
+button,select { cursor:pointer }
+button { font-weight:600 }
+button:hover:not(:disabled),button:focus-visible { background:var(--sun); border-color:var(--ink) }
+button:disabled { cursor:default; opacity:.5 }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+header,nav,.line,.legend { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+header { padding:18px 0; border-bottom:1px solid var(--ink) }
+header b { font-size:24px; letter-spacing:-.04em; display:flex; align-items:center; gap:12px }
+header b::before { content:""; width:21px; height:21px; border-radius:50%; border:1.5px solid var(--ink); background:var(--violet); box-shadow:8px 0 0 -1.5px var(--sun),8px 0 var(--ink); margin-right:6px }
+nav { font-size:14px; gap:22px }
+nav a { text-decoration:none }
+nav a:hover { text-decoration:underline }
+.lead { font-size:clamp(17px,2vw,20px); max-width:79ch }
+.hero,.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.hero { margin:26px 0 16px; padding:clamp(18px,3.2vw,38px); gap:clamp(24px,6vw,80px); border-radius:24px; background:var(--violet); align-items:center }
+.kicker { font-weight:700; font-size:13px; letter-spacing:.08em; text-transform:uppercase }
+.score { font-size:clamp(65px,8vw,104px); letter-spacing:-.06em; line-height:1.08; font-weight:600; display:block; margin:4px 0 10px }
+.hero p { font-size:17px }
+.hero h3 { margin-top:8px }
+#dots { display:grid; grid-template-columns:repeat(25,1fr); gap:clamp(3px,.5vw,6px) }
+#dots i,.legend i { background:var(--ink); aspect-ratio:1; border-radius:50% }
+#dots .miss,.legend .miss { background:var(--sun); border:1px solid var(--ink) }
+.legend { justify-content:flex-start; margin-top:12px; font-size:14px; gap:8px 20px }
+.legend i { display:inline-block; width:12px; margin-right:5px }
+.panel,article { background:white; border:1px solid var(--line); border-radius:18px; padding:clamp(16px,2.2vw,26px) }
+.panel h3 { margin:9px 0 12px }
+.panel p+p { margin-top:7px }
+mark { display:inline-block; font-size:14px; border-radius:16px; padding:4px 12px; background:var(--sun); color:inherit; font-weight:600 }
+mark.done { background:#e4ddfa }
+details { padding:14px 0; border-bottom:1px solid var(--line); margin-top:6px }
+summary { cursor:pointer; font-weight:600 }
+details p { margin:10px 0; max-width:92ch }
+code { overflow-wrap:anywhere }
+.scroll { overflow:auto; margin:18px 0 12px; border:1px solid var(--line); border-radius:16px; background:white }
+table { width:100%; border-collapse:collapse; text-align:right; line-height:1.32; font-size:15px }
+td,th { padding:15px; border-bottom:1px solid var(--line); white-space:nowrap }
+th { font-weight:600; text-align:left }
+thead th { text-align:right; font-size:14px; color:var(--dim) }
+th:first-child { text-align:left; white-space:normal; min-width:155px }
+tbody tr:last-child>* { border-bottom:0 }
+.selected { background:#ede7ff }
+.bar { min-width:186px; width:29% }
+.track { width:100%; position:relative; height:10px; background:#eeece7; border-radius:6px }
+.track::after { content:""; position:absolute; left:90%; top:-4px; bottom:-4px; border-left:2px solid var(--ink) }
+.track i { display:block; height:100%; background:#aaa1ba; border-radius:6px }
+.selected .track i { background:var(--accent) }
+label { display:grid; gap:6px; font-size:14px; font-weight:600; min-width:0 }
+select,input { font-size:15px; font-weight:400; min-height:44px; width:100% }
+.line { margin:14px 0 }
+#pairing { align-items:end }
+#pairing label { max-width:min(100%,410px) }
+#slices button { padding:6px 12px; min-width:62px; font-size:15px; background:var(--paper); border-color:transparent }
+#slices td:has(button) { padding-block:6px }
+#slices button:hover { background:var(--sun) }
+#slices th:nth-child(2),#slices th:nth-child(3) { white-space:normal; min-width:110px; max-width:190px }
+.filters { margin:20px 0; display:grid; grid-template-columns:1.25fr 1fr 1.15fr auto; gap:12px; align-items:end }
+.filters button { min-height:44px; font-size:15px }
+article { margin:12px 0; overflow-wrap:anywhere; break-inside:avoid }
+article h3 { margin:9px 0 14px }
+article .pair { margin-top:16px; border-top:1px solid var(--line); padding-top:16px }
+article p { margin-top:5px }
+.result { font-size:14px; letter-spacing:0 }
+.bad { color:var(--error) }
+.good { color:var(--accent) }
+#more { display:block; margin:18px auto }
+#more[hidden] { display:none }
+footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
+@media(max-width:850px) {
+  .filters { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .bar { display:none }
+  th,td { padding:12px 10px }
+}
+@media(max-width:700px) {
+  .hero,.pair { grid-template-columns:minmax(0,1fr) }
+  .hero { gap:20px }
+  .legend { font-size:13px }
+  nav { gap:14px }
+  h1 { margin-top:28px }
+  section { margin-top:36px }
+  .scroll th:first-child { background:white; position:sticky; left:0; min-width:110px; max-width:126px; overflow-wrap:anywhere }
+  .scroll .selected th:first-child { background:#ede7ff }
+}
+@media(max-width:510px) {
+  .filters { grid-template-columns:1fr }
+  #dots { gap:3px }
+}
+@media print {
+  body { width:100%; print-color-adjust:exact }
+  .scroll { overflow:visible }
+  nav,.bar,#more { display:none !important }
+  table,th,td { font-size:10pt; padding:5px }
+  .hero,.panel,table { break-inside:avoid }
+}
+</style>
+</head>
+<body>
+<header>
+  <b>Смысл</b>
+  <nav aria-label="Разделы отчёта">
+    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a>
+  </nav>
+</header>
+<main>
+  <noscript>Для просмотра локального отчёта включите JavaScript.</noscript>
+  <h1>Насколько точно подобраны образы?</h1>
+  <p class="lead">Проверяем, какие предметы мастерская предлагает по запросу на русском языке. Оцениваем первый ответ до правок человека, включая предложения, которые требуют подтверждения.</p>
+  <div class="hero">
+    <div id="score"></div>
+    <div>
+      <div id="dots" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="panel" id="target"></div>
+    <div class="panel" id="effect"></div>
+  </div>
+  <details>
+    <summary>Как считали результат и что осталось за рамками проверки</summary>
+    <p>Для полного совпадения нужен хотя бы один предмет из каждой обязательной группы. Все предложенные предметы должны входить в список допустимых. Проверяем также запреты и заданные роли. Там, где подходящих объектов нет, правильный ответ — пустой список.</p>
+    <p>Каждый запрос имеет одинаковый вес. Для 95%-го интервала разницы берём повторные выборки целых семейств формулировок и сохраняем пары ответов двух методов на один запрос. Это парный бутстрэп по семействам.</p>
+    <p>В проверке только синтетические запросы. Доля правильных ответов на реальном трафике неизвестна. Разметка отражает один набор допустимых трактовок. Композицию, повторы одного объекта и художественное качество здесь не оценивали.</p>
+    <p class="note" id="source"></p>
+  </details>
+  <section id="methods">
+    <h2>Как справились разные методы</h2>
+    <p>Все методы получили одни и те же запросы. Сиреневым выделен выбранный метод. <span class="bar">Черта на шкале отмечает цель в 90%.</span></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Результаты по методам">
+      <table>
+        <thead><tr><th>Метод</th><th>Верно</th><th class="bar">Шкала от 0 до 100%</th><th>Доля</th><th>p50, мс</th><th>p95, мс</th></tr></thead>
+        <tbody id="ranking"></tbody>
+      </table>
+    </div>
+    <p class="note">p50 — медиана времени подбора. В 95% случаев подбор занял не больше времени, чем указано в столбце p95. Прочерк означает, что замера нет.</p>
+    <details>
+      <summary>Полнота подбора, точность, отказы и нарушения условий</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Подробные метрики подбора">
+        <table>
+          <thead><tr><th>Метод</th><th>Полнота</th><th>Точность</th><th>Верные<br>отказы</th><th>Ложные<br>отказы</th><th>Нарушены<br>запреты</th><th>Ошибки<br>ролей</th></tr></thead>
+          <tbody id="metrics"></tbody>
+        </table>
+      </div>
+      <p class="note">Полнота показывает, какую долю обязательных групп покрыли предложенные предметы. Точность — долю допустимых предметов среди всех предложенных.</p>
+      <p class="note">Верные отказы считаем среди запросов без подходящих образов, ложные — среди остальных. Нарушения запретов считаем по запросам с ограничением, ошибки ролей — по заданным ролям. Если нужного предмета нет, его роль тоже не выполнена.</p>
+    </details>
+  </section>
+  <section id="changes">
+    <div class="line" id="pairing">
+      <h2>Где изменились ответы</h2>
+      <label>С чем сравнить выбранный метод<select id="base"></select></label>
+    </div>
+    <p id="contrast" aria-live="polite"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Сравнение по категориям запросов">
+      <table>
+        <thead><tr><th>Категория</th><th id="current"></th><th id="other"></th><th>Исправлено</th><th>Новых ошибок</th></tr></thead>
+        <tbody id="slices"></tbody>
+      </table>
+    </div>
+    <p class="note">Для каждого метода указано число верных ответов из общего числа запросов. Выберите число исправлений или новых ошибок, чтобы увидеть эти запросы ниже.</p>
+  </section>
+  <section id="examples" tabindex="-1">
+    <h2>Разбор запросов</h2>
+    <div class="filters">
+      <label>Поиск<input type="search" id="query" placeholder="Текст запроса или номер"></label>
+      <label>Категория<select id="category"><option value="">Все категории</option></select></label>
+      <label>Результат подбора<select id="status">
+        <option value="all">Все результаты</option>
+        <option value="error">Ошибки выбранного метода</option>
+        <option value="win">Исправления</option>
+        <option value="loss">Новые ошибки</option>
+        <option value="both">Оба ошиблись</option>
+        <option value="missed">Пропущены предметы</option>
+        <option value="extra">Лишние предметы</option>
+        <option value="violations">Нарушен запрет</option>
+        <option value="roleErrors">Не соблюдена роль</option>
+      </select></label>
+      <button id="clear">Сбросить</button>
+    </div>
+    <p class="note" id="count" aria-live="polite"></p>
+    <div id="results"></div>
+    <button id="more" hidden>Показать ещё</button>
+  </section>
+</main>
+<footer class="line"><small>Синтетическая выборка · Данных о реальном использовании нет</small><a href="#">Наверх ↑</a></footer>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const { chosen, split, hash, cases, runs, comparisons, names } = JSON.parse(el('data').textContent);
+const selected = runs[chosen], total = selected.metrics, primary = comparisons.lexical;
+const categories = { single:'Одна тема', figurative:'Метафоры', multi:'Несколько тем', constraints:'Условия', reject:'Отказы' };
+const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const decimal = n => n.toLocaleString('ru-RU', { minimumFractionDigits:1, maximumFractionDigits:1 });
+const pct = n => n == null ? '—' : decimal(n * 100) + '%';
+const time = n => n == null ? '—' : n > 0 && n < .05 ? '&lt;0,05' : decimal(n);
+const delta = n => (n > 0 ? '+' : n < 0 ? '−' : '') + decimal(Math.abs(n) * 100);
+const range = c => '95%-й интервал от ' + delta(c.interval95[0]) + ' до ' + delta(c.interval95[1]) + ' п. п.';
+const fraction = (count, n) => n ? count + ' / ' + n : '—';
+const ratio = m => fraction(m.hits, m.n);
+const title = run => escape(run.label);
+const locked = split === 'locked' && total.n === 250;
+const accuracy = total.strict >= .9, advantage = primary.interval95[0] > 0;
+const success = locked && accuracy && advantage;
+el('score').innerHTML = '<div class="kicker">Выбранный метод</div><h3>' + title(selected) +
+  '</h3><span class="score">' + pct(total.strict) + '</span><p>Доля полностью верных ответов на синтетические запросы</p>';
+el('dots').innerHTML = selected.rows.map(row => row.pass ? '<i></i>' : '<i class="miss"></i>').join('');
+el('legend').innerHTML = '<span><i></i>Верно ' + total.hits + '</span><span><i class="miss"></i>Ошибок ' +
+  (total.n - total.hits) + '</span><span>Всего ' + total.n + '</span>';
+el('target').innerHTML = '<mark class="' + (success ? 'done' : '') + '">' +
+  (!locked ? 'Вне итоговой проверки' : success ? 'Цель достигнута' : 'Цель не достигнута') + '</mark>' +
+  '<h3>Верных ответов — ' + total.hits + ' из ' + total.n + '</h3>' +
+  '<p>Цель — не менее 225 верных ответов из 250 (90%) на контрольном наборе и положительная нижняя граница интервала разницы с правилами.</p>';
+el('effect').innerHTML = '<span class="kicker">Разница с правилами</span><h3>' + delta(primary.change) +
+  ' п. п.</h3><p>' + range(primary) + '</p><p>' +
+  (advantage ? 'Весь интервал выше нуля.' : 'Нижняя граница не превышает ноль.') +
+  ' Исправлено ошибок — ' + primary.wins + ', появилось новых — ' + primary.losses + '.</p>';
+el('source').textContent = 'Набор ' + split + ' · Семейств формулировок — ' + primary.groups + ' · SHA-256 ';
+const digest = document.createElement('code');
+digest.textContent = hash;
+el('source').append(digest);
+
+function addOption(id, key, label) {
+  const option = document.createElement('option');
+  option.value = key;
+  option.textContent = label;
+  el(id).append(option);
+}
+for (const [key, run] of Object.entries(runs).sort((a,b) => b[1].metrics.hits - a[1].metrics.hits)) {
+  const { metrics:m, latency } = run;
+  const tr = el('ranking').insertRow();
+  if (key === chosen) tr.className = 'selected';
+  else addOption('base', key, run.label);
+  tr.innerHTML = '<th scope="row">' + title(run) + '</th><td>' + ratio(m) +
+    '</td><td class="bar"><div class="track"><i style="width:' + (100*m.strict) + '%"></i></div></td><td><b>' +
+    pct(m.strict) + '</b></td><td>' + time(latency?.p50) + '</td><td>' + time(latency?.p95) + '</td>';
+  const detail = el('metrics').insertRow();
+  detail.className = tr.className;
+  detail.innerHTML = '<th scope="row">' + title(run) + '</th>';
+  for (const value of [
+    pct(m.recall), pct(m.precision), fraction(m.rejected, m.negatives), fraction(m.missedAll, m.n - m.negatives),
+    fraction(m.violations, m.prohibitions), fraction(m.roleErrors, m.roles),
+  ]) detail.insertCell().textContent = value;
+}
+el('base').value = 'lexical';
+for (const [key, label] of Object.entries(categories)) addOption('category', key, label);
+
+const other = () => runs[el('base').value];
+const change = i => Number(selected.rows[i].pass) - Number(other().rows[i].pass);
+function compare() {
+  const base = other(), comparison = comparisons[el('base').value];
+  el('current').textContent = selected.label;
+  el('other').textContent = base.label;
+  el('contrast').textContent = 'Разница в доле верных ответов («' + selected.label + '» минус «' + base.label + '») составляет ' +
+    delta(total.strict - base.metrics.strict) + ' п. п. ' +
+    (comparison ? range(comparison) : 'Для этой пары интервал не рассчитан.');
+  el('slices').replaceChildren();
+  for (const [key, label] of Object.entries({ ...categories, '':'Все запросы' })) {
+    const slice = run => key ? run.slices[key] : run.metrics;
+    if (!slice(selected).n) continue;
+    const tr = el('slices').insertRow();
+    if (!key) tr.className = 'selected';
+    tr.innerHTML = '<th scope="row">' + label + '</th><td>' + ratio(slice(selected)) + '</td><td>' +
+      ratio(slice(base)) + '</td>';
+    for (const sign of [1,-1]) {
+      const td = tr.insertCell();
+      const n = cases.filter((item,i) => (!key || item.category === key) && change(i) === sign).length;
+      if (!n) { td.textContent = '0'; continue; }
+      const button = document.createElement('button');
+      button.textContent = n + ' ↘';
+      button.setAttribute('aria-label', label + (sign > 0 ? ', исправления ' : ', новые ошибки ') + n);
+      button.onclick = () => {
+        filter(key, sign > 0 ? 'win' : 'loss');
+        el('examples').focus();
+      };
+      td.append(button);
+    }
+  }
+  refresh();
+}
+
+const name = key => escape(names[key] ?? key);
+const list = keys => keys.map(name).join(', ');
+const groups = items => items.map(keys => keys.map(name).join(' или ')).join(' + ');
+function expected(item) {
+  if (!item.must.length) return 'Ожидается отказ от подбора.';
+  const roles = Object.entries(item.roles ?? {}).map(([key,role]) => name(key) + (role === 'background' ? ' на фоне' : ' на переднем плане'));
+  const optional = item.allowed.filter(key => !item.must.flat().includes(key));
+  return 'Обязательный выбор — ' + groups(item.must) + '.' +
+    (optional.length ? ' Можно добавить — ' + list(optional) + '.' : '') +
+    (item.forbidden.length ? ' Под запретом — ' + list(item.forbidden) + '.' : '') +
+    (roles.length ? ' Роли — ' + roles.join(', ') + '.' : '');
+}
+function answer(run, i) {
+  const r = run.rows[i];
+  const picks = r.keys.map(key => name(key) + (r.background.includes(key) ? ' (фон)' : ' (передний план)'));
+  const errors = [];
+  if (r.missed.length) errors.push('Пропущено — ' + groups(r.missed));
+  if (r.violations.length) errors.push('Запрещено — ' + list(r.violations));
+  const extra = r.extra.filter(key => !r.violations.includes(key));
+  if (extra.length) errors.push('Лишнее — ' + list(extra));
+  if (r.roleErrors.length) errors.push('Не выполнено условие роли — ' + list(r.roleErrors));
+  return '<div><b class="result">' + title(run) + '</b><p>' + (picks.join(', ') || 'Отказ от подбора') + '</p>' +
+    (r.pass ? '<p class="good">Верно</p>' : '<p class="bad">' + errors.join('<br>') + '</p>') + '</div>';
+}
+function example(i) {
+  const item = cases[i];
+  return '<article><small>' + escape(item.id) + ' · ' + categories[item.category] + ' · ' +
+    (change(i) > 0 ? 'Исправлено' : change(i) < 0 ? 'Новая ошибка' : selected.rows[i].pass ? 'Оба ответа верны' : 'Оба ошиблись') +
+    '</small><h3>' + escape(item.text) + '</h3><p class="note">' + expected(item) +
+    '</p><div class="pair">' + answer(selected,i) + answer(other(),i) + '</div></article>';
+}
+const normalize = s => s.toLowerCase().replaceAll('ё','е').trim();
+let indices, shown;
+function refresh() {
+  const status = el('status').value, key = el('category').value, query = normalize(el('query').value);
+  indices = [];
+  cases.forEach((item,i) => {
+    if (key && key !== item.category || !normalize(item.id + ' ' + item.text).includes(query)) return;
+    const r = selected.rows[i];
+    if (status === 'all' || status === 'error' && !r.pass || status === 'win' && change(i) > 0 ||
+        status === 'loss' && change(i) < 0 || status === 'both' && !r.pass && !other().rows[i].pass ||
+        Array.isArray(r[status]) && r[status].length) indices.push(i);
+  });
+  shown = 0;
+  el('results').replaceChildren();
+  more();
+}
+function more() {
+  const page = indices.slice(shown, shown + 10);
+  el('results').insertAdjacentHTML('beforeend', page.map(example).join(''));
+  shown += page.length;
+  el('count').textContent = indices.length ? 'Показано ' + shown + ' из ' + indices.length + ' · ' +
+    selected.label + ' и ' + other().label : 'Совпадений нет. Измените условия или сбросьте фильтры.';
+  el('more').hidden = shown >= indices.length;
+}
+function filter(key, status) {
+  el('category').value = key;
+  el('status').value = status;
+  el('query').value = '';
+  refresh();
+}
+el('base').onchange = compare;
+el('clear').onclick = () => filter('', 'all');
+el('query').oninput = refresh;
+el('category').onchange = el('status').onchange = refresh;
+el('more').onclick = more;
+compare();
+</script>
+</body>
+</html>

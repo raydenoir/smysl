@@ -1,0 +1,160 @@
+{
+  "chosen": "review",
+  "route": "uncertain",
+  "id": "e5",
+  "config": {
+    "mini": {
+      "threshold": 0.7,
+      "extras": 0.45,
+      "keepLiteral": false
+    },
+    "linear": {
+      "threshold": 0.3,
+      "extras": 0.4,
+      "keepLiteral": true
+    },
+    "e5": {
+      "threshold": 0.5,
+      "extras": 0.45,
+      "keepLiteral": false
+    }
+  },
+  "reviewConfig": {
+    "threshold": 0.5,
+    "extras": 0.45,
+    "keepLiteral": false
+  },
+  "scores": [
+    {
+      "name": "lexical",
+      "hits": 115,
+      "calls": 0,
+      "single": 26,
+      "figurative": 16,
+      "multi": 28,
+      "constraints": 20,
+      "reject": 25
+    },
+    {
+      "name": "v3",
+      "hits": 119,
+      "calls": 0,
+      "single": 26,
+      "figurative": 22,
+      "multi": 28,
+      "constraints": 20,
+      "reject": 23
+    },
+    {
+      "name": "mini",
+      "hits": 126,
+      "calls": 0,
+      "single": 26,
+      "figurative": 25,
+      "multi": 27,
+      "constraints": 21,
+      "reject": 27
+    },
+    {
+      "name": "linear",
+      "hits": 122,
+      "calls": 0,
+      "single": 27,
+      "figurative": 27,
+      "multi": 28,
+      "constraints": 19,
+      "reject": 21
+    },
+    {
+      "name": "e5",
+      "hits": 127,
+      "calls": 0,
+      "single": 27,
+      "figurative": 25,
+      "multi": 29,
+      "constraints": 20,
+      "reject": 26
+    },
+    {
+      "name": "standalone",
+      "hits": 112,
+      "calls": 150,
+      "single": 29,
+      "figurative": 24,
+      "multi": 28,
+      "constraints": 21,
+      "reject": 10
+    },
+    {
+      "name": "review-always",
+      "hits": 139,
+      "calls": 150,
+      "route": "always",
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 25,
+      "reject": 29
+    },
+    {
+      "name": "review-nonempty",
+      "hits": 139,
+      "calls": 118,
+      "route": "nonempty",
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 25,
+      "reject": 29
+    },
+    {
+      "name": "review-uncertain",
+      "hits": 139,
+      "calls": 106,
+      "route": "uncertain",
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 25,
+      "reject": 29
+    },
+    {
+      "name": "broad-always",
+      "hits": 138,
+      "calls": 150,
+      "route": "always",
+      "single": 30,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 24,
+      "reject": 28
+    },
+    {
+      "name": "broad-nonempty",
+      "hits": 138,
+      "calls": 123,
+      "route": "nonempty",
+      "single": 30,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 24,
+      "reject": 28
+    },
+    {
+      "name": "broad-uncertain",
+      "hits": 138,
+      "calls": 111,
+      "route": "uncertain",
+      "single": 30,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 24,
+      "reject": 28
+    }
+  ],
+  "weights": {
+    "mini": "65d182fbd3cbb761e82a2fb606a9eeef08b557087719af7293176be42b72233d",
+    "e5": "308b70003b79c866a7e93758765c5fdc397a6bfb3ad6341c471a3ff386d0d763"
+  },
+  "training": "5a81eef7854b0de7b70187e77745c9b3e203d5514aff7ec6462bb15183a5f36f"
+}
