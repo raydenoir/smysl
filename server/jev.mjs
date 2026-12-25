@@ -1,7 +1,13 @@
-import { concepts, objectNames, literalInterpretation } from './concepts.mjs';
+import { concepts as original, objectNames, literalInterpretation } from './concepts.mjs';
 import { excludedObjects } from './prompt-objects.mjs';
 
 const endpoint = 'https://api.typesafe.ai/v1/systemone';
+const concepts = [
+  ...original,
+  { key: 'clock', label: 'время и расписание', phrases: ['Успеть к сроку, проснуться вовремя.'], support: [] },
+  { key: 'envelope', label: 'письма и почта', phrases: ['Получить письмо, отправить приглашение.'], support: [] },
+  { key: 'target', label: 'цели и результат', phrases: ['Добиться желаемого, попасть точно в цель.'], support: [] },
+];
 const probability = value => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1;
 
 export function createJevInterpreter({ apiKey, model = 'jev-latest', request = fetch, timeoutMs = 8000 } = {}) {
@@ -11,7 +17,7 @@ export function createJevInterpreter({ apiKey, model = 'jev-latest', request = f
     if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 200) throw new Error('Введите замысел длиной от 1 до 200 символов.');
     const text = prompt.trim();
     const excluded = excludedObjects(text);
-    const literal = literalInterpretation(text, excluded);
+    const literal = literalInterpretation(text);
     if (literal) return literal;
     if (!apiKey) throw new Error('Для API-подбора нужен TYPESAFE_API_KEY на сервере.');
     const criteria = Object.fromEntries(concepts.map((c, i) => [`concept_${i}`, `${objectNames[c.key]}: ${c.label}. ${c.phrases.join(' ')}`]));

@@ -1,4 +1,5 @@
-import { excludedObjects, namedObjects } from '../server/prompt-objects.mjs';
+import { parsePrompt } from '../server/prompt-objects.mjs';
+import { lexicalKeys } from '../server/topics.mjs';
 import { DEFAULT_FORMAT, MAX_LAYER_POSITION, MAX_SCENE_SCALE, MIN_SCENE_SCALE, fitLayers, fitPlacedLayers, layerBounds, positionLayers, scaleLayers, type CompositionFormat } from './layout';
 
 export type Detail = 'L' | 'S';
@@ -19,6 +20,9 @@ export const OBJECTS = [
   { key: 'folder', name: 'Папка', tags: 'папк работ поряд документ проект офис организац дел карьер folder work project document' },
   { key: 'pen', name: 'Ручка', tags: 'ручк пис запис план договор текст автор заметк pen write plan' },
   { key: 'wallet', name: 'Кошелёк', tags: 'кошел покупк оплат трат расход сбереж магазин wallet pay save' },
+  { key: 'clock', name: 'Будильник', tags: 'будильник часы время срок расписание дедлайн таймер clock alarm time' },
+  { key: 'envelope', name: 'Конверт', tags: 'конверт письмо почта открытка приглашение рассылка envelope mail letter' },
+  { key: 'target', name: 'Мишень', tags: 'мишень стрела цель успех достижение результат target goal' },
 ] as const;
 export const PALETTES: Palette[] = [
   { key: 'violet', name: 'Сиреневый день', background: ['#D7CDF5','#AA9BF0','#7864D7','#181817'], objects: ['#F9ECB0','#F9A3AA','#FFE3E1','#FFFFFF'] },
@@ -74,11 +78,13 @@ export function matchesSavingsExample(prompt: string) {
     === clean(EXAMPLES[SAVINGS_EXAMPLE].prompt);
 }
 const NAME_ALIASES: Record<string, readonly string[]> = {
-  book: ['книга', 'книги'], phone: ['телефон', 'телефоны'],
+  book: ['книга', 'книги', 'учебник'], phone: ['телефон', 'телефоны', 'смартфон', 'мобильник'],
   puzzle: ['пазл', 'пазлы'], coin: ['монета', 'монеты'],
-  headphones: ['наушники'], lamp: ['лампа', 'лампы'],
+  headphones: ['наушники', 'гарнитура'], lamp: ['лампа', 'лампы', 'светильник'],
   flowers: ['цветы', 'букет'], folder: ['папка', 'папки'],
-  pen: ['ручка', 'ручки'], wallet: ['кошелек', 'кошельки'],
+  pen: ['ручка', 'ручки'], wallet: ['кошелек', 'кошельки', 'портмоне'],
+  clock: ['будильник', 'будильники', 'часы'], envelope: ['конверт', 'конверты'],
+  target: ['мишень', 'мишени'],
 };
 // Names are deliberately resolved separately from metaphor associations.
 export function parseObjectNames(text: string) {
@@ -97,12 +103,18 @@ export function parseObjectNames(text: string) {
   };
 }
 export function matchObjects(prompt: string) {
-  const excluded = excludedObjects(prompt);
-  const explicit = namedObjects(prompt).filter(key => !excluded.has(key));
-  if (explicit.length) return explicit.flatMap(key => OBJECTS.filter(o => o.key === key).map(o => ({ key: o.key, name: o.name, score: 1 })));
-  const words = clean(prompt).split(/[^a-zа-я]+/).filter(w => w.length > 2);
-  return OBJECTS.map(o => ({ key: o.key, name: o.name, score: o.tags.split(' ').reduce((s,t) => s + words.filter(w => w.startsWith(t) || t.startsWith(w)).length, 0) }))
-    .filter(o => o.score > 0 && !excluded.has(o.key)).sort((a,b) => b.score-a.score).slice(0,6);
+  const parsed = parsePrompt(prompt);
+  return lexicalKeys(parsed).map(key => ({
+    key, name: OBJECTS.find(o => o.key === key)!.name,
+    role: (parsed.background.has(key) ? 'background' : 'main') as Role,
+  }));
+}
+// Library filtering is synchronous. No requests or inference on each keystroke.
+export function searchLibrary(input: string) {
+  const query = clean(input.trim());
+  if (!query) return OBJECTS;
+  const related = new Set(lexicalKeys(parsePrompt(query)));
+  return OBJECTS.filter(o => related.has(o.key) || clean(o.name + ' ' + o.tags).includes(query));
 }
 export function arrange(keys: string[], layout: Layout, variant = 0, format: CompositionFormat = DEFAULT_FORMAT): Layer[] {
   return arrangeChoices(keys.filter(Boolean).map(key => ({ key, role: 'main' })), layout, variant, format);

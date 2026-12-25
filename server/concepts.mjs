@@ -1,4 +1,4 @@
-import { namedObjects } from './prompt-objects.mjs';
+import { parsePrompt } from './prompt-objects.mjs';
 
 // Semantic descriptions and supporting objects refer only to the source library.
 export const concepts = [
@@ -15,15 +15,19 @@ export const concepts = [
   { key: 'pen', label: 'планы и первые шаги', phrases: ['Начать с чистого листа и написать новую главу своей жизни.', 'Наметить путь, записать цели и сделать первый шаг.', 'Создавать истории, писать и выражать свои мысли.'], support: [{ key: 'book', reason: 'Книга продолжает метафору новой главы.', role: 'background' }] },
 ];
 
-export const objectNames = { book: 'Книга', phone: 'Телефон', puzzle: 'Пазлы', coin: 'Монета', headphones: 'Наушники', lamp: 'Лампа', flowers: 'Цветы', folder: 'Папка', pen: 'Ручка', wallet: 'Кошелёк' };
+export const objectNames = {
+  book: 'Книга', phone: 'Телефон', puzzle: 'Пазлы', coin: 'Монета', headphones: 'Наушники',
+  lamp: 'Лампа', flowers: 'Цветы', folder: 'Папка', pen: 'Ручка', wallet: 'Кошелёк',
+  clock: 'Будильник', envelope: 'Конверт', target: 'Мишень',
+};
 
 
-export function literalInterpretation(text, excluded) {
-  const keys = namedObjects(text).filter(key => !excluded.has(key));
-  if (!keys.length) return null;
+export function literalInterpretation(text) {
+  const { included: keys, background, topic, only } = parsePrompt(text);
+  if (!keys.length && topic) return null;
   if (keys.length > 6) return { source: 'semantic', confidence: 'tentative', matches: [] };
   return {
-    source: 'semantic', confidence: 'confident',
-    matches: keys.map(key => ({ key, name: objectNames[key], role: 'main', supporting: false, reason: 'Этот объект прямо назван в замысле.' })),
+    source: 'semantic', confidence: keys.length && (!topic || only) ? 'confident' : 'tentative',
+    matches: keys.map(key => ({ key, name: objectNames[key], role: background.has(key) ? 'background' : 'main', supporting: false, reason: 'Этот объект прямо назван в замысле.' })),
   };
 }

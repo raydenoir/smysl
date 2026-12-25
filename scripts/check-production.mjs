@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+// Exercise the real distribution, API, model and SVG delivery, without a browser.
+const server = spawn(process.execPath, ['server/start.mjs'], {
+  env: { ...process.env, HOST: '127.0.0.1', PORT: '0', INTERPRET_PROVIDER: 'local', TRUSTED_PROXY_IPS: '' },
+  stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true,
+});
+const exited = once(server, 'exit');
+try {
+  const [output] = await Promise.race([
+    once(server.stdout, 'data', { signal: AbortSignal.timeout(15000) }),
+    exited.then(([code]) => { throw Error('HTTP server exited early: ' + code); }),
+  ]);
+  const url = output.toString().match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  assert.ok(url);
+  assert.equal((await fetch(url)).status, 200);
+  const assets = (await readdir('dist/assets')).filter(path => path.endsWith('.svg'));
+  const catalog = await Promise.all(['manifest', 'additions'].map(async name =>
+    JSON.parse(await readFile(`design/library/${name}.json`, 'utf8')).assets));
+  const expected = new Set(await Promise.all(catalog.flat().map(async item =>
+    readFile(join('design/library', item.path), 'utf8'))));
+  for (const asset of assets) {
+    const response = await fetch(url + '/assets/' + asset);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^image\/svg\+xml/);
+    const svg = await response.text();
+    assert.equal(svg, await readFile(join('dist/assets', asset), 'utf8'));
+    expected.delete(svg);
+  }
+  assert.equal(expected.size, 0, 'Some catalog files are missing from the production build');
+  console.log(`${assets.length} SVG assets match the distribution, including the complete catalog.`);
+  const prompts = [
+    ['Учёба в своём темпе, будильник на фоне, без ручки', ['book', 'clock']],
+    ['Конверт и мишень вместо лампы', ['envelope', 'target']],
+    ['Музыка помогает учиться', ['book', 'headphones']],
+    ['Космический пингвин на Марсе', []],
+  ];
+  for (const [prompt, keys] of prompts) {
+    const start = performance.now();
+    const response = await fetch(url + '/api/interpret', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }),
+    });
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.deepEqual(result.matches.map(m => m.key).sort(), keys);
+    if (keys.includes('clock')) assert.equal(result.matches.find(m => m.key === 'clock').role, 'background');
+    console.log(`${prompt} → ${keys.join(', ') || '∅'} (${(performance.now() - start).toFixed(1)} ms)`);
+  }
+} finally {
+  server.kill();
+  await exited;
+}

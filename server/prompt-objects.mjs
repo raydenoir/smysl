@@ -1,24 +1,202 @@
-export function excludedObjects(prompt) {
-  const text = prompt.toLowerCase().replaceAll('ё','е');
-  const names = { book: /книг/, phone: /телефон/, puzzle: /пазл/, coin: /монет/, headphones: /наушник/, lamp: /ламп/, flowers: /цвет(?:ы|ов|ами)/, folder: /папк/, pen: /ручк/, wallet: /кошел/ };
-  const excluded = new Set();
-  for (const match of text.matchAll(/(?:^|\s)(?:без|никаких|не нужны|не используй|не добавляй)\s+([^,.!?;]+)/g)) {
-    const clause = match[1].split(/\s+(?:но|зато)\s+/)[0];
-    for (const [key, pattern] of Object.entries(names)) if (pattern.test(clause)) excluded.add(key);
+// Whole forms only: «монетизация» and «ручкой двери» are not catalog requests.
+const forms = new Map(), genitive = new Set();
+// A leading space includes the stem itself as a form (zero ending).
+function register(key, stem, endings, afterBez) {
+  for (const ending of endings.split(' ')) forms.set(stem + ending, key);
+  for (const ending of afterBez.split(' ')) genitive.add(stem + ending);
+  forms.set(key, key);
+}
+for (const [key, stem] of [
+  ['phone', 'телефон'], ['phone', 'смартфон'], ['puzzle', 'пазл'],
+  ['phone', 'айфон'], ['phone', 'мобильник'],
+  ['flowers', 'букет'], ['lamp', 'светильник'], ['envelope', 'конверт'],
+]) register(key, stem, ' а у е ом ы ов ам ами ах', 'а ов');
+register('headphones', 'наушник', ' а у е ом и ов ам ами ах', 'а ов');
+register('book', 'учебник', ' а у е ом и ов ам ами ах', 'а ов');
+register('clock', 'будильник', ' а у е ом и ов ам ами ах', 'а ов');
+register('clock', 'час', 'ы ов ам ами ах', 'ов');
+register('target', 'мишен', 'ь и ью ей ям ями ях', 'и ей');
+for (const [key, stem] of [
+  ['book', 'книг'], ['book', 'книжк'], ['folder', 'папк'], ['pen', 'ручк'],
+  ['phone', 'мобилк'], ['lamp', 'лампочк'], ['coin', 'монетк'],
+]) register(key, stem, 'а и у е ой ою ам ами ах', 'и');
+for (const [key, stem] of [
+  ['coin', 'монет'], ['lamp', 'ламп'], ['headphones', 'гарнитур'],
+]) register(key, stem, ' а ы у е ой ою ам ами ах', ' ы');
+register('wallet', 'кошельк', 'а у е ом и ов ам ами ах', 'а ов');
+register('flowers', 'цвет', 'ы ов ам ами ах ка ку ке ком ки ков кам ками ках', 'ов ка ков');
+for (const [key, word] of [
+  ['book', 'книг'], ['book', 'книжек'], ['folder', 'папок'], ['pen', 'ручек'], ['phone', 'мобилок'],
+  ['lamp', 'лампочек'], ['coin', 'монеток'], ['wallet', 'кошелек'], ['wallet', 'портмоне'],
+  ['flowers', 'цветок'], ['flowers', 'flower'], ['headphones', 'headphone'],
+]) register(key, word, '', '');
+
+// Singular «час» and «часа» are durations. Plural «часы» is ambiguous.
+function timeUnit(words, i) {
+  const before = words[i - 1], after = words[i + 1];
+  if (/^(пик|приема|работы|ожидания|отдыха|учебы|сна|дня|ночи|утра|вечера|подряд|напролет)$/.test(after)) return true;
+  if (/^(\d|дву|тре[хм]|четыр|пят[ьи]|шест[ьи]|сем[ьи]|вос[ье]|девят|десят|одиннадц|двенадц|двадц|тридц|сорок|нескольк|скольк|много|пару|пары|считанн|рабочи|учебны|свободны)/.test(before)) return true;
+  return words[i] === 'часами' && !/^(с|со|над|под|между|за|дополни|[а-я]+ыми)$/.test(before) && !forms.has(before);
+}
+
+function tokenize(prompt, catalog) {
+  const words = prompt.toLowerCase().replaceAll('ё', 'е').match(/[\p{L}\d]+|[,;.!?:+\n—–-]/gu) ?? [];
+  return words.map((word, i) => {
+    let key = forms.get(word);
+    if (catalog && !catalog.has(key)) key = undefined;
+    const context = [words[i - 1], words[i + 1]];
+    // Restrict disambiguation to the current clause, never across a list.
+    const nearby = words.slice(Math.max(0, i - 4), i).reverse().join(' ').split(/[,;.!?]/)[0]
+      + ' ' + words.slice(i + 1, i + 5).join(' ').split(/[,;.!?]/)[0];
+    if (key === 'clock' && word.startsWith('час') && timeUnit(words, i)) key = undefined;
+    if (key === 'pen' && (words[i - 1] === 'до' || /(?:^| )(двер|оконн|окн|шкаф|комод|кран|выдвижн|сумк|чемодан|кружк|малыш|ребенк)/.test(nearby))) key = undefined;
+    if (key === 'envelope' && /(?:^| )(новорожден|выписк|младен|коляск|зимн|пелен)/.test(nearby)) key = undefined;
+    if (key === 'flowers' && /^цвет(ов|ами|ах)$/.test(word)
+      && (context.some(w => /^\d/.test(w))
+        || /(?:^| )(палитр|гамм|оттенк|эмал|сочетани|таблиц|подбор|флаг|бренд|фирменн|разн|ярк|краск)/.test(nearby))) key = undefined;
+    return { word, key };
+  });
+}
+
+const negative = /^(без|кроме|вместо|никак(их|ой|ого)|ни|убрать|убери(те)?|удали(те|ть)?|исключи(те|ть)?|замени(те|ть)?|поменяй(те)?|избегай(те)?)$/;
+const commands = new Set([
+  'добавь', 'добавляй', 'используй', 'покажи', 'показывай', 'поставь', 'оставь', 'включи', 'включай',
+  'бери', 'рисуй', 'помести', 'возьми', 'размести', 'ставь', 'вставляй', 'сделай', 'собери', 'нарисуй', 'изобрази',
+].flatMap(word => [word, word + 'те']));
+function isCommand(word) {
+  return commands.has(word) || /^(добавить|добавлять|использовать|показывать|должно|нуж(ен|на|но|ны)|надо|хочу|подход(ит|ят)|подойд(ет|ут)|умест(ен|на|ны)|нрав(ится|ятся))$/.test(word);
+}
+const filler = /^(пожалуйста|давай(те)?|мне|нам|ни|никак(их|ой|ого|ие|ая)|было|будет|быть|видеть|добавить|изображать|изображений|изображения|виде|лишн[а-я]+|[а-я]+(ую|ых|ого|ой|ыми|ая|ый|ые|ое))$/;
+const link = /^(и|или|либо|ни|,|\+)$/;
+const money = /^(деньги|деньгах|денег|деньгами|денежн[а-я]+|финанс(ы|ов|ах|ов[а-я]+))$/;
+
+// Scope exclusions to a noun list. In «без лампы, книга и ручка» the case
+// change starts a new request. Conjunctions allow e.g. «без лампы и монет».
+function excludeList(tokens, start, step, excluded, checkCase) {
+  let i = start, found = false;
+  while (tokens[i]) {
+    while (tokens[i] && !tokens[i].key && !money.test(tokens[i].word) && filler.test(tokens[i].word)) i += step;
+    const token = tokens[i];
+    if (!token || token.skip) break;
+    if (!token.key && !money.test(token.word)) {
+      // Unknown elements can occur inside an otherwise explicit list.
+      if (!checkCase || !/^[а-я]+$/.test(token.word) || !link.test(tokens[i + 1]?.word)) break;
+      i += 2;
+      continue;
+    }
+    if ((found || start !== i) && checkCase && token.key && !token.indirect && !genitive.has(token.word) && !/^[a-z]+$/.test(token.word)) break;
+    if (token.key) excluded.add(token.key);
+    else {
+      excluded.add('coin'); excluded.add('wallet');
+      if (/^(денежн|финансов[а-я])/.test(token.word) && /^(символ|образ|тем|знак|атрибут|элемент|мотив)/.test(tokens[i + step]?.word)) i += step;
+    }
+    found = true;
+    for (let j = start; j !== i + step; j += step) tokens[j].skip = true;
+    i += step;
+    start = i;
+    if (step === -1 && tokens[i]?.word === ',') break;
+    if (!link.test(tokens[i]?.word)) break;
+    while (link.test(tokens[i]?.word)) i += step;
   }
-  if (/не про (?:деньги|финансы)/.test(text)) { excluded.add('coin'); excluded.add('wallet'); }
+  return found;
+}
+
+function applyExclusions(tokens) {
+  // In a prohibition, a topic noun may name the symbol indirectly. Keep the
+  // positive reading for the classifier, where it is evidence, not a command.
+  const indirect = [
+    ['phone', /^(звонк|связи|общения)/], ['folder', /^(документ|архив|файл|бумаг)/],
+    ['headphones', /^(музык|звук|аудио)/], ['envelope', /^(письм|писем|почт[уыа]|открытк)/],
+    ['pen', /^(записей|надписей|чернил)/], ['target', /^мишен/],
+  ];
+  for (const token of tokens) {
+    if (token.key) continue;
+    const alias = indirect.find(([, pattern]) => pattern.test(token.word));
+    if (alias) { token.key = alias[0]; token.indirect = true; }
+  }
+  const excluded = new Set();
+  for (let i = 0; i < tokens.length; i++) {
+    const { word, skip } = tokens[i];
+    if (skip || (!negative.test(word) && word !== 'не')) continue;
+    let start = i + 1;
+    if (word === 'не' && tokens[start]?.word === 'только') {
+      tokens[i].skip = tokens[start].skip = true;
+      continue;
+    }
+    const verb = isCommand(tokens[start]?.word);
+    if (word === 'не' && verb) start++;
+    if (['про', 'о', 'об', ':'].includes(tokens[start]?.word)) start++;
+    const genitiveList = /^(без|вместо|кроме|никак)/.test(word);
+    const found = excludeList(tokens, start, 1, excluded, genitiveList)
+      || (!genitiveList && (verb || word !== 'не') && excludeList(tokens, i - 1, -1, excluded, false));
+    if (found) for (let j = i; j < start; j++) tokens[j].skip = true;
+    else if (word === 'не' && ['про', 'о', 'об'].includes(tokens[i + 1]?.word)) {
+      const end = tokens.findIndex((t, j) => j >= start && /^(а|но|[,;.!?])$/.test(t.word));
+      for (let j = i; j < (end < 0 ? tokens.length : end); j++) {
+        tokens[j].skip = true;
+        if (tokens[j].key) excluded.add(tokens[j].key);
+      }
+    }
+  }
+  for (const token of tokens) if (token.indirect) token.key = undefined;
   return excluded;
 }
 
+function markRoles(tokens) {
+  const background = new Set();
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].skip) continue;
+    const phrase = tokens.slice(i, i + 4).map(t => t.word).join(' ');
+    const role = /^(на (?:заднем( плане)?|задний план|фоне|фон)|в качестве фона|как фон|фонов[а-я]+|фоном|фон)(?= |$)/.exec(phrase)?.[0];
+    if (!role) continue;
+    const end = i + role.split(' ').length;
+    const before = /^[—–:-]$/.test(tokens[i - 1]?.word) || isCommand(tokens[i - 1]?.word) ? i - 2 : i - 1;
+    const after = /^[—–:-]$/.test(tokens[end]?.word) ? end + 1 : end;
+    const target = tokens[after]?.key ? after : before;
+    if (tokens[target]?.key) {
+      if (!tokens[target].skip) background.add(tokens[target].key);
+      if (target === after) {
+        for (let j = target + 2; tokens[j - 1]?.word === 'и' && tokens[j]?.key && !tokens[j].skip; j += 2) background.add(tokens[j].key);
+      }
+      for (let j = i; j < end; j++) tokens[j].skip = true;
+    }
+  }
+  return background;
+}
+
+const connector = /^(и|или|но|а|ни|зато|на|в|с|со|из|к|для|у|рядом|плюс|еще|только|строго|лишь|как|про|о|об|[^\p{L}\d])$/u;
+const instruction = /^(пожалуйста|мне|нам|давай(те)?|пусть|будет|будут|композици[юя]|иллюстраци[юя]|главн[а-я]+|основн[а-я]+|объект[а-я]*|первом|переднем|плане|впереди|спереди|настольн[а-я]+|шариков[а-я]+|почтов[а-я]+|настенн[а-я]+)$/;
+
+export function parsePrompt(prompt, catalog) {
+  const tokens = tokenize(prompt, catalog);
+  const excluded = applyExclusions(tokens);
+  const background = markRoles(tokens);
+  const included = [...new Set(tokens.map(t => t.key).filter(key => key && !excluded.has(key)))];
+  for (const key of excluded) background.delete(key);
+  let only = false;
+  const words = [];
+  for (const [i, { word, skip, key }] of tokens.entries()) {
+    if (skip || key) continue;
+    if (included.length && /^(только|лишь|строго)$/.test(word) && !tokens[i + 1]?.skip) only = true;
+    if (included.length && /^(больше ничего|ничего больше)$/.test(word + ' ' + tokens[i + 1]?.word)) {
+      only = tokens[i + 1].skip = true;
+      continue;
+    }
+    if ((included.length || !words.length) && (instruction.test(word) || isCommand(word))) continue;
+    words.push(word);
+  }
+  if (words.length !== tokens.length) {
+    while (connector.test(words[0])) words.shift();
+    while (connector.test(words.at(-1))) words.pop();
+  }
+  const topic = words.join(' ').replace(/ ([,;.!?:])/g, '$1').replace(/ - /g, '-');
+  return { included, excluded, background, topic, only };
+}
+
 export function namedObjects(prompt) {
-  const words = prompt.toLowerCase().replaceAll('ё','е').split(/[^a-zа-я]+/);
-  const forms = {
-    book: ['книга','книги','книгу','книгой','book'], phone: ['телефон','телефона','телефоном','phone'],
-    puzzle: ['пазл','пазлы','пазлов','пазлами','puzzle'], coin: ['монета','монеты','монету','монетой','coin'],
-    headphones: ['наушники','наушников','наушниках','наушниками','headphones'], lamp: ['лампа','лампы','лампу','лампой','lamp'],
-    flowers: ['цветы','цветов','цветами','букет','flowers'], folder: ['папка','папки','папку','папкой','folder'],
-    pen: ['ручка','ручки','ручку','ручкой','pen'], wallet: ['кошелек','кошелька','кошельком','кошельке','кошельки','wallet'],
-  };
-  const keys = new Map(Object.entries(forms).flatMap(([key, names]) => names.map(name => [name, key])));
-  return [...new Set(words.map(word => keys.get(word)).filter(Boolean))];
+  return [...new Set(tokenize(prompt).map(t => t.key).filter(Boolean))];
+}
+
+export function excludedObjects(prompt) {
+  return applyExclusions(tokenize(prompt));
 }

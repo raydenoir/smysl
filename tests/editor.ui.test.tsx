@@ -35,6 +35,18 @@ it('uses the physical shortcut keys in Cyrillic and leaves focused text fields a
 });
 
 describe('source library controls',()=>{
+  it('finds related assets by topic locally and keeps new objects editable',async()=>{
+    const user=userEvent.setup();render(<App/>);
+    await user.click(screen.getByRole('textbox',{name:'Найти объект'}));
+    await user.paste('сроки и цели');
+    expect(screen.queryByRole('button',{name:'Добавить Книга'})).toBeNull();
+    expect(screen.getByRole('button',{name:'Добавить Будильник'})).toBeTruthy();
+    await user.click(screen.getByRole('button',{name:'Добавить Мишень'}));
+    expect(screen.getByRole('button',{name:'Выбрать Мишень'})).toBeTruthy();
+    await user.click(screen.getByRole('button',{name:'Очистить поиск'}));
+    expect(screen.getByRole('button',{name:'Добавить Конверт'})).toBeTruthy();
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it('recolors the catalog and layer thumbnails with the active palette',async()=>{
     const user=userEvent.setup();render(<App/>);
     expect(thumbnailSVG('Добавить Пазлы')).toContain('/L/main/puzzle.svg');
@@ -199,6 +211,100 @@ describe('help dialog',()=>{
 
 const result=(confidence='confident')=>({source:'semantic',confidence,matches:[{key:'phone',name:'Телефон',role:'main',reason:'Связь на расстоянии.',supporting:false}]});
 describe('idea interpretation',()=>{
+  it('lets the user review a confident proposal, edit its roles and apply only checked objects in one step',async()=>{
+    const data=result();
+    data.matches.push(
+      {key:'clock',name:'Будильник',role:'background',reason:'Время созвона.',supporting:false},
+      {key:'pen',name:'Ручка',role:'main',reason:'Записать договорённости.',supporting:true},
+    );
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(data)));
+    const user=userEvent.setup();render(<App/>);
+    const before=sceneTransform();
+    await user.click(screen.getByRole('checkbox',{name:'Уточнить перед сборкой'}));
+    await user.click(screen.getByRole('button',{name:'Подобрать образы'}));
+    const review=await screen.findByRole('region',{name:'Образы для сборки'});
+    const images=()=>[...review.querySelectorAll('img')].map(img=>img.getAttribute('src'));
+    expect(images()).toHaveLength(3);
+    expect(images()[1]).toContain('/L/background/clock.svg');
+    await user.selectOptions(screen.getByRole('combobox',{name:'Роль объекта Будильник'}),'main');
+    await user.selectOptions(screen.getByRole('combobox',{name:'Роль объекта Телефон'}),'background');
+    expect(images()[1]).toContain('/L/main/clock.svg');
+    await user.click(screen.getByRole('checkbox',{name:'Оставить Ручка'}));
+    expect(screen.getByRole<HTMLSelectElement>('combobox',{name:'Роль объекта Ручка'}).disabled).toBe(true);
+    expect(sceneTransform()).toEqual(before);
+    await user.click(screen.getByRole('button',{name:'Собрать с этими образами'}));
+    expect([...canvas().querySelectorAll('.canvas-object')].map(n=>n.getAttribute('aria-label')))
+      .toEqual(['Выбрать Телефон','Выбрать Будильник']);
+    const why=screen.getByRole('region',{name:'Почему выбраны эти объекты'});
+    expect(why.textContent).not.toContain('Записать договорённости.');
+    expect(why.querySelector('img')?.getAttribute('src')).toContain('/L/background/phone.svg');
+    act(()=>screen.getByRole('button',{name:'Выбрать Телефон'}).focus());
+    expect(screen.getByRole('button',{name:'Фоновый',pressed:true})).toBeTruthy();
+    await user.click(screen.getByRole('button',{name:'Отменить действие'}));
+    expect(sceneTransform()).toEqual(before);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+  it('prevents an empty selection and exits the draft without touching the canvas',async()=>{
+    vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(result('tentative'))));
+    const user=userEvent.setup();render(<App/>);
+    const before=sceneTransform();
+    await user.click(screen.getByRole('button',{name:'Собрать композицию'}));
+    await user.click(await screen.findByRole('checkbox',{name:'Оставить Телефон'}));
+    expect(screen.getByRole<HTMLButtonElement>('button',{name:'Собрать с этими образами'}).disabled).toBe(true);
+    await user.click(screen.getByRole('button',{name:'Отменить подбор'}));
+    expect(document.activeElement).toBe(screen.getByRole('textbox',{name:'О чём ваша иллюстрация?'}));
+    expect(sceneTransform()).toEqual(before);
+    expect(screen.getByRole<HTMLButtonElement>('button',{name:'Отменить действие'}).disabled).toBe(true);
+  });
+  it('discards all six draft choices on prompt edits and preserves manual work made during review',async()=>{
+    const data={...result('tentative'),matches:OBJECTS.slice(0,6).map(({key,name})=>({
+      key,name,role:'main',reason:'Подходит по смыслу.',supporting:false,
+    }))};
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify(data)));
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify(result('tentative'))));
+    const user=userEvent.setup();render(<App/>);
+    await user.click(screen.getByRole('button',{name:'Собрать композицию'}));
+    const review=await screen.findByRole('region',{name:'Образы для сборки'});
+    expect(review.querySelectorAll('img')).toHaveLength(6);
+    await user.click(screen.getByRole('checkbox',{name:'Оставить Телефон'}));
+    await user.click(screen.getByRole('button',{name:'Добавить Конверт'}));
+    const edited=sceneTransform();
+    await user.type(screen.getByRole('textbox',{name:'О чём ваша иллюстрация?'}),' и общение');
+    expect(screen.queryByRole('region',{name:'Образы для сборки'})).toBeNull();
+    await user.click(screen.getByRole('button',{name:'Собрать композицию'}));
+    expect((await screen.findByRole<HTMLInputElement>('checkbox',{name:'Оставить Телефон'})).checked).toBe(true);
+    await user.click(screen.getByRole('button',{name:'Собрать с этими образами'}));
+    await user.click(screen.getByRole('button',{name:'Отменить действие'}));
+    expect(sceneTransform()).toEqual(edited);
+  });
+  it('uses the mixed prompt in help with the offline fallback, including role and exclusion',async()=>{
+    vi.mocked(fetch).mockRejectedValue(new Error('Нет соединения'));
+    const user=userEvent.setup();render(<App/>);
+    const field=screen.getByRole<HTMLTextAreaElement>('textbox',{name:'О чём ваша иллюстрация?'});
+    await user.clear(field);
+    await user.paste(field.placeholder);
+    await user.click(screen.getByRole('button',{name:'Собрать композицию'}));
+    await user.click(await screen.findByRole('button',{name:'Подобрать по знакомым словам'}));
+    expect(screen.getByRole<HTMLSelectElement>('combobox',{name:'Роль объекта Будильник'}).value).toBe('background');
+    expect(screen.getByRole('checkbox',{name:'Оставить Книга'})).toBeTruthy();
+    expect(screen.queryByRole('checkbox',{name:'Оставить Ручка'})).toBeNull();
+  });
+  it('reviews the exact savings prompt locally and respects the chosen format',async()=>{
+    const user=userEvent.setup();render(<App/>);
+    const field=screen.getByRole('textbox',{name:'О чём ваша иллюстрация?'});
+    await user.clear(field);
+    await user.paste('Деньги на черный день');
+    await user.click(screen.getByRole('checkbox',{name:'Уточнить перед сборкой'}));
+    const before=sceneTransform();
+    fireEvent.keyDown(field,{key:'Enter',ctrlKey:true});
+    expect(sceneTransform()).toEqual(before);
+    expect(screen.getByRole<HTMLSelectElement>('combobox',{name:'Роль объекта Лампа'}).value).toBe('background');
+    await user.click(screen.getByRole('checkbox',{name:'Оставить Лампа'}));
+    await user.click(screen.getByRole('button',{name:'Собрать с этими образами'}));
+    expect(canvas().getAttribute('viewBox')).toBe('0 0 1200 800');
+    expect(canvas().querySelectorAll('.canvas-object')).toHaveLength(2);
+    expect(fetch).not.toHaveBeenCalled();
+  });
   it('uses a confident semantic result and explains the selected image',async()=>{
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(result())));
     const user=userEvent.setup();render(<App/>);
@@ -207,6 +313,8 @@ describe('idea interpretation',()=>{
     await user.click(screen.getByRole('button',{name:/Собрать композицию/}));
     await waitFor(()=>expect(canvas().querySelectorAll('.canvas-object').length).toBe(1));
     expect(screen.getByRole('region',{name:'Почему выбраны эти объекты'}).textContent).toContain('Связь на расстоянии.');
+    await user.click(screen.getByRole('button',{name:'Добавить Мишень'}));
+    expect(screen.queryByRole('region',{name:'Почему выбраны эти объекты'})).toBeNull();
   });
   it('keeps the current scene until a tentative interpretation is accepted',async()=>{
     vi.mocked(fetch).mockResolvedValue(new Response(JSON.stringify(result('tentative'))));

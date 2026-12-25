@@ -9,9 +9,13 @@
     "preview": "vite preview --host 127.0.0.1",
     "start": "node server/start.mjs",
     "test": "npm run test:unit && npm run test:ui",
-    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs",
+    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs",
     "test:ui": "vitest run",
-    "examples": "node scripts/export-examples.mjs"
+    "test:production": "node scripts/check-production.mjs",
+    "examples": "node scripts/export-examples.mjs",
+    "evaluate:ideas": "node scripts/evaluate-ideas.mjs",
+    "evaluate:scenes": "node scripts/evaluation/scenes.mjs",
+    "evaluate": "node scripts/evaluation/run.mjs"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

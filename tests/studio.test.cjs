@@ -8,6 +8,8 @@ const {randomUUID} = require('node:crypto');
 const ts = require('typescript');
 const root = path.join(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'design/library/manifest.json'), 'utf8'));
+const additions = JSON.parse(fs.readFileSync(path.join(root, 'design/library/additions.json'), 'utf8'));
+manifest.assets.push(...additions.assets);
 const assets = Object.fromEntries(manifest.assets.map(a => [
   '../design/library/' + a.path, fs.readFileSync(path.join(root, 'design/library', a.path), 'utf8')
 ]));
@@ -37,7 +39,9 @@ const layer=(key,role='main')=>({id:randomUUID(),key,role,x:.5,y:.5,size:1,rotat
 const paths=text=>[...text.matchAll(/\bd="([^"]*)"/g)].map(m=>m[1]);
 const paints=text=>[...text.matchAll(/(?:fill|stroke|stop-color)="(#[\da-f]{6}|white)"/gi)].map(m=>m[1].toUpperCase());
 
-test('all 40 source variants keep geometry and native relative scale across formats',()=>{
+test('all catalog variants keep geometry and native relative scale across formats',()=>{
+  assert.equal(manifest.assets.length, model.OBJECTS.length * 4);
+  assert.equal(new Set(manifest.assets.map(a => a.path)).size, manifest.assets.length);
   for(const detail of ['L','S']) for(const [width,height] of [[1200,800],[1000,1000],[1200,630],[800,1200],[900,1600]]) {
     const scene={...model.newScene(),width,height,detail};
     const scales=[];

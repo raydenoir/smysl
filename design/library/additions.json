@@ -1,0 +1,112 @@
+{
+  "assets": [
+    {
+      "key": "clock",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/clock.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 600 728"
+      }
+    },
+    {
+      "key": "clock",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/clock.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 600 728"
+      }
+    },
+    {
+      "key": "clock",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/clock.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 300 364"
+      }
+    },
+    {
+      "key": "clock",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/clock.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 300 364"
+      }
+    },
+    {
+      "key": "envelope",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/envelope.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 950 544"
+      }
+    },
+    {
+      "key": "envelope",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/envelope.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 950 544"
+      }
+    },
+    {
+      "key": "envelope",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/envelope.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 475 272"
+      }
+    },
+    {
+      "key": "envelope",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/envelope.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 475 272"
+      }
+    },
+    {
+      "key": "target",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/target.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 750 696"
+      }
+    },
+    {
+      "key": "target",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/target.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 750 696"
+      }
+    },
+    {
+      "key": "target",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/target.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 375 348"
+      }
+    },
+    {
+      "key": "target",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/target.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 375 348"
+      }
+    }
+  ]
+}

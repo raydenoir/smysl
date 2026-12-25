@@ -1,7 +1,8 @@
 import { assets as catalog } from '../design/library/manifest.json';
+import { assets as additions } from '../design/library/additions.json';
 import type { Detail, Scene } from './model';
 
-const sourceURLs = import.meta.glob('../design/library/assets/**/*.svg', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
+const sourceURLs = import.meta.glob('../design/library/assets/**/*.svg', { query: '?url&no-inline', import: 'default', eager: true }) as Record<string, string>;
 // CLI exports use Vite's file loader; the browser reuses the thumbnail URLs.
 const rawLoaders = import.meta.env.SSR
   ? import.meta.glob('../design/library/assets/**/*.svg', { query: '?raw', import: 'default' })
@@ -9,7 +10,7 @@ const rawLoaders = import.meta.env.SSR
 type Loader = () => Promise<string>;
 type AssetScene = Pick<Scene, 'detail' | 'layers'>;
 const sourcePath = (key: string, detail: Detail, role: string) => `../design/library/assets/${detail}/${role}/${key}.svg`;
-const dimensions = new Map<string, { width: number; height: number }>(catalog.map(asset => {
+const dimensions = new Map<string, { width: number; height: number }>([...catalog, ...additions].map(asset => {
   const [,, width, height] = asset.svgGeometry.viewBox.split(/\s+/).map(Number);
   return [`../design/library/${asset.path}`, { width, height }] as const;
 }));

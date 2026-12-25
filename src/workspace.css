@@ -14,13 +14,26 @@
 
 .workspace > * { min-height: 0; }
 .workspace .create-panel { display: flex; flex-direction: column; padding: 18px; overflow: hidden; }
-.create-scroll { flex: 0 1 auto; min-height: 0; max-height: 58%; overflow: auto; padding: 2px 3px; }
+.create-scroll { flex: 0 1 auto; min-height: 0; max-height: 70%; overflow: auto; padding: 2px 3px; }
 .library-panel { display: flex; flex-direction: column; flex: 1; min-height: min(214px, 48%); padding: 2px 3px; }
 .create-panel .panel-heading { margin-bottom: 14px; }
 .create-panel .segmented { margin-bottom: 12px; }
 .create-panel .field-label { margin: 12px 0 7px; }
 .create-panel textarea { min-height: 76px; height: 76px; max-height: 120px; resize: vertical; }
-.create-panel .generate-button { padding: 11px; margin-top: 10px; }
+.create-panel .generate-button { padding: 11px; margin-top: 10px; justify-content: center; background: #606f51; }
+.create-panel .generate-button:hover:not(:disabled) { background: #4a593d; }
+.workspace .panel-heading h2 { font-size: 15px; letter-spacing: -.4px; }
+.create-panel .segmented button:not(.active) { color: #65665c; }
+.create-panel .segmented button.active { color: #563e80; font-weight: 700; }
+.create-panel textarea { font-size: 13px; line-height: 1.55; padding: 9px 11px; }
+.create-panel textarea::placeholder, .search-box input::placeholder { color: #76766d; }
+.create-panel .search-box input { font-size: 12px; }
+.create-panel .library-heading h3 span { font-size: 10px; padding: 2px 6px; color: #625180; background: #f0ebfb; border-radius: 12px; }
+.create-panel .object-card > span:not(.object-add) { font-size: 11px; color: #50534c; }
+.object-card:not(.picked) { background: #faf9f5; }
+.object-card:not(.picked):hover, .object-card:not(.picked):focus-visible { background: #f5f1fc; border-color: #b7a7da; }
+.object-card:hover .object-add { background: #68568d; color: white!important; }
+.canvas-panel .artboard { box-shadow: 0 2px 4px #302b1c0c, 0 8px 26px #302b1c12; }
 .create-panel .library-heading { margin: 15px 0 9px; flex-shrink: 0; }
 .create-panel .search-box { margin-bottom: 9px; flex-shrink: 0; }
 .library-roles { display: flex; gap: 4px; padding: 3px; margin-bottom: 8px; background: #f0eee8; border-radius: 6px; flex-shrink: 0; }
@@ -34,8 +47,6 @@
 .create-panel .object-image { height: 52px; min-width: 0; margin: 0; }
 .create-panel .object-image img { width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; }
 .build-note { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 8px 0 0; color: #6e7366; font-size: 10px; }
-.interpretation { margin-top: 10px; padding: 9px; }
-.interpretation summary { cursor: pointer; font-size: 11px; line-height: 1.5; color: #67518b; font-weight: 600; }
 
 .workspace .canvas-panel { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 46px minmax(0, 1fr) auto; overflow: hidden; scroll-margin-top: 8px; }
 .canvas-toolbar { height: auto; padding: 0 16px; }
@@ -154,7 +165,7 @@
   .examples-section { padding: 20px 18px 28px; }
 }
 /* Keep the primary action and the format controls within the workspace. */
-.create-scroll { max-height: 70%; }
+.create-panel:has(.idea-review-draft) .library-panel { min-height: min(174px, 34%); }
 .create-panel .generate-button { position: sticky; bottom: 0; z-index: 1; }
 .project-label { min-width: 0; }
 .project-label > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

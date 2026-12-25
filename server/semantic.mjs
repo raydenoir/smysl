@@ -1,8 +1,11 @@
 import { stat } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { concepts, objectNames, literalInterpretation } from './concepts.mjs';
-import { excludedObjects } from './prompt-objects.mjs';
+import { objectNames } from './concepts.mjs';
+import { examples, trainClassifier } from './classifier.mjs';
+import { topicConstraints } from './topics.mjs';
+export { cosine } from './classifier.mjs';
+import { parsePrompt } from './prompt-objects.mjs';
 export { excludedObjects, namedObjects } from './prompt-objects.mjs';
 
 export const MODEL = 'Xenova/paraphrase-multilingual-MiniLM-L12-v2';
@@ -40,57 +43,117 @@ export function createLocalEncoder(cacheDir) {
 }
 export const encode = createLocalEncoder(process.env.MODEL_CACHE_DIR);
 
-export function cosine(a, b) {
-  let dot = 0, aa = 0, bb = 0;
-  for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; aa += a[i] ** 2; bb += b[i] ** 2; }
-  return aa && bb ? dot / Math.sqrt(aa * bb) : 0;
+const descriptions = {
+  book: 'Книга передаёт интерес к чтению, учёбе и новым знаниям.',
+  phone: 'Телефон помогает показать общение на расстоянии и цифровые сервисы.',
+  headphones: 'Наушники напоминают о звуке и возможности отгородиться от шума.',
+  puzzle: 'Детали пазла соединяются в целое, как части решения или усилия команды.',
+  wallet: 'Кошелёк связывает сюжет с личным бюджетом и сбережениями.',
+  coin: 'Монета помогает показать стоимость, доход или вложение.',
+  lamp: 'Свет лампы передаёт момент, когда появляется идея или приходит ясность.',
+  flowers: 'Цветы передают заботу, благодарность или рост.',
+  folder: 'Папка собирает разрозненные материалы и помогает показать порядок в делах.',
+  pen: 'Ручка помогает показать, как мысль превращается в запись или план.',
+  clock: 'Будильник напоминает о распорядке дня и ограниченном времени.',
+  envelope: 'Конверт связывает отправителя письма с адресатом.',
+  target: 'Мишень показывает, к какому результату мы стремимся.',
+};
+
+function views(topic) {
+  // Keep the entire utterance as context. A few clauses recover weaker intents
+  // without running the encoder separately for every token or every candidate.
+  const parts = topic.split(/[,;.!?]+|\s+(?:и|плюс|а также|затем|но|чтобы)\s+/)
+    .map(s => s.trim()).filter(s => s.length >= 5);
+  return parts.length >= 2 ? [...new Set([topic, ...parts])].slice(0, 4) : [topic];
 }
 
-export function createInterpreter(embedding = encode) {
-  const anchors = concepts.flatMap(c => c.phrases.map(text => ({ concept: c, text })));
-  let vectors;
+function candidates(parsed, rankings, useCues, catalog) {
+  const { included } = parsed;
+  const { cues, excluded } = topicConstraints(parsed);
+  if (catalog) for (const key of cues.keys()) if (!catalog.has(key)) cues.delete(key);
+  if (!useCues) cues.clear();
+  const hasExcludedCue = [...cues.keys()].some(key => excluded.has(key));
+  const matches = [];
+  for (const candidate of rankings[0]) {
+    let { key, score, nearest } = candidate;
+    if (key === 'none' || included.includes(key) || excluded.has(key)) continue;
+    const cue = cues.get(key);
+    // Strong evidence from a clause counts even if a different topic dominates
+    // the whole sentence. Compare against the negative class in the same view.
+    let negative = rankings[0].find(r => r.key === 'none').score;
+    let separateClause = false;
+    for (const part of rankings.slice(1)) {
+      if (part[0].key !== key || part[0].score - .1 <= score) continue;
+      score = part[0].score - .1;
+      nearest = part[0].nearest;
+      negative = part.find(r => r.key === 'none').score;
+      separateClause = true;
+    }
+    const margin = score - negative;
+    if (cue) {
+      if (negative > .53 && margin < -.32 && nearest < .55) continue;
+    } else {
+      if (score < .38 || margin < .10 || nearest < .46) continue;
+      if ((included.length || cues.size) && score < .56) continue;
+      if (hasExcludedCue && !separateClause) continue;
+    }
+    const strength = score + .25 * nearest + (cue ? .62 : 0);
+    matches.push({ key, strength, cue, confident: cue ? margin > .05 || score > .25 : margin > .30 && score > .56 });
+  }
+  matches.sort((a, b) => b.strength - a.strength);
+  const selected = [];
+  for (const m of matches) {
+    if (!m.cue && selected.length && m.strength < Math.max(.76, matches[0].strength * .72)) continue;
+    // A named finance object already covers that topic. If it is banned,
+    // the other one is available only for an actual financial request.
+    if (['wallet', 'coin'].includes(m.key)
+      && [...included, ...selected.map(s => s.key)].some(k => k === 'wallet' || k === 'coin')) continue;
+    selected.push(m);
+  }
+  return selected.slice(0, Math.min(3, 6 - included.length));
+}
+
+export function createInterpreter(embedding = encode, { useCues = true, catalog } = {}) {
+  const samples = catalog ? examples.filter(s => s.key === 'none' || catalog.has(s.key)) : examples;
+  let classifier;
   const cache = new Map();
   let queue = Promise.resolve();
-  async function rank(prompt) {
-    if (!vectors) vectors = embedding(anchors.map(a => a.text)).catch(error => { vectors = undefined; throw error; });
-    const reference = await vectors;
-    const [query] = await embedding([prompt]);
-    const best = new Map();
-    anchors.forEach((anchor, i) => {
-      const score = cosine(query, reference[i]);
-      if (!best.has(anchor.concept.key) || best.get(anchor.concept.key).score < score) {
-        best.set(anchor.concept.key, { key: anchor.concept.key, score, concept: anchor.concept });
-      }
-    });
-    return [...best.values()].sort((a, b) => b.score - a.score);
+  async function rank(topic) {
+    classifier ??= trainClassifier(embedding, samples).catch(error => { classifier = undefined; throw error; });
+    const classify = await classifier;
+    return (await embedding(views(topic))).map(classify);
   }
   async function run(prompt) {
     if (typeof prompt !== 'string' || !prompt.trim() || prompt.length > 200) throw new Error('Введите замысел длиной от 1 до 200 символов.');
     const text = prompt.trim();
-    if (cache.has(text)) return cache.get(text);
-    const excluded = excludedObjects(text);
-    const literal = literalInterpretation(text, excluded);
-    if (literal) return literal;
-    const ranked = (await rank(text)).filter(r => !excluded.has(r.key));
-    const first = ranked[0];
-    if (!first) return { source: 'semantic', confidence: 'tentative', matches: [] };
-    const matches = first.score < .42 ? [] : ranked.filter(r => r.score >= Math.max(first.score >= .5 ? .48 : .42, first.score * .78)).slice(0, 2).map(r => ({
-      key: r.key, name: objectNames[r.key], role: 'main', score: r.score, reason: `Образ «${r.concept.label}».`, supporting: false,
+    if (cache.has(text)) return structuredClone(cache.get(text));
+    const parsed = parsePrompt(text, catalog);
+    const { included, background, only, topic } = parsed;
+    if (included.length > 6) return { source: 'semantic', confidence: 'tentative', matches: [] };
+    const matches = included.map(key => ({
+      key, name: objectNames[key], role: background.has(key) ? 'background' : 'main',
+      reason: background.has(key) ? 'Вы попросили поместить этот объект на фон.' : 'Этот объект прямо назван в замысле.',
+      supporting: false,
     }));
-    if (first.score >= .52 && matches.length < 3) for (const companion of first.concept.support) {
-      if (excluded.has(companion.key) || matches.some(m => m.key === companion.key)) continue;
-      matches.push({ key: companion.key, name: objectNames[companion.key], role: companion.role ?? 'main', score: null, reason: companion.reason, supporting: true });
-      if (matches.length === 3) break;
+    let confident = true;
+    if (topic && !only && included.length < 6 && /[a-zа-я]/.test(topic)) {
+      const selected = candidates(parsed, await rank(topic), useCues, catalog);
+      for (const { key, cue, confident: strong } of selected) {
+        confident &&= strong;
+        const reason = cue && cue.word.length <= 50 ? `«${cue.word}» — ${cue.label}. ${descriptions[key]}` : descriptions[key];
+        matches.push({ key, name: objectNames[key], role: 'main', reason, supporting: false });
+      }
+      if (!selected.length) confident = false;
     }
-    const result = { source: 'semantic', confidence: first.score >= .55 ? 'confident' : 'tentative', matches };
-    if (cache.size >= 100) cache.clear();
+    const result = { source: 'semantic', confidence: confident && matches.length ? 'confident' : 'tentative', matches };
+    if (cache.size >= 100) cache.delete(cache.keys().next().value);
     cache.set(text, result);
-    return result;
+    return structuredClone(result);
   }
   return {
-    rank,
+    async rank(prompt) { return (await rank(prompt))[0].filter(r => r.key !== 'none'); },
     interpret(prompt) {
-      // Keep CPU inference serial so simultaneous clicks do not multiply memory use.
+      // Serial inference bounds CPU and memory. Identical queued requests hit the cache.
       const next = queue.then(() => run(prompt));
       queue = next.catch(() => {});
       return next;
