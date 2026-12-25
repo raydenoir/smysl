@@ -132,7 +132,7 @@ export function createInterpreter(embedding = encode, { useCues = true, catalog,
     if (cache.has(text)) return structuredClone(cache.get(text));
     const parsed = parsePrompt(text, catalog);
     const { included, background, only, topic } = parsed;
-    if (included.length > 6) return { result: { source: 'semantic', method: 'hybrid-v2', confidence: 'tentative', matches: [] } };
+    if (included.length > 6) return { result: { source: 'semantic', method: 'hybrid-v3', confidence: 'tentative', matches: [] } };
     const matches = included.map(key => ({
       key, name: objectNames[key], role: background.has(key) ? 'background' : 'main',
       reason: background.has(key) ? 'Вы попросили поместить этот объект на фон.' : 'Этот объект прямо назван в замысле.',
@@ -153,7 +153,7 @@ export function createInterpreter(embedding = encode, { useCues = true, catalog,
     const features = attributes(text, parsed, selected, rankings?.[0]);
     const legacy = confident && !!matches.length;
     const { p, automatic } = calibrate && matches.length ? decision(features) : { automatic: legacy };
-    const result = { source: 'semantic', method: 'hybrid-v2', confidence: automatic ? 'confident' : 'tentative', matches };
+    const result = { source: 'semantic', method: 'hybrid-v3', confidence: automatic ? 'confident' : 'tentative', matches };
     const analysis = { result, features, legacy, p };
     if (cache.size >= 100) cache.delete(cache.keys().next().value);
     cache.set(text, analysis);

@@ -10,8 +10,13 @@ import { categories, validateCases, judge, pairedDelta, summarize } from './metr
 import { hash, reliability, risk } from './calibration.mjs';
 
 const read = async file => JSON.parse(await readFile(file, 'utf8'));
-const input = await readFile('tests/fixtures/ideas-blind.json');
-assert.equal(hash(input), '56c00385750df7b728168364e9f4b2ec1f4366e8e147900391c5c102058da17b');
+const split = process.argv.includes('--transfer') ? 'transfer' : 'blind';
+const input = await readFile('tests/fixtures/ideas-' + split + '.json');
+const transfer = split === 'transfer';
+const path = transfer ? 'benchmarks/transfer/' : 'benchmarks/';
+const fresh = process.argv.includes('--fresh');
+if (!transfer) assert.equal(hash(input), '56c00385750df7b728168364e9f4b2ec1f4366e8e147900391c5c102058da17b');
+else assert.equal(hash(input), 'ed2e6ea49ef99b30dace7c306a3cc4099818ce534a893358d9c3494a6319c0f8');
 const data = JSON.parse(input);
 const calibration = await read('tests/fixtures/ideas-calibration.json');
 assert.equal(hash(JSON.stringify(calibration)), policy.calibration);
@@ -30,13 +35,13 @@ const summarizeRun = rows => ({
 });
 
 const archive = {};
-for (const name of ['baseline','direct','rerank']) {
-  const { predictions, ...meta } = await read((process.argv.includes('--fresh') ? '.cache/records/' : 'benchmarks/') + name + '.json');
+for (const name of ['baseline','direct','rerank', ...(transfer ? ['v2'] : [])]) {
+  const { predictions, ...meta } = await read((fresh ? '.cache/records/' + split + '/' : path) + name + '.json');
   assert.equal(meta.method, name);
   assert.equal(meta.input, fingerprint);
   assert.equal(predictions.length, data.length);
-  if (name !== 'baseline') assert.equal(meta.request, hash(JSON.stringify(qwenBody(''))));
-  else assert.equal(meta.revision, '0c824b7');
+  if (name === 'direct' || name === 'rerank') assert.equal(meta.request, hash(JSON.stringify(qwenBody(''))));
+  else assert.equal(meta.revision, name === 'v2' ? 'a023a0c' : '0c824b7');
   archive[name] = meta;
   runs[name] = summarizeRun(predictions.map(({ id, keys, automatic, ms, shortlist }, i) => {
     assert.equal(id, data[i].id);
@@ -89,9 +94,9 @@ const evidence = {
 const out = '.cache/evaluation';
 await mkdir(out, { recursive: true });
 const save = (path, report) => writeFile(out + '/' + path + '.json', JSON.stringify(report, null, 2) + '\n');
-await save('blind', { ...evidence, runs });
+await save(split, { ...evidence, runs });
 const summary = Object.fromEntries(Object.entries(runs).map(([k, {rows, ...result}]) => [k,result]));
-await save('summary', { ...evidence, runs: summary });
+await save(split + '-summary', { ...evidence, runs: summary });
 console.table(Object.entries(summary).map(([system,{metrics:m, latency, slices}]) => ({
   system, hits:m.hits, auto:m.automatic, errors:m.automaticErrors, bans:m.violations, roleErrors:m.roleErrors, p95:latency?.p95,
   ...Object.fromEntries(categories.map(c => [c, slices[c].hits])),
@@ -100,5 +105,7 @@ console.log('Hybrid vs baseline', evidence.comparisons.baseline, 'vs lexical', e
 console.log('Cascade calls', evidence.cascadeCalls, 'unreachable with top-8', evidence.unreachable);
 if (process.argv.includes('--gate')) {
   const { checkRegression } = await import('./gate.mjs');
-  checkRegression(await read('benchmarks/reference.json'), hybrid);
+  const reference = await read(path + 'reference.json');
+  assert.equal(reference.split, hash(input), 'Reference split changed');
+  checkRegression(reference, hybrid);
 }

@@ -10,22 +10,23 @@ import { lexicalKeys } from '../../server/topics.mjs';
 
 const [method, root] = process.argv.slice(2);
 const digest = data => createHash('sha256').update(data).digest('hex');
-const rows = JSON.parse(await readFile('tests/fixtures/ideas-blind.json', 'utf8'));
+const split = process.argv.includes('--transfer') ? 'transfer' : 'blind';
+const rows = JSON.parse(await readFile('tests/fixtures/ideas-' + split + '.json', 'utf8'));
 const record = {
   method, input: digest(JSON.stringify(rows.map(({id, text}) => [id, text]))),
   node: process.version, predictions: [],
 };
 let client;
-if (method === 'baseline') {
-  if (!root) throw Error('Expected path to checkout of 0c824b7');
+if (method === 'baseline' || method === 'v2') {
+  record.revision = method === 'v2' ? 'a023a0c' : '0c824b7';
+  if (!root || root.startsWith('--')) throw Error('Expected path to checkout of ' + record.revision);
   const previous = await import(pathToFileURL(resolve(root, 'server/semantic.mjs')));
   client = previous.createInterpreter(previous.createLocalEncoder(process.env.MODEL_CACHE_DIR || '.cache/models'));
-  record.revision = '0c824b7';
 } else if (['direct', 'rerank'].includes(method)) {
   client = createQwen({ port: process.env.QWEN_PORT });
   record.request = digest(JSON.stringify(qwenBody('')));
   record.model = process.env.QWEN_ID || 'user-supplied';
-} else throw Error('Use baseline, direct or rerank');
+} else throw Error('Use baseline, v2, direct or rerank');
 const retriever = createInterpreter();
 async function retrieve(text) {
   const parsed = parsePrompt(text);
@@ -43,5 +44,6 @@ for (const { id, text } of rows) {
   record.predictions.push({ id, keys, automatic: confidence === 'confident', ms, shortlist });
   if (record.predictions.length % 50 === 0) console.log(method, record.predictions.length);
 }
-await mkdir('.cache/records', { recursive: true });
-await writeFile('.cache/records/' + method + '.json', JSON.stringify(record) + '\n');
+const directory = '.cache/records/' + split;
+await mkdir(directory, { recursive: true });
+await writeFile(directory + '/' + method + '.json', JSON.stringify(record) + '\n');

@@ -18,7 +18,7 @@ test('all splits validate and have no normalized prompt overlap with training or
   const load = async name => JSON.parse(await readFile(new URL('./fixtures/ideas' + name + '.json', import.meta.url), 'utf8'));
   const seen = examples.map(r => r.text).concat((await load('')).map(c => c.prompt));
   assert.deepEqual(new Set(examples.map(r => r.key)), new Set([...Object.keys(objectNames), 'none']));
-  for (const split of ['-dev', '-test', '-extra', '-holdout', '-calibration', '-blind']) {
+  for (const split of ['-dev', '-test', '-extra', '-holdout', '-calibration', '-blind', '-transfer']) {
     const cases = await load(split);
     validateCases(cases, seen);
     seen.push(...cases.map(c => c.text));

@@ -9,6 +9,7 @@ const prompt = `Ты редактор иллюстраций. Из катало�
 «Лекции в дороге, на заднем плане наушники» → {"keys":["book","bg:headphones"]}. «Покажи динозавра» → {"keys":[]}. Для двух разных тем, например финансы и связь, нужны два разных образа.`;
 
 export function qwenBody(text, candidates = catalog) {
+  if (!Array.isArray(candidates) || candidates.some(k => !catalog.includes(k))) throw Error('Invalid catalog key');
   const values = candidates.flatMap(k => [k, 'bg:' + k]);
   const schema = {
     type: 'object', additionalProperties: false, required: ['keys'],
@@ -25,12 +26,12 @@ export function qwenBody(text, candidates = catalog) {
 }
 
 export function parseSelection(data, allowed, excluded) {
-  if (!Array.isArray(data?.keys) || data.keys.length > 6) throw Error('Invalid selection');
+  if (!Array.isArray(data?.keys) || data.keys.length > 6 || Object.keys(data).length !== 1) throw Error('Invalid selection');
   const matches = new Map();
   for (const token of data.keys) {
     if (typeof token !== 'string') throw Error('Invalid type');
     const key = token.replace(/^bg:/, '');
-    if (!allowed.includes(key)) throw Error('Unexpected catalog key');
+    if (!catalog.includes(key) || !allowed.includes(key)) throw Error('Unexpected catalog key');
     if (excluded.has(key) || matches.has(key)) continue;
     matches.set(key, {
       key, role: token === key ? 'main' : 'background', name: objectNames[key],
@@ -57,7 +58,10 @@ export function createQwen({ port = '8081', request = fetch, timeout = 15000 } =
       });
       if (!response.ok) throw Error('Local inference unavailable');
       const data = await response.json();
-      const parsed = parseSelection(JSON.parse(data.choices[0].message.content), candidates, parsePrompt(text).excluded);
+      const { excluded, only, included, background } = parsePrompt(text);
+      const parsed = parseSelection(JSON.parse(data.choices[0].message.content), candidates, excluded);
+      if (only) parsed.matches = parsed.matches.filter(m => included.includes(m.key));
+      for (const match of parsed.matches) if (background.has(match.key)) match.role = 'background';
       return parsed;
     } finally { pending--; }
   }

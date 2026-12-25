@@ -6,7 +6,7 @@ import { interpreter } from '../../server/semantic.mjs';
 // Downstream integration only. A successful export says nothing about whether
 // a set was relevant or an illustration was visually pleasing.
 const split = process.argv[2] ?? 'blind';
-assert.ok(['blind', 'holdout', 'dev'].includes(split));
+assert.ok(['transfer', 'blind', 'holdout', 'dev'].includes(split));
 const rows = JSON.parse(await readFile(new URL('../../tests/fixtures/ideas-' + split + '.json', import.meta.url), 'utf8'));
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, watch: null, hmr: false }, appType: 'custom',
@@ -17,7 +17,7 @@ try {
   const { exportSVG } = await vite.ssrLoadModule('/src/svg.ts');
   const formats = [[1200, 800], [1000, 1000], [1200, 630], [800, 1200], [900, 1600]];
   const base = newScene();
-  const out = '.cache/evaluation/scenes';
+  const out = '.cache/evaluation/scenes/' + split;
   await mkdir(out, { recursive: true });
   let exported = 0, nonempty = 0;
   for (const { id, text } of rows) {
