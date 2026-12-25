@@ -5,7 +5,7 @@ import { objectNames } from '../../server/concepts.mjs';
 
 const fields = ['schemaVersion', 'prompt', 'source', 'method', 'confidence', 'proposal', 'rating', 'corrected'];
 // Schema v1 also covers downloads from retired providers.
-const recordedMethods = ['hybrid-v2', 'hybrid-v3', 'ranker', 'cpu-v5', 'jev', 'qwen3'];
+const recordedMethods = ['hybrid-v2', 'hybrid-v3', 'ranker', 'cpu-v5', 'sets-v6', 'jev', 'qwen3'];
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const validChoices = (items, max) => Array.isArray(items) && items.length <= max && items.every(item =>
   record(item) && Object.keys(item).length === 2 && typeof item.key === 'string'

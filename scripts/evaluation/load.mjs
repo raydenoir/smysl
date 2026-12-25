@@ -3,7 +3,7 @@ import { mkdir, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 import { parsePrompt } from '../../server/prompt-objects.mjs';
-import { createInterpretProvider } from '../../server/providers.mjs';
+import { createInterpretProvider } from '../../server/active.mjs';
 import { semanticMiddleware } from '../../server/semantic-plugin.mjs';
 import { encoders } from '../../server/learning/encoder.mjs';
 import dev from '../../tests/fixtures/ideas-dev.json' with { type: 'json' };
@@ -48,7 +48,7 @@ async function burst(inputs, concurrency) {
       });
       if (!response.ok) throw Error(`Inference returned HTTP ${response.status}`);
       const result = await response.json();
-      if (!Array.isArray(result.matches) || result.method !== (ranker ? 'cpu-v5' : 'hybrid-v3')) {
+      if (!Array.isArray(result.matches) || result.method !== (ranker ? 'sets-v6' : 'hybrid-v3')) {
         throw Error('Unexpected inference response');
       }
       times.push(performance.now() - start);

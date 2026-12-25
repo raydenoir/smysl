@@ -56,7 +56,7 @@ try {
     });
     assert.equal(response.status, 200);
     const result = await response.json();
-    assert.equal(result.method, ranker ? 'cpu-v5' : 'hybrid-v3');
+    assert.equal(result.method, ranker ? 'sets-v6' : 'hybrid-v3');
     assert.ok(!('features' in result || 'p' in result || 'ranking' in result));
     if (ranker) assert.equal(result.confidence, 'tentative');
     if (keys.includes('chip')) assert.equal(result.matches.find(m => m.key === 'chip').role, 'background');

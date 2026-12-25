@@ -9,7 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "start": "node server/start.mjs",
     "test": "npm run test:unit && npm run test:ui",
-    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs tests/cpu-model.test.mjs tests/cpu-report.mjs tests/cpu-serving.test.mjs",
+    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs tests/cpu-model.test.mjs tests/cpu-report.mjs tests/cpu-serving.test.mjs tests/sets.test.mjs tests/sets-report.mjs",
     "test:ui": "vitest run",
     "test:production": "node scripts/check-production.mjs",
     "examples": "node scripts/export-examples.mjs",
@@ -35,7 +35,12 @@
     "cpu:dev": "node scripts/cpu/develop.mjs",
     "cpu:verify-training": "node scripts/cpu/verify-training.mjs",
     "cpu:check": "node scripts/cpu/evaluate.mjs --check && node scripts/cpu/evaluate.mjs --check --challenge",
-    "cpu:report": "node scripts/cpu/evaluate.mjs --replay && node scripts/cpu/evaluate.mjs --replay --challenge && node scripts/cpu/report.mjs && node scripts/cpu/report.mjs .cache/cpu/challenge-results.json .cache/cpu/challenge.html"
+    "cpu:report": "node scripts/cpu/evaluate.mjs --replay && node scripts/cpu/evaluate.mjs --replay --challenge && node scripts/cpu/report.mjs && node scripts/cpu/report.mjs .cache/cpu/challenge-results.json .cache/cpu/challenge.html",
+    "sets:audit": "node scripts/sets/audit.mjs",
+    "sets:train": "node scripts/sets/train.mjs && node scripts/sets/develop.mjs",
+    "sets:verify-training": "node scripts/sets/verify-training.mjs",
+    "sets:report": "node scripts/sets/evaluate.mjs --replay && node scripts/sets/evaluate.mjs --replay --stress && node scripts/sets/report.mjs",
+    "sets:check": "node scripts/sets/evaluate.mjs --check && node scripts/sets/evaluate.mjs --check --stress"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

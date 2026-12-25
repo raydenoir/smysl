@@ -14,6 +14,7 @@ jobs:
           cache: npm
       - run: npm ci --include=dev
       - run: npm test
+      - run: npm run sets:report
       - run: npm run cpu:report
       - run: npm run ml:replay
       - run: node tests/learning-report.mjs
@@ -40,6 +41,8 @@ jobs:
             .cache/ml/report.html
             .cache/ml/audit.json
             .cache/ml/results.json
+            .cache/sets/*.html
+            .cache/sets/*summary.json
             .cache/cpu/*.html
             .cache/cpu/*summary.json
           if-no-files-found: ignore

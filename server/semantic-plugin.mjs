@@ -1,5 +1,5 @@
 import { isIP } from 'node:net';
-import { createInterpretProvider } from './providers.mjs';
+import { createInterpretProvider } from './active.mjs';
 
 function normalizeIp(value) {
   const ip = value?.trim().replace(/^::ffff:(?=\d+\.)/i, '');

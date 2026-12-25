@@ -1,0 +1,503 @@
+{
+  "chosen": "sets",
+  "config": {
+    "cost": -0.5,
+    "anchor": 0,
+    "context": 5
+  },
+  "development": "f7b07002cd03f8028f7c024e62a415c133a326e8b7f1f947c2a4d41c5e9eae15",
+  "model": "aac8ec133ecedf4bb3d1e7b9aba2c243f7ab59df04ad2ed7df31e243f239da79",
+  "trials": [
+    {
+      "config": null,
+      "hits": 262,
+      "single": 54,
+      "figurative": 54,
+      "multi": 56,
+      "constraints": 43,
+      "reject": 55,
+      "selection": 142,
+      "dev": 120
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0,
+        "context": 0
+      },
+      "hits": 266,
+      "single": 53,
+      "figurative": 47,
+      "multi": 71,
+      "constraints": 44,
+      "reject": 51,
+      "selection": 136,
+      "dev": 130
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0.5,
+        "context": 0
+      },
+      "hits": 274,
+      "single": 54,
+      "figurative": 52,
+      "multi": 71,
+      "constraints": 44,
+      "reject": 53,
+      "selection": 142,
+      "dev": 132
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0,
+        "context": 0
+      },
+      "hits": 272,
+      "single": 54,
+      "figurative": 52,
+      "multi": 71,
+      "constraints": 44,
+      "reject": 51,
+      "selection": 139,
+      "dev": 133
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0.5,
+        "context": 0
+      },
+      "hits": 271,
+      "single": 55,
+      "figurative": 51,
+      "multi": 68,
+      "constraints": 44,
+      "reject": 53,
+      "selection": 142,
+      "dev": 129
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0,
+        "context": 0
+      },
+      "hits": 263,
+      "single": 52,
+      "figurative": 43,
+      "multi": 73,
+      "constraints": 44,
+      "reject": 51,
+      "selection": 133,
+      "dev": 130
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0.5,
+        "context": 0
+      },
+      "hits": 268,
+      "single": 53,
+      "figurative": 47,
+      "multi": 71,
+      "constraints": 44,
+      "reject": 53,
+      "selection": 139,
+      "dev": 129
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0,
+        "context": 0
+      },
+      "hits": 269,
+      "single": 55,
+      "figurative": 51,
+      "multi": 68,
+      "constraints": 44,
+      "reject": 51,
+      "selection": 139,
+      "dev": 130
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0.5,
+        "context": 0
+      },
+      "hits": 272,
+      "single": 55,
+      "figurative": 53,
+      "multi": 67,
+      "constraints": 44,
+      "reject": 53,
+      "selection": 144,
+      "dev": 128
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0,
+        "context": 1.5
+      },
+      "hits": 278,
+      "single": 55,
+      "figurative": 53,
+      "multi": 71,
+      "constraints": 44,
+      "reject": 55,
+      "selection": 144,
+      "dev": 134
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0.5,
+        "context": 1.5
+      },
+      "hits": 277,
+      "single": 56,
+      "figurative": 53,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 54,
+      "selection": 144,
+      "dev": 133
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0,
+        "context": 1.5
+      },
+      "hits": 278,
+      "single": 56,
+      "figurative": 53,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 55,
+      "selection": 144,
+      "dev": 134
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0.5,
+        "context": 1.5
+      },
+      "hits": 276,
+      "single": 56,
+      "figurative": 54,
+      "multi": 68,
+      "constraints": 44,
+      "reject": 54,
+      "selection": 144,
+      "dev": 132
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0,
+        "context": 1.5
+      },
+      "hits": 276,
+      "single": 55,
+      "figurative": 49,
+      "multi": 73,
+      "constraints": 44,
+      "reject": 55,
+      "selection": 140,
+      "dev": 136
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0.5,
+        "context": 1.5
+      },
+      "hits": 277,
+      "single": 55,
+      "figurative": 53,
+      "multi": 71,
+      "constraints": 44,
+      "reject": 54,
+      "selection": 144,
+      "dev": 133
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0,
+        "context": 1.5
+      },
+      "hits": 277,
+      "single": 56,
+      "figurative": 54,
+      "multi": 68,
+      "constraints": 44,
+      "reject": 55,
+      "selection": 144,
+      "dev": 133
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0.5,
+        "context": 1.5
+      },
+      "hits": 276,
+      "single": 56,
+      "figurative": 55,
+      "multi": 67,
+      "constraints": 44,
+      "reject": 54,
+      "selection": 144,
+      "dev": 132
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0,
+        "context": 3
+      },
+      "hits": 281,
+      "single": 56,
+      "figurative": 55,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 144,
+      "dev": 137
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0.5,
+        "context": 3
+      },
+      "hits": 281,
+      "single": 56,
+      "figurative": 55,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 145,
+      "dev": 136
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0,
+        "context": 3
+      },
+      "hits": 281,
+      "single": 56,
+      "figurative": 55,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 144,
+      "dev": 137
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0.5,
+        "context": 3
+      },
+      "hits": 280,
+      "single": 56,
+      "figurative": 56,
+      "multi": 68,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 146,
+      "dev": 134
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0,
+        "context": 3
+      },
+      "hits": 282,
+      "single": 56,
+      "figurative": 54,
+      "multi": 72,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 144,
+      "dev": 138
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0.5,
+        "context": 3
+      },
+      "hits": 281,
+      "single": 56,
+      "figurative": 55,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 145,
+      "dev": 136
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0,
+        "context": 3
+      },
+      "hits": 280,
+      "single": 56,
+      "figurative": 56,
+      "multi": 68,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 145,
+      "dev": 135
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0.5,
+        "context": 3
+      },
+      "hits": 278,
+      "single": 56,
+      "figurative": 56,
+      "multi": 66,
+      "constraints": 44,
+      "reject": 56,
+      "selection": 146,
+      "dev": 132
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0,
+        "context": 5
+      },
+      "hits": 284,
+      "single": 56,
+      "figurative": 56,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 58,
+      "selection": 146,
+      "dev": 138
+    },
+    {
+      "config": {
+        "cost": 0,
+        "anchor": 0.5,
+        "context": 5
+      },
+      "hits": 282,
+      "single": 56,
+      "figurative": 56,
+      "multi": 69,
+      "constraints": 44,
+      "reject": 57,
+      "selection": 146,
+      "dev": 136
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0,
+        "context": 5
+      },
+      "hits": 283,
+      "single": 56,
+      "figurative": 56,
+      "multi": 69,
+      "constraints": 44,
+      "reject": 58,
+      "selection": 146,
+      "dev": 137
+    },
+    {
+      "config": {
+        "cost": 0.5,
+        "anchor": 0.5,
+        "context": 5
+      },
+      "hits": 280,
+      "single": 56,
+      "figurative": 56,
+      "multi": 67,
+      "constraints": 44,
+      "reject": 57,
+      "selection": 146,
+      "dev": 134
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0,
+        "context": 5
+      },
+      "hits": 286,
+      "single": 56,
+      "figurative": 56,
+      "multi": 72,
+      "constraints": 44,
+      "reject": 58,
+      "selection": 146,
+      "dev": 140
+    },
+    {
+      "config": {
+        "cost": -0.5,
+        "anchor": 0.5,
+        "context": 5
+      },
+      "hits": 283,
+      "single": 56,
+      "figurative": 56,
+      "multi": 70,
+      "constraints": 44,
+      "reject": 57,
+      "selection": 146,
+      "dev": 137
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0,
+        "context": 5
+      },
+      "hits": 281,
+      "single": 56,
+      "figurative": 56,
+      "multi": 67,
+      "constraints": 44,
+      "reject": 58,
+      "selection": 146,
+      "dev": 135
+    },
+    {
+      "config": {
+        "cost": 1,
+        "anchor": 0.5,
+        "context": 5
+      },
+      "hits": 279,
+      "single": 56,
+      "figurative": 56,
+      "multi": 66,
+      "constraints": 44,
+      "reject": 57,
+      "selection": 146,
+      "dev": 133
+    }
+  ]
+}
