@@ -9,7 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "start": "node server/start.mjs",
     "test": "npm run test:unit && npm run test:ui",
-    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs",
+    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs tests/cpu-model.test.mjs tests/cpu-report.mjs tests/cpu-serving.test.mjs",
     "test:ui": "vitest run",
     "test:production": "node scripts/check-production.mjs",
     "examples": "node scripts/export-examples.mjs",
@@ -28,10 +28,14 @@
     "ml:audit": "node scripts/learning/audit.mjs",
     "ml:train": "node scripts/learning/train.mjs mini && node scripts/learning/train.mjs e5",
     "ml:dev": "node scripts/learning/develop.mjs",
-    "ml:select": "node scripts/learning/review-dev.mjs --standalone && node scripts/learning/review-dev.mjs && node scripts/learning/review-dev.mjs --broad && node scripts/learning/select.mjs",
-    "ml:live": "node scripts/learning/evaluate.mjs --live && node scripts/learning/report.mjs",
     "ml:replay": "npm run ml:audit && node scripts/learning/evaluate.mjs && node scripts/learning/report.mjs",
-    "ml:cpu": "node scripts/learning/evaluate.mjs --cpu"
+    "ml:cpu": "node scripts/learning/evaluate.mjs --cpu",
+    "cpu:audit": "node scripts/cpu/audit.mjs",
+    "cpu:train": "node scripts/cpu/syntax.mjs && node scripts/cpu/prepare.mjs && node scripts/cpu/train.mjs && node scripts/cpu/count.mjs",
+    "cpu:dev": "node scripts/cpu/develop.mjs",
+    "cpu:verify-training": "node scripts/cpu/verify-training.mjs",
+    "cpu:check": "node scripts/cpu/evaluate.mjs --check && node scripts/cpu/evaluate.mjs --check --challenge",
+    "cpu:report": "node scripts/cpu/evaluate.mjs --replay && node scripts/cpu/evaluate.mjs --replay --challenge && node scripts/cpu/report.mjs && node scripts/cpu/report.mjs .cache/cpu/challenge-results.json .cache/cpu/challenge.html"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

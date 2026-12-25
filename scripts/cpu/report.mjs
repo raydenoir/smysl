@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -44,8 +45,18 @@ function prepare({ chosen, split, hash, cases, runs, comparisons }) {
   };
 }
 
-export async function renderReport(results) {
-  const data = JSON.stringify(prepare(results)).replaceAll('<', '\\u003c');
+export async function renderReport(results, diagnostic) {
+  const primary = prepare(results);
+  if (diagnostic) {
+    const additional = prepare(diagnostic);
+    assert.equal(additional.chosen,primary.chosen);
+    assert.equal(additional.split,'cpu-challenge');
+    primary.diagnostic = Object.fromEntries([primary.chosen,'lexical','e5'].map(name => {
+      const {metrics,slices}=additional.runs[name];
+      return [name,{metrics,multi:slices.multi}];
+    }));
+  }
+  const data = JSON.stringify(primary).replaceAll('<', '\\u003c');
   const [template, shared] = await Promise.all(['./report.html', '../learning/report.html']
     .map(file => readFile(new URL(file, import.meta.url), 'utf8')));
   // Reuse the archived report's tables, query explorer and offline copy controls
@@ -66,7 +77,9 @@ export async function renderReport(results) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [input = '.cache/cpu/results.json', output = '.cache/cpu/report.html'] = process.argv.slice(2);
   assert.notEqual(resolve(input), resolve(output), 'Choose a separate HTML output path');
-  const html = await renderReport(JSON.parse(await readFile(input, 'utf8')));
+  const diagnostic = process.argv.length===2 && existsSync('.cache/cpu/challenge-results.json')
+    ? JSON.parse(await readFile('.cache/cpu/challenge-results.json', 'utf8')) : undefined;
+  const html = await renderReport(JSON.parse(await readFile(input, 'utf8')),diagnostic);
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html);
   console.log('Готово · ' + output);

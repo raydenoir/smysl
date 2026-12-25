@@ -133,7 +133,7 @@ test('the report rejects inconsistent answers, alignment and pairwise intervals'
   for (const results of [a, b, c]) await assert.rejects(renderReport(results), assert.AssertionError);
 });
 
-test('the CLI assembles a standalone page from the default relative paths', async t => {
+test('the CLI assembles the report with or without the separate diagnostic', async t => {
   const cwd = await mkdtemp(join(tmpdir(), 'smysl-cpu-report-'));
   t.after(() => rm(cwd, { recursive: true, force: true }));
   const path = join(cwd, '.cache', 'cpu');
@@ -143,4 +143,8 @@ test('the CLI assembles a standalone page from the default relative paths', asyn
   const script = fileURLToPath(new URL('../scripts/cpu/report.mjs', import.meta.url));
   execFileSync(process.execPath, [script], { cwd, windowsHide: true });
   assert.equal(await readFile(join(path, 'report.html'), 'utf8'), await renderReport(data));
+  const challenge = fixture({ chosen: 'slots', size: 60, split: 'cpu-challenge' });
+  await writeFile(join(path, 'challenge-results.json'), JSON.stringify(challenge));
+  execFileSync(process.execPath, [script], { cwd, windowsHide: true });
+  assert.equal(await readFile(join(path, 'report.html'), 'utf8'), await renderReport(data, challenge));
 });

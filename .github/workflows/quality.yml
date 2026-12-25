@@ -14,6 +14,7 @@ jobs:
           cache: npm
       - run: npm ci --include=dev
       - run: npm test
+      - run: npm run cpu:report
       - run: npm run ml:replay
       - run: node tests/learning-report.mjs
       - run: npm run check:svg
@@ -39,5 +40,7 @@ jobs:
             .cache/ml/report.html
             .cache/ml/audit.json
             .cache/ml/results.json
+            .cache/cpu/*.html
+            .cache/cpu/*summary.json
           if-no-files-found: ignore
           retention-days: 14
