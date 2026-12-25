@@ -1,0 +1,4279 @@
+[
+  {
+    "id": "cpu-001",
+    "group": "cpu-001",
+    "category": "single",
+    "text": "Одну книгу, у неё пусть будет яркая обложка",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-002",
+    "group": "cpu-002",
+    "category": "single",
+    "text": "Покажи смартфон под небольшим углом",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-003",
+    "group": "cpu-003",
+    "category": "single",
+    "text": "Хочу россыпь деталей пазла по краю",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-004",
+    "group": "cpu-004",
+    "category": "single",
+    "text": "Пусть в воздухе крутится монетка",
+    "must": [
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "coin"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-005",
+    "group": "cpu-005",
+    "category": "single",
+    "text": "Слева поставьте большие наушники",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-006",
+    "group": "cpu-006",
+    "category": "single",
+    "text": "На заставку я бы взяла лампу",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-007",
+    "group": "cpu-007",
+    "category": "single",
+    "text": "Нужен небольшой букетик цветов",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-008",
+    "group": "cpu-008",
+    "category": "single",
+    "text": "Изобрази папку для бумаг на белом",
+    "must": [
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-009",
+    "group": "cpu-009",
+    "category": "single",
+    "text": "Обычная шариковая ручка по диагонали",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-010",
+    "group": "cpu-010",
+    "category": "single",
+    "text": "Туда просится кошелёк с застёжкой",
+    "must": [
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "wallet"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-011",
+    "group": "cpu-011",
+    "category": "single",
+    "text": "Можно такой старомодный будильник, с двумя звонками?",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-012",
+    "group": "cpu-012",
+    "category": "single",
+    "text": "Мне подойдёт почтовый конверт",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-013",
+    "group": "cpu-013",
+    "category": "single",
+    "text": "Вижу здесь круглую мишень",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-014",
+    "group": "cpu-014",
+    "category": "single",
+    "text": "Для шапки сайта нужен открытый ноут",
+    "must": [
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "laptop"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-015",
+    "group": "cpu-015",
+    "category": "single",
+    "text": "Хочу крупно показать микросхему",
+    "must": [
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "chip"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-016",
+    "group": "cpu-016",
+    "category": "single",
+    "text": "Облачко в правом верхнем углу",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-017",
+    "group": "cpu-017",
+    "category": "single",
+    "text": "Поставь мне в угол симпатичного робота",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-018",
+    "group": "cpu-018",
+    "category": "single",
+    "text": "Как насчёт делового портфеля?",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-019",
+    "group": "cpu-019",
+    "category": "single",
+    "text": "Сделай картинку с дипломом об окончании курсов",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-020",
+    "group": "cpu-020",
+    "category": "single",
+    "text": "Красивый наградной кубок на светлом",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-021",
+    "group": "cpu-021",
+    "category": "single",
+    "text": "Пусть из-за края выглядывает кредитка",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-022",
+    "group": "cpu-022",
+    "category": "single",
+    "text": "Классическая свинка-копилка в розовых тонах",
+    "must": [
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "bank"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-023",
+    "group": "cpu-023",
+    "category": "single",
+    "text": "Под этот заголовок нужна столбчатая диаграмма",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-024",
+    "group": "cpu-024",
+    "category": "single",
+    "text": "Небольшой пассажирский самолёт летит вправо",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-025",
+    "group": "cpu-025",
+    "category": "single",
+    "text": "Компас со стрелкой, вариант покрупнее",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-026",
+    "group": "cpu-026",
+    "category": "single",
+    "text": "Для иконки раздела давай чемодан на колёсиках",
+    "must": [
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "suitcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-027",
+    "group": "cpu-027",
+    "category": "single",
+    "text": "Размести по центру один щит",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-028",
+    "group": "cpu-028",
+    "category": "single",
+    "text": "Самый простой ключ от двери, пожалуйста",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-029",
+    "group": "cpu-029",
+    "category": "single",
+    "text": "Чашечка чая на однотонном фоне",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-030",
+    "group": "cpu-030",
+    "category": "single",
+    "text": "Иллюстрация с настольным календарём",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-031",
+    "group": "cpu-005",
+    "category": "single",
+    "text": "Подбери мне накладные наушники в спокойных цветах",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-032",
+    "group": "cpu-032",
+    "category": "single",
+    "text": "Мне бы пару авторучек крест-накрест",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-033",
+    "group": "cpu-024",
+    "category": "single",
+    "text": "Добавь внизу силуэт авиалайнера",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-034",
+    "group": "cpu-001",
+    "category": "single",
+    "text": "Внизу стопка книг разного цвета",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-035",
+    "group": "cpu-027",
+    "category": "single",
+    "text": "На обложке хочу видеть рыцарский щит",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-036",
+    "group": "cpu-036",
+    "category": "single",
+    "text": "Два кусочка пазла как раз соединяются друг с другом",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-037",
+    "group": "cpu-029",
+    "category": "single",
+    "text": "Давай заполним угол кружкой кофе",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-038",
+    "group": "cpu-038",
+    "category": "single",
+    "text": "Несколько конвертов разлетелись веером",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-039",
+    "group": "cpu-006",
+    "category": "single",
+    "text": "Для слайда подошла бы лампочка",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-040",
+    "group": "cpu-002",
+    "category": "single",
+    "text": "Пусть по краям будут мобильные телефоны",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-041",
+    "group": "cpu-015",
+    "category": "single",
+    "text": "На баннер нужен компьютерный процессор",
+    "must": [
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "chip"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-042",
+    "group": "cpu-042",
+    "category": "single",
+    "text": "Можно выложить ряд из трёх монет?",
+    "must": [
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "coin"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-043",
+    "group": "cpu-030",
+    "category": "single",
+    "text": "Поэкспериментируй с картинкой календаря",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-044",
+    "group": "cpu-021",
+    "category": "single",
+    "text": "Оформим обложку парой банковских карт",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-045",
+    "group": "cpu-045",
+    "category": "single",
+    "text": "Связка одинаковых ключей внизу справа",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-046",
+    "group": "cpu-046",
+    "category": "single",
+    "text": "Давай побольше цветов в букете",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-047",
+    "group": "cpu-023",
+    "category": "single",
+    "text": "Сюда хорошо бы добавить график роста",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-048",
+    "group": "cpu-048",
+    "category": "single",
+    "text": "Подбери изображение почётной грамоты",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-049",
+    "group": "cpu-049",
+    "category": "single",
+    "text": "Хочу несколько мишеней для стрельбы из лука",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-050",
+    "group": "cpu-014",
+    "category": "single",
+    "text": "Сделай мне стикер с ноутбуком",
+    "must": [
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "laptop"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-051",
+    "group": "cpu-051",
+    "category": "figurative",
+    "text": "А вы тоже заглядываете в последнюю главу детектива?",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-052",
+    "group": "cpu-052",
+    "category": "figurative",
+    "text": "Пап, я в метро, через две остановки перезвоню",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-053",
+    "group": "cpu-053",
+    "category": "figurative",
+    "text": "Мы с коллегой как две половинки одного целого",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-054",
+    "group": "cpu-054",
+    "category": "figurative",
+    "text": "Пусть каждый вложенный рубль приносит ещё один",
+    "must": [
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "chart",
+      "wallet"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-055",
+    "group": "cpu-055",
+    "category": "figurative",
+    "text": "Обложка для подборки треков, под которые хорошо бежать",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-056",
+    "group": "cpu-056",
+    "category": "figurative",
+    "text": "И тут меня осенило, как всё переделать за один раз",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-057",
+    "group": "cpu-057",
+    "category": "figurative",
+    "text": "Пусть этой весной у вас на душе всё расцветает",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-058",
+    "group": "cpu-058",
+    "category": "figurative",
+    "text": "Отдельная полочка для каждого договора. Как привести архив в порядок",
+    "must": [
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-059",
+    "group": "cpu-059",
+    "category": "figurative",
+    "text": "Почерк с характером. Учимся красиво выводить буквы",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-060",
+    "group": "cpu-060",
+    "category": "figurative",
+    "text": "Как не растратить всю зарплату за первые выходные",
+    "must": [
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "coin",
+      "bank"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-061",
+    "group": "cpu-061",
+    "category": "figurative",
+    "text": "Ещё пять минуточек! Почему так трудно вставать по утрам",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-062",
+    "group": "cpu-062",
+    "category": "figurative",
+    "text": "Жду от тебя весточку с настоящей маркой",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-063",
+    "group": "cpu-063",
+    "category": "figurative",
+    "text": "В яблочко с первой попытки!",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-064",
+    "group": "cpu-064",
+    "category": "figurative",
+    "text": "Весь мой офис умещается на коленях. Будни удалёнщика",
+    "must": [
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "briefcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-065",
+    "group": "cpu-065",
+    "category": "figurative",
+    "text": "Сколько транзисторов поместится на крошечном кусочке кремния?",
+    "must": [
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "chip"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-066",
+    "group": "cpu-066",
+    "category": "figurative",
+    "text": "Все твои фото сами синхронизируются между устройствами",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-067",
+    "group": "cpu-067",
+    "category": "figurative",
+    "text": "Когда за рутину взялся искусственный интеллект",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-068",
+    "group": "cpu-068",
+    "category": "figurative",
+    "text": "Как пройти собеседование и получить первый оффер",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-069",
+    "group": "cpu-069",
+    "category": "figurative",
+    "text": "Сессии позади, завтра выпускной!",
+    "must": [
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "diploma",
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-070",
+    "group": "cpu-070",
+    "category": "figurative",
+    "text": "На пьедестале выше нас уже никого",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-071",
+    "group": "cpu-071",
+    "category": "figurative",
+    "text": "Баннер про оплату в одно касание у кассы",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "phone",
+      "wallet"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-072",
+    "group": "cpu-072",
+    "category": "figurative",
+    "text": "Десятую часть с каждой получки прячу на большую мечту",
+    "must": [
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin",
+      "wallet"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-073",
+    "group": "cpu-073",
+    "category": "figurative",
+    "text": "Цифры за квартал расскажут, какой отдел вырос больше всех",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-074",
+    "group": "cpu-074",
+    "category": "figurative",
+    "text": "Прямо над крылом. Как выбрать место у иллюминатора",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-075",
+    "group": "cpu-075",
+    "category": "figurative",
+    "text": "Север там, где кончается красная стрелка",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-076",
+    "group": "cpu-076",
+    "category": "figurative",
+    "text": "Уложиться в восемь кило ручной клади и ничего не забыть",
+    "must": [
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "suitcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-077",
+    "group": "cpu-077",
+    "category": "figurative",
+    "text": "Страховка как вторая кожа. Что нас оберегает в непредвиденных ситуациях",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-078",
+    "group": "cpu-078",
+    "category": "figurative",
+    "text": "Забыл пароль, как снова попасть в свой профиль?",
+    "must": [
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-079",
+    "group": "cpu-079",
+    "category": "figurative",
+    "text": "Объявляем перерыв на капучино с корицей",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-080",
+    "group": "cpu-080",
+    "category": "figurative",
+    "text": "Обведите красным день нашей свадьбы!",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-081",
+    "group": "cpu-056",
+    "category": "figurative",
+    "text": "Ехал в лифте, и вдруг в голове вспыхнула гениальная мысль",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-082",
+    "group": "cpu-082",
+    "category": "figurative",
+    "text": "Вчера проглотила целый роман за один вечер",
+    "must": [
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-083",
+    "group": "cpu-052",
+    "category": "figurative",
+    "text": "Абонент снова в сети. Можно набрать его номер",
+    "must": [
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-084",
+    "group": "cpu-053",
+    "category": "figurative",
+    "text": "Только объединив усилия, мы сможем собрать из разрозненных частей целое",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-085",
+    "group": "cpu-085",
+    "category": "figurative",
+    "text": "Хочу обложку для нового сезона подкаста о джазе",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-086",
+    "group": "cpu-086",
+    "category": "figurative",
+    "text": "Афиша дегустации свежесваренного эспрессо",
+    "must": [
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-087",
+    "group": "cpu-087",
+    "category": "figurative",
+    "text": "До сдачи макета остались считаные минуты",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-088",
+    "group": "cpu-088",
+    "category": "figurative",
+    "text": "Заблудились в чаще? Учимся определять стороны света",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-089",
+    "group": "cpu-089",
+    "category": "figurative",
+    "text": "Финансовая подушка, с которой спокойнее спать",
+    "must": [
+      [
+        "bank",
+        "coin",
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin",
+      "wallet"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-090",
+    "group": "cpu-090",
+    "category": "figurative",
+    "text": "Сохраняйте резервные копии на удалённом сервере",
+    "must": [
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-091",
+    "group": "cpu-091",
+    "category": "figurative",
+    "text": "Нужна иллюстрация к заметке о том, как сочинить свой первый рассказ",
+    "must": [
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "pen",
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-092",
+    "group": "cpu-092",
+    "category": "figurative",
+    "text": "Цифровой помощник ответит клиенту даже в воскресенье",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot",
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-093",
+    "group": "cpu-063",
+    "category": "figurative",
+    "text": "Умение бить точно в цель отличает хорошую рекламу",
+    "must": [
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "target"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-094",
+    "group": "cpu-094",
+    "category": "figurative",
+    "text": "Как из сухой статистики получить наглядную картину за год",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-095",
+    "group": "cpu-095",
+    "category": "figurative",
+    "text": "Наш полис прикроет вас в случае неприятностей",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-096",
+    "group": "cpu-096",
+    "category": "figurative",
+    "text": "Из Парижа — с любовью. Друзья по переписке обмениваются бумажными письмами",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-097",
+    "group": "cpu-097",
+    "category": "figurative",
+    "text": "Чемпионами дворового турнира стали ребята из пятого дома",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-098",
+    "group": "cpu-098",
+    "category": "figurative",
+    "text": "Пора сменить место работы. С чего начать поиск вакансий?",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-099",
+    "group": "cpu-099",
+    "category": "figurative",
+    "text": "В знак благодарности учительнице принесли охапку пионов",
+    "must": [
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "flowers"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-100",
+    "group": "cpu-100",
+    "category": "figurative",
+    "text": "Вход в закрытый раздел только для своих",
+    "must": [
+      [
+        "key",
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-101",
+    "group": "cpu-101",
+    "category": "multi",
+    "text": "Книжка и кружка с горячим какао для уютной обложки",
+    "must": [
+      [
+        "book"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-102",
+    "group": "cpu-102",
+    "category": "multi",
+    "text": "Как привязать банковскую карту к смартфону",
+    "must": [
+      [
+        "phone"
+      ],
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "phone",
+      "card"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-103",
+    "group": "cpu-103",
+    "category": "multi",
+    "text": "Робот пытается соединить две части пазла",
+    "must": [
+      [
+        "puzzle"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "puzzle",
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-104",
+    "group": "cpu-104",
+    "category": "multi",
+    "text": "Монетки выложены вдоль диаграммы",
+    "must": [
+      [
+        "coin"
+      ],
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "chart"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-105",
+    "group": "cpu-105",
+    "category": "multi",
+    "text": "Чем заняться в долгом перелёте? Собрали плейлист на восемь часов",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "plane",
+      "suitcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-106",
+    "group": "cpu-106",
+    "category": "multi",
+    "text": "Покажем рядом процессор и лампочку",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "chip"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-107",
+    "group": "cpu-107",
+    "category": "multi",
+    "text": "Прислали букет роз и конверт с поздравлением",
+    "must": [
+      [
+        "flowers"
+      ],
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "flowers",
+      "envelope"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-108",
+    "group": "cpu-108",
+    "category": "multi",
+    "text": "Папки с отчётами слева, календарь справа",
+    "must": [
+      [
+        "folder"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "folder",
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-109",
+    "group": "cpu-109",
+    "category": "multi",
+    "text": "Добавь к диплому ручку, будто его только что подписали",
+    "must": [
+      [
+        "pen"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "pen",
+      "diploma"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-110",
+    "group": "cpu-110",
+    "category": "multi",
+    "text": "Перед выходом проверяю карманы — на месте ли ключи, кошелёк и телефон",
+    "must": [
+      [
+        "wallet"
+      ],
+      [
+        "key"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "key",
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-111",
+    "group": "cpu-111",
+    "category": "multi",
+    "text": "Утро началось со звонка будильника и двойного эспрессо",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-112",
+    "group": "cpu-112",
+    "category": "multi",
+    "text": "В кадре хочу мишень и кубок победителя",
+    "must": [
+      [
+        "target"
+      ],
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "target",
+      "trophy"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-113",
+    "group": "cpu-113",
+    "category": "multi",
+    "text": "Как защитить ноутбук в общедоступной сети",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "shield",
+      "key"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-114",
+    "group": "cpu-114",
+    "category": "multi",
+    "text": "Папки с бухгалтерской отчётностью теперь хранятся в облаке",
+    "must": [
+      [
+        "cloud"
+      ],
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-115",
+    "group": "cpu-115",
+    "category": "multi",
+    "text": "Нужны два предмета, деловой портфель и дорожный чемодан",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "suitcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-116",
+    "group": "cpu-116",
+    "category": "multi",
+    "text": "Откладываем понемногу на авиабилеты",
+    "must": [
+      [
+        "bank"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "plane",
+      "coin"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-117",
+    "group": "cpu-117",
+    "category": "multi",
+    "text": "Положи компас рядом с книгой о путешествиях",
+    "must": [
+      [
+        "compass"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "compass",
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-118",
+    "group": "cpu-118",
+    "category": "multi",
+    "text": "Подключи наушники к телефону",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-119",
+    "group": "cpu-119",
+    "category": "multi",
+    "text": "Отметьте в своём расписании дату собеседования",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-120",
+    "group": "cpu-120",
+    "category": "multi",
+    "text": "Застрахуй багаж на случай утери в пути",
+    "must": [
+      [
+        "suitcase"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "suitcase",
+      "shield",
+      "plane"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-121",
+    "group": "cpu-121",
+    "category": "multi",
+    "text": "На столе папка, ручка и тикающий будильник",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "pen"
+      ],
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "pen",
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-122",
+    "group": "cpu-122",
+    "category": "multi",
+    "text": "Доверяем искусственному интеллекту анализ статистики продаж",
+    "must": [
+      [
+        "chart"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "chart",
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-123",
+    "group": "cpu-123",
+    "category": "multi",
+    "text": "Ноутбук и крупным планом его чип",
+    "must": [
+      [
+        "chip"
+      ],
+      [
+        "laptop"
+      ]
+    ],
+    "allowed": [
+      "chip",
+      "laptop"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-124",
+    "group": "cpu-124",
+    "category": "multi",
+    "text": "Хочу кошелёк, из него выглядывает кредитка и высыпается мелочь",
+    "must": [
+      [
+        "card"
+      ],
+      [
+        "wallet"
+      ],
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "wallet",
+      "coin"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-125",
+    "group": "cpu-125",
+    "category": "multi",
+    "text": "К вручению дипломов закажите свежие тюльпаны",
+    "must": [
+      [
+        "diploma"
+      ],
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "diploma",
+      "flowers"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-126",
+    "group": "cpu-126",
+    "category": "multi",
+    "text": "Над фрагментами пазла зажигается лампочка",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "puzzle"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-127",
+    "group": "cpu-127",
+    "category": "multi",
+    "text": "Забыли пароль от облака? Поможем вернуть доступ",
+    "must": [
+      [
+        "key"
+      ],
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "cloud",
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-128",
+    "group": "cpu-128",
+    "category": "multi",
+    "text": "Раз в месяц пополняем копилку. До цели ещё чуть-чуть!",
+    "must": [
+      [
+        "target"
+      ],
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "target",
+      "bank",
+      "coin"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-129",
+    "group": "cpu-129",
+    "category": "multi",
+    "text": "Обычный самолёт везёт по небу почтовые конверты",
+    "must": [
+      [
+        "envelope"
+      ],
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "envelope",
+      "plane"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-130",
+    "group": "cpu-130",
+    "category": "multi",
+    "text": "Кружка походного чая, рядом компас",
+    "must": [
+      [
+        "compass"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "compass",
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-131",
+    "group": "cpu-131",
+    "category": "multi",
+    "text": "Для обложки собери учебник, ноут и наушники",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "laptop"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "laptop",
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-132",
+    "group": "cpu-132",
+    "category": "multi",
+    "text": "Мы взяли первое место на конкурсе работодателей. Покажи ещё деловой портфель",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "trophy"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-133",
+    "group": "cpu-133",
+    "category": "multi",
+    "text": "Ключ от архива лежит на папке с документами",
+    "must": [
+      [
+        "key"
+      ],
+      [
+        "folder"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "folder"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-134",
+    "group": "cpu-134",
+    "category": "multi",
+    "text": "Плакат о защите банковских карт от мошенников",
+    "must": [
+      [
+        "shield"
+      ],
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "shield",
+      "card",
+      "key"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-135",
+    "group": "cpu-135",
+    "category": "multi",
+    "text": "Смартфон и старый будильник, кто из них разбудит меня первым?",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "phone"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-136",
+    "group": "cpu-136",
+    "category": "multi",
+    "text": "Пара монет падает в копилку",
+    "must": [
+      [
+        "coin"
+      ],
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "bank"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-137",
+    "group": "cpu-137",
+    "category": "multi",
+    "text": "Чашка кофе и несколько ручек, разбросанных по столу",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "pen"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-138",
+    "group": "cpu-138",
+    "category": "multi",
+    "text": "У нашего робота родилась отличная идея!",
+    "must": [
+      [
+        "lamp"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "lamp",
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-139",
+    "group": "cpu-139",
+    "category": "multi",
+    "text": "Отрывной календарь на день финала и призовой кубок",
+    "must": [
+      [
+        "calendar"
+      ],
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "calendar",
+      "trophy"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-140",
+    "group": "cpu-140",
+    "category": "multi",
+    "text": "Учебник по статистике, а рядом пример диаграммы",
+    "must": [
+      [
+        "chart"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "chart",
+      "book"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-141",
+    "group": "cpu-141",
+    "category": "multi",
+    "text": "Облако и микросхема для баннера о вычислениях",
+    "must": [
+      [
+        "cloud"
+      ],
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "chip"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-142",
+    "group": "cpu-142",
+    "category": "multi",
+    "text": "Календарь с датой вылета, собранный чемодан и самолёт",
+    "must": [
+      [
+        "plane"
+      ],
+      [
+        "calendar"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "plane",
+      "calendar",
+      "suitcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-143",
+    "group": "cpu-143",
+    "category": "multi",
+    "text": "Хочу кошелёк в окружении полевых цветов",
+    "must": [
+      [
+        "flowers"
+      ],
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "flowers",
+      "wallet"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-144",
+    "group": "cpu-144",
+    "category": "multi",
+    "text": "Командная работа на новом месте. Как влиться в коллектив после собеседования",
+    "must": [
+      [
+        "puzzle"
+      ],
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "puzzle",
+      "briefcase"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-145",
+    "group": "cpu-145",
+    "category": "multi",
+    "text": "Точно выбери направление по компасу и попади в мишень",
+    "must": [
+      [
+        "target"
+      ],
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "target",
+      "compass"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-146",
+    "group": "cpu-146",
+    "category": "multi",
+    "text": "Вскрываешь конверт, а там сертификат о повышении квалификации",
+    "must": [
+      [
+        "envelope"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "envelope",
+      "diploma"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-147",
+    "group": "cpu-147",
+    "category": "multi",
+    "text": "Сколько надо откладывать, чтобы к выпускному получить диплом без долгов?",
+    "must": [
+      [
+        "bank",
+        "coin",
+        "wallet"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "bank",
+      "coin",
+      "wallet",
+      "diploma"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-148",
+    "group": "cpu-148",
+    "category": "multi",
+    "text": "Рубрика о музыке за утренним кофе",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "cup"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-149",
+    "group": "cpu-149",
+    "category": "multi",
+    "text": "Ноутбук, облако и робот рядом в одну линию",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "cloud"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "cloud",
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-150",
+    "group": "cpu-150",
+    "category": "multi",
+    "text": "Рядом с книгой изобразить щит, как символ надёжной защиты знаний",
+    "must": [
+      [
+        "book"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "shield"
+    ],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-151",
+    "group": "cpu-151",
+    "category": "constraints",
+    "text": "Главное здесь книга. Лампу поставь на фон, ручку убери",
+    "must": [
+      [
+        "book"
+      ],
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "lamp"
+    ],
+    "forbidden": [
+      "pen"
+    ],
+    "roles": {
+      "book": "main",
+      "lamp": "background"
+    }
+  },
+  {
+    "id": "cpu-152",
+    "group": "cpu-152",
+    "category": "constraints",
+    "text": "На переднем плане смартфон, позади него наушники, ноутбука быть не должно",
+    "must": [
+      [
+        "phone"
+      ],
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "phone",
+      "headphones"
+    ],
+    "forbidden": [
+      "laptop"
+    ],
+    "roles": {
+      "phone": "main",
+      "headphones": "background"
+    }
+  },
+  {
+    "id": "cpu-153",
+    "group": "cpu-153",
+    "category": "constraints",
+    "text": "Хочу одни пазлы на переднем плане, без лампочек",
+    "must": [
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "puzzle"
+    ],
+    "forbidden": [
+      "lamp"
+    ],
+    "roles": {
+      "puzzle": "main"
+    }
+  },
+  {
+    "id": "cpu-154",
+    "group": "cpu-154",
+    "category": "constraints",
+    "text": "Монеты оставь фоном, а главной сделай копилку. Без кошелька",
+    "must": [
+      [
+        "coin"
+      ],
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "coin",
+      "bank"
+    ],
+    "forbidden": [
+      "wallet"
+    ],
+    "roles": {
+      "coin": "background",
+      "bank": "main"
+    }
+  },
+  {
+    "id": "cpu-155",
+    "group": "cpu-155",
+    "category": "constraints",
+    "text": "Нужны наушники. Чашку помести на задний план, телефон лишний",
+    "must": [
+      [
+        "headphones"
+      ],
+      [
+        "cup"
+      ]
+    ],
+    "allowed": [
+      "headphones",
+      "cup"
+    ],
+    "forbidden": [
+      "phone"
+    ],
+    "roles": {
+      "cup": "background"
+    }
+  },
+  {
+    "id": "cpu-156",
+    "group": "cpu-156",
+    "category": "constraints",
+    "text": "Вместо будильника пусть главным объектом будет лампа",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": [
+      "clock"
+    ],
+    "roles": {
+      "lamp": "main"
+    }
+  },
+  {
+    "id": "cpu-157",
+    "group": "cpu-157",
+    "category": "constraints",
+    "text": "Диплом на первом плане, сзади цветы. Кубок не нужен",
+    "must": [
+      [
+        "flowers"
+      ],
+      [
+        "diploma"
+      ]
+    ],
+    "allowed": [
+      "flowers",
+      "diploma"
+    ],
+    "forbidden": [
+      "trophy"
+    ],
+    "roles": {
+      "diploma": "main",
+      "flowers": "background"
+    }
+  },
+  {
+    "id": "cpu-158",
+    "group": "cpu-158",
+    "category": "constraints",
+    "text": "Главная папка с документами, ключ фоновый. Никаких щитов",
+    "must": [
+      [
+        "folder"
+      ],
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "folder",
+      "key"
+    ],
+    "forbidden": [
+      "shield"
+    ],
+    "roles": {
+      "folder": "main",
+      "key": "background"
+    }
+  },
+  {
+    "id": "cpu-159",
+    "group": "cpu-159",
+    "category": "constraints",
+    "text": "Письменный стол без книг. На передний план ручку, в фон конверт",
+    "must": [
+      [
+        "pen"
+      ],
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "pen",
+      "envelope"
+    ],
+    "forbidden": [
+      "book"
+    ],
+    "roles": {
+      "pen": "main",
+      "envelope": "background"
+    }
+  },
+  {
+    "id": "cpu-160",
+    "group": "cpu-160",
+    "category": "constraints",
+    "text": "Сделай кошелёк главным, монетки и кредитки исключи",
+    "must": [
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "wallet"
+    ],
+    "forbidden": [
+      "coin",
+      "card"
+    ],
+    "roles": {
+      "wallet": "main"
+    }
+  },
+  {
+    "id": "cpu-161",
+    "group": "cpu-161",
+    "category": "constraints",
+    "text": "Главный — будильник, календарь будет фоновым. Кофе убираем",
+    "must": [
+      [
+        "clock"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "clock",
+      "calendar"
+    ],
+    "forbidden": [
+      "cup"
+    ],
+    "roles": {
+      "clock": "main",
+      "calendar": "background"
+    }
+  },
+  {
+    "id": "cpu-162",
+    "group": "cpu-162",
+    "category": "constraints",
+    "text": "Без букета, просто конверт на переднем плане",
+    "must": [
+      [
+        "envelope"
+      ]
+    ],
+    "allowed": [
+      "envelope"
+    ],
+    "forbidden": [
+      "flowers"
+    ],
+    "roles": {
+      "envelope": "main"
+    }
+  },
+  {
+    "id": "cpu-163",
+    "group": "cpu-163",
+    "category": "constraints",
+    "text": "В качестве фона возьми мишень. Кубок пусть будет главным, диплом не ставь",
+    "must": [
+      [
+        "target"
+      ],
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "target",
+      "trophy"
+    ],
+    "forbidden": [
+      "diploma"
+    ],
+    "roles": {
+      "target": "background",
+      "trophy": "main"
+    }
+  },
+  {
+    "id": "cpu-164",
+    "group": "cpu-164",
+    "category": "constraints",
+    "text": "На первый план выведи ноутбук, микросхему оставь сзади, роботов не добавляй",
+    "must": [
+      [
+        "laptop"
+      ],
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "laptop",
+      "chip"
+    ],
+    "forbidden": [
+      "robot"
+    ],
+    "roles": {
+      "laptop": "main",
+      "chip": "background"
+    }
+  },
+  {
+    "id": "cpu-165",
+    "group": "cpu-165",
+    "category": "constraints",
+    "text": "Давай на переднем плане микросхему вместо облака",
+    "must": [
+      [
+        "chip"
+      ]
+    ],
+    "allowed": [
+      "chip"
+    ],
+    "forbidden": [
+      "cloud"
+    ],
+    "roles": {
+      "chip": "main"
+    }
+  },
+  {
+    "id": "cpu-166",
+    "group": "cpu-166",
+    "category": "constraints",
+    "text": "Облако на заднем плане, щит главный. Ни ключа, ни папки",
+    "must": [
+      [
+        "cloud"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "cloud",
+      "shield"
+    ],
+    "forbidden": [
+      "key",
+      "folder"
+    ],
+    "roles": {
+      "cloud": "background",
+      "shield": "main"
+    }
+  },
+  {
+    "id": "cpu-167",
+    "group": "cpu-167",
+    "category": "constraints",
+    "text": "Выделяем робота как главного, диаграмму отправляем на фон. Без компьютера",
+    "must": [
+      [
+        "robot"
+      ],
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "robot",
+      "chart"
+    ],
+    "forbidden": [
+      "laptop"
+    ],
+    "roles": {
+      "robot": "main",
+      "chart": "background"
+    }
+  },
+  {
+    "id": "cpu-168",
+    "group": "cpu-168",
+    "category": "constraints",
+    "text": "Обложка к вакансии без чемоданов, на переднем плане деловой портфель",
+    "must": [
+      [
+        "briefcase"
+      ]
+    ],
+    "allowed": [
+      "briefcase"
+    ],
+    "forbidden": [
+      "suitcase"
+    ],
+    "roles": {
+      "briefcase": "main"
+    }
+  },
+  {
+    "id": "cpu-169",
+    "group": "cpu-169",
+    "category": "constraints",
+    "text": "Книгу сделай фоновой, диплом главным. Букеты не используй",
+    "must": [
+      [
+        "diploma"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "diploma",
+      "book"
+    ],
+    "forbidden": [
+      "flowers"
+    ],
+    "roles": {
+      "book": "background",
+      "diploma": "main"
+    }
+  },
+  {
+    "id": "cpu-170",
+    "group": "cpu-170",
+    "category": "constraints",
+    "text": "Пусть вместо мишени впереди будет кубок",
+    "must": [
+      [
+        "trophy"
+      ]
+    ],
+    "allowed": [
+      "trophy"
+    ],
+    "forbidden": [
+      "target"
+    ],
+    "roles": {
+      "trophy": "main"
+    }
+  },
+  {
+    "id": "cpu-171",
+    "group": "cpu-171",
+    "category": "constraints",
+    "text": "Кошелёк на заднем плане. Спереди банковская карта, без мелочи",
+    "must": [
+      [
+        "card"
+      ],
+      [
+        "wallet"
+      ]
+    ],
+    "allowed": [
+      "card",
+      "wallet"
+    ],
+    "forbidden": [
+      "coin"
+    ],
+    "roles": {
+      "wallet": "background",
+      "card": "main"
+    }
+  },
+  {
+    "id": "cpu-172",
+    "group": "cpu-172",
+    "category": "constraints",
+    "text": "Копилка в главной роли. Давай обойдёмся без графиков",
+    "must": [
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "bank"
+    ],
+    "forbidden": [
+      "chart"
+    ],
+    "roles": {
+      "bank": "main"
+    }
+  },
+  {
+    "id": "cpu-173",
+    "group": "cpu-173",
+    "category": "constraints",
+    "text": "Главным элементом будет диаграмма, монеты на фоне, только без карты",
+    "must": [
+      [
+        "chart"
+      ],
+      [
+        "coin"
+      ]
+    ],
+    "allowed": [
+      "chart",
+      "coin"
+    ],
+    "forbidden": [
+      "card"
+    ],
+    "roles": {
+      "chart": "main",
+      "coin": "background"
+    }
+  },
+  {
+    "id": "cpu-174",
+    "group": "cpu-174",
+    "category": "constraints",
+    "text": "Сзади чемодан, на первом плане самолёт. Компас сюда не вписывается, убери его",
+    "must": [
+      [
+        "plane"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "plane",
+      "suitcase"
+    ],
+    "forbidden": [
+      "compass"
+    ],
+    "roles": {
+      "suitcase": "background",
+      "plane": "main"
+    }
+  },
+  {
+    "id": "cpu-175",
+    "group": "cpu-175",
+    "category": "constraints",
+    "text": "Покажите на первом плане компас и никаких самолётов",
+    "must": [
+      [
+        "compass"
+      ]
+    ],
+    "allowed": [
+      "compass"
+    ],
+    "forbidden": [
+      "plane"
+    ],
+    "roles": {
+      "compass": "main"
+    }
+  },
+  {
+    "id": "cpu-176",
+    "group": "cpu-176",
+    "category": "constraints",
+    "text": "Главный предмет — чемодан. Добавь к нему календарь, портфель сюда не надо",
+    "must": [
+      [
+        "suitcase"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "suitcase",
+      "calendar"
+    ],
+    "forbidden": [
+      "briefcase"
+    ],
+    "roles": {
+      "suitcase": "main"
+    }
+  },
+  {
+    "id": "cpu-177",
+    "group": "cpu-177",
+    "category": "constraints",
+    "text": "Убери ключ, на переднем плане остаётся щит",
+    "must": [
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "shield"
+    ],
+    "forbidden": [
+      "key"
+    ],
+    "roles": {
+      "shield": "main"
+    }
+  },
+  {
+    "id": "cpu-178",
+    "group": "cpu-178",
+    "category": "constraints",
+    "text": "Телефон фоном к ключу. Облако бы я отсюда выкинул",
+    "must": [
+      [
+        "key"
+      ],
+      [
+        "phone"
+      ]
+    ],
+    "allowed": [
+      "key",
+      "phone"
+    ],
+    "forbidden": [
+      "cloud"
+    ],
+    "roles": {
+      "key": "main",
+      "phone": "background"
+    }
+  },
+  {
+    "id": "cpu-179",
+    "group": "cpu-179",
+    "category": "constraints",
+    "text": "Чашка кофе на переднем плане и наушники на заднем, без будильника",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "headphones"
+    ],
+    "forbidden": [
+      "clock"
+    ],
+    "roles": {
+      "cup": "main",
+      "headphones": "background"
+    }
+  },
+  {
+    "id": "cpu-180",
+    "group": "cpu-180",
+    "category": "constraints",
+    "text": "Изобрази на переднем плане календарь. Про часы забудь",
+    "must": [
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "calendar"
+    ],
+    "forbidden": [
+      "clock"
+    ],
+    "roles": {
+      "calendar": "main"
+    }
+  },
+  {
+    "id": "cpu-181",
+    "group": "cpu-181",
+    "category": "constraints",
+    "text": "Поменяй цветы на чашку чая, книга пусть остаётся",
+    "must": [
+      [
+        "cup"
+      ],
+      [
+        "book"
+      ]
+    ],
+    "allowed": [
+      "cup",
+      "book"
+    ],
+    "forbidden": [
+      "flowers"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-182",
+    "group": "cpu-182",
+    "category": "constraints",
+    "text": "О безопасности электроники. Хочу чип и щит, не надо рисовать ключ",
+    "must": [
+      [
+        "chip"
+      ],
+      [
+        "shield"
+      ]
+    ],
+    "allowed": [
+      "chip",
+      "shield"
+    ],
+    "forbidden": [
+      "key"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-183",
+    "group": "cpu-183",
+    "category": "constraints",
+    "text": "Обложка про перелёт, без привычного чемодана и компаса",
+    "must": [
+      [
+        "plane"
+      ]
+    ],
+    "allowed": [
+      "plane"
+    ],
+    "forbidden": [
+      "suitcase",
+      "compass"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-184",
+    "group": "cpu-184",
+    "category": "constraints",
+    "text": "Для озарения обойдёмся без пазлов. Нужна только лампочка",
+    "must": [
+      [
+        "lamp"
+      ]
+    ],
+    "allowed": [
+      "lamp"
+    ],
+    "forbidden": [
+      "puzzle"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-185",
+    "group": "cpu-185",
+    "category": "constraints",
+    "text": "Вместо папки сделаем портфель в паре с авторучкой",
+    "must": [
+      [
+        "briefcase"
+      ],
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "briefcase",
+      "pen"
+    ],
+    "forbidden": [
+      "folder"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-186",
+    "group": "cpu-186",
+    "category": "constraints",
+    "text": "Уберите телефон и чашку, оставьте одни наушники",
+    "must": [
+      [
+        "headphones"
+      ]
+    ],
+    "allowed": [
+      "headphones"
+    ],
+    "forbidden": [
+      "phone",
+      "cup"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-187",
+    "group": "cpu-187",
+    "category": "constraints",
+    "text": "К поздравлению добавь конверт и букет, но не сертификат",
+    "must": [
+      [
+        "envelope"
+      ],
+      [
+        "flowers"
+      ]
+    ],
+    "allowed": [
+      "envelope",
+      "flowers"
+    ],
+    "forbidden": [
+      "diploma"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-188",
+    "group": "cpu-188",
+    "category": "constraints",
+    "text": "Тема искусственного интеллекта, только без изображения процессора или ноутбука",
+    "must": [
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "robot"
+    ],
+    "forbidden": [
+      "chip",
+      "laptop"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-189",
+    "group": "cpu-189",
+    "category": "constraints",
+    "text": "Пусть у кассы платят кредиткой, ни монет, ни кошелька не показываем",
+    "must": [
+      [
+        "card"
+      ]
+    ],
+    "allowed": [
+      "card"
+    ],
+    "forbidden": [
+      "coin",
+      "wallet"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-190",
+    "group": "cpu-190",
+    "category": "constraints",
+    "text": "Давай заменим календарь будильником",
+    "must": [
+      [
+        "clock"
+      ]
+    ],
+    "allowed": [
+      "clock"
+    ],
+    "forbidden": [
+      "calendar"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-191",
+    "group": "cpu-191",
+    "category": "constraints",
+    "text": "Не диплом, а кубок и мишень рядом",
+    "must": [
+      [
+        "trophy"
+      ],
+      [
+        "target"
+      ]
+    ],
+    "allowed": [
+      "trophy",
+      "target"
+    ],
+    "forbidden": [
+      "diploma"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-192",
+    "group": "cpu-192",
+    "category": "constraints",
+    "text": "Иллюстрация к статье о накоплениях. Без монет и кошельков, пожалуйста",
+    "must": [
+      [
+        "bank"
+      ]
+    ],
+    "allowed": [
+      "bank"
+    ],
+    "forbidden": [
+      "coin",
+      "wallet"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-193",
+    "group": "cpu-193",
+    "category": "constraints",
+    "text": "Портфель замени чемоданом, а компас не трогай",
+    "must": [
+      [
+        "compass"
+      ],
+      [
+        "suitcase"
+      ]
+    ],
+    "allowed": [
+      "compass",
+      "suitcase"
+    ],
+    "forbidden": [
+      "briefcase"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-194",
+    "group": "cpu-194",
+    "category": "constraints",
+    "text": "Папка в облаке. Убрать отсюда диаграмму",
+    "must": [
+      [
+        "folder"
+      ],
+      [
+        "cloud"
+      ]
+    ],
+    "allowed": [
+      "folder",
+      "cloud"
+    ],
+    "forbidden": [
+      "chart"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-195",
+    "group": "cpu-195",
+    "category": "constraints",
+    "text": "Хочу показать динамику продаж, но без любых денег, карт и копилок",
+    "must": [
+      [
+        "chart"
+      ]
+    ],
+    "allowed": [
+      "chart"
+    ],
+    "forbidden": [
+      "coin",
+      "wallet",
+      "card",
+      "bank"
+    ],
+    "roles": {}
+  },
+  {
+    "id": "cpu-196",
+    "group": "cpu-196",
+    "category": "constraints",
+    "text": "Книга с ручкой на переднем плане, а чашку отдай фону",
+    "must": [
+      [
+        "book"
+      ],
+      [
+        "cup"
+      ],
+      [
+        "pen"
+      ]
+    ],
+    "allowed": [
+      "book",
+      "cup",
+      "pen"
+    ],
+    "forbidden": [],
+    "roles": {
+      "book": "main",
+      "pen": "main",
+      "cup": "background"
+    }
+  },
+  {
+    "id": "cpu-197",
+    "group": "cpu-197",
+    "category": "constraints",
+    "text": "Главным назначь телефон, робота просто поставь рядом",
+    "must": [
+      [
+        "phone"
+      ],
+      [
+        "robot"
+      ]
+    ],
+    "allowed": [
+      "phone",
+      "robot"
+    ],
+    "forbidden": [],
+    "roles": {
+      "phone": "main"
+    }
+  },
+  {
+    "id": "cpu-198",
+    "group": "cpu-198",
+    "category": "constraints",
+    "text": "Кошелёк и ключ должны быть фоновыми объектами",
+    "must": [
+      [
+        "wallet"
+      ],
+      [
+        "key"
+      ]
+    ],
+    "allowed": [
+      "wallet",
+      "key"
+    ],
+    "forbidden": [],
+    "roles": {
+      "wallet": "background",
+      "key": "background"
+    }
+  },
+  {
+    "id": "cpu-199",
+    "group": "cpu-199",
+    "category": "constraints",
+    "text": "Цветы в главной роли, календарь оставь на заднем плане",
+    "must": [
+      [
+        "flowers"
+      ],
+      [
+        "calendar"
+      ]
+    ],
+    "allowed": [
+      "flowers",
+      "calendar"
+    ],
+    "forbidden": [],
+    "roles": {
+      "flowers": "main",
+      "calendar": "background"
+    }
+  },
+  {
+    "id": "cpu-200",
+    "group": "cpu-200",
+    "category": "constraints",
+    "text": "Мишень на переднем плане, фрагменты пазла уходят в фон",
+    "must": [
+      [
+        "target"
+      ],
+      [
+        "puzzle"
+      ]
+    ],
+    "allowed": [
+      "target",
+      "puzzle"
+    ],
+    "forbidden": [],
+    "roles": {
+      "target": "main",
+      "puzzle": "background"
+    }
+  },
+  {
+    "id": "cpu-201",
+    "group": "cpu-201",
+    "category": "reject",
+    "text": "Медная дверная ручка с узором в виде львиной головы",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-202",
+    "group": "cpu-202",
+    "category": "reject",
+    "text": "Нужно показать, как затягивают гайку разводным ключом",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-203",
+    "group": "cpu-203",
+    "category": "reject",
+    "text": "Из-под камня бьёт холодный ключ",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-204",
+    "group": "cpu-204",
+    "category": "reject",
+    "text": "Скрипичный ключ в начале нотной строки",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-205",
+    "group": "cpu-205",
+    "category": "reject",
+    "text": "Карты для игры в преферанс разложены веером",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-206",
+    "group": "cpu-206",
+    "category": "reject",
+    "text": "Подбери контурную карту Республики Карелия",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-207",
+    "group": "cpu-207",
+    "category": "reject",
+    "text": "Конверт для новорождённого на выписку из роддома",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-208",
+    "group": "cpu-201",
+    "category": "reject",
+    "text": "На карточку товара нужны две ручки от шкафа",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-209",
+    "group": "cpu-209",
+    "category": "reject",
+    "text": "График смен продавцов в виде таблицы с именами сотрудников",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-210",
+    "group": "cpu-210",
+    "category": "reject",
+    "text": "Глиняная свинка для сада, самая обычная фигурка",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-211",
+    "group": "cpu-211",
+    "category": "reject",
+    "text": "Щит баскетбольный с кольцом и сеткой",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-212",
+    "group": "cpu-212",
+    "category": "reject",
+    "text": "Рекламный щит у поворота на трассе",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-213",
+    "group": "cpu-213",
+    "category": "reject",
+    "text": "Нужна иллюстрация к рецепту домашних чипсов из свёклы",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-214",
+    "group": "cpu-214",
+    "category": "reject",
+    "text": "Кружок художественной гимнастики для дошкольниц",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-215",
+    "group": "cpu-215",
+    "category": "reject",
+    "text": "Нарисуй связку стручков жгучего перца сорта «Колокольчик»",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-216",
+    "group": "cpu-216",
+    "category": "reject",
+    "text": "Медицинская капельница со штативом и зажимом на трубке",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-217",
+    "group": "cpu-217",
+    "category": "reject",
+    "text": "Детские ручки в тёплых вязаных варежках",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-218",
+    "group": "cpu-218",
+    "category": "reject",
+    "text": "Прошу показать в разрезе ламповый усилитель для гитары",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-219",
+    "group": "cpu-219",
+    "category": "reject",
+    "text": "Папка с сыном чистят снег во дворе, оба в ушанках",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-220",
+    "group": "cpu-220",
+    "category": "reject",
+    "text": "В кадре туристический спальный мешок у палатки",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-221",
+    "group": "cpu-221",
+    "category": "reject",
+    "text": "Три кита плывут сквозь стаю мелкой рыбы",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-222",
+    "group": "cpu-222",
+    "category": "reject",
+    "text": "Для фермерского рынка ищу изображение корзинки спелых груш",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-223",
+    "group": "cpu-223",
+    "category": "reject",
+    "text": "Покажите на одной картинке отвёртку и пару шурупов",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-224",
+    "group": "cpu-224",
+    "category": "reject",
+    "text": "На обложку альбома хочется поставить старый патефон",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-225",
+    "group": "cpu-225",
+    "category": "reject",
+    "text": "Горный серпантин и красный кабриолет на крутом повороте",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-226",
+    "group": "cpu-226",
+    "category": "reject",
+    "text": "Веточка рябины в снегу, на ней сидит снегирь",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-227",
+    "group": "cpu-227",
+    "category": "reject",
+    "text": "Два человека играют в настольный теннис",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-228",
+    "group": "cpu-228",
+    "category": "reject",
+    "text": "Ломтик арбуза с парой чёрных косточек",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-229",
+    "group": "cpu-229",
+    "category": "reject",
+    "text": "Мне бы стопку чистых тарелок и вилку",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-230",
+    "group": "cpu-230",
+    "category": "reject",
+    "text": "Сделай мне бобра с бревном в зубах",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-231",
+    "group": "cpu-231",
+    "category": "reject",
+    "text": "Как выглядит северное сияние из маленькой деревни",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-232",
+    "group": "cpu-232",
+    "category": "reject",
+    "text": "Нужен фасад театра с колоннами для афиши",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-233",
+    "group": "cpu-233",
+    "category": "reject",
+    "text": "Хочу вязаный шарф на полосатой кошке",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-234",
+    "group": "cpu-234",
+    "category": "reject",
+    "text": "Не хватает изображения бирюзового велосипеда",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-235",
+    "group": "cpu-235",
+    "category": "reject",
+    "text": "Тесто подошло! Пора формировать булочки",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-236",
+    "group": "cpu-236",
+    "category": "reject",
+    "text": "Набросок морской ракушки на песке",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-237",
+    "group": "cpu-237",
+    "category": "reject",
+    "text": "Кипит чайник на газовой плите. В кадре только эти два предмета",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-238",
+    "group": "cpu-238",
+    "category": "reject",
+    "text": "Эмблема для студии керамики, кувшин на гончарном круге",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-239",
+    "group": "cpu-239",
+    "category": "reject",
+    "text": "Женский силуэт в длинном плаще под зонтом",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-240",
+    "group": "cpu-240",
+    "category": "reject",
+    "text": "Подбери картинку к инструкции по замене колеса",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-241",
+    "group": "cpu-241",
+    "category": "reject",
+    "text": "Буква «Ж», выложенная из деревянных спичек",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-242",
+    "group": "cpu-242",
+    "category": "reject",
+    "text": "Хочу увидеть, как устроена коробка передач изнутри",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-243",
+    "group": "cpu-243",
+    "category": "reject",
+    "text": "Пусть будут только два шестигранных игральных кубика",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-244",
+    "group": "cpu-244",
+    "category": "reject",
+    "text": "Нашли под ёлкой следы зайца",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-245",
+    "group": "cpu-245",
+    "category": "reject",
+    "text": "Приоткрытый ящик комода с аккуратно сложенными носками",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-246",
+    "group": "cpu-246",
+    "category": "reject",
+    "text": "Обложка к статье про пользу растяжки для спины",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-247",
+    "group": "cpu-247",
+    "category": "reject",
+    "text": "Добавь сюда белые шахматные фигуры на чёрном",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-248",
+    "group": "cpu-248",
+    "category": "reject",
+    "text": "Стиральная машинка и бельё на верёвке",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-249",
+    "group": "cpu-249",
+    "category": "reject",
+    "text": "Кадр из вагонного окна, мимо проносится берёзовая роща",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  },
+  {
+    "id": "cpu-250",
+    "group": "cpu-250",
+    "category": "reject",
+    "text": "В центре свадебный торт с фигурками жениха и невесты",
+    "must": [],
+    "allowed": [],
+    "forbidden": [],
+    "roles": {}
+  }
+]
