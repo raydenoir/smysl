@@ -1,0 +1,32 @@
+{
+  "split": "dev",
+  "model": "Xenova/multilingual-e5-base",
+  "revision": "1ec9243030a27d1a115d5c340572074c125b58b2",
+  "node": "v22.20.0",
+  "firstRequestWithLocalWeightsMs": 1203.46,
+  "serialUncached": {
+    "requests": 20,
+    "concurrency": 1,
+    "elapsedMs": 231.21,
+    "p50Ms": 9.84,
+    "p95Ms": 20.56,
+    "burstRps": 86.5
+  },
+  "serialCached": {
+    "requests": 20,
+    "concurrency": 1,
+    "elapsedMs": 22.92,
+    "p50Ms": 0.93,
+    "p95Ms": 2.24,
+    "burstRps": 872.76
+  },
+  "parallelUncached": {
+    "requests": 20,
+    "concurrency": 4,
+    "elapsedMs": 198.96,
+    "p50Ms": 36.45,
+    "p95Ms": 52.03,
+    "burstRps": 100.52
+  },
+  "processPeakRssMiB": 643.26
+}

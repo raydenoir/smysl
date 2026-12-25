@@ -5,16 +5,19 @@ import { join } from 'node:path';
 import { parsePrompt } from '../../server/prompt-objects.mjs';
 import { createInterpretProvider } from '../../server/providers.mjs';
 import { semanticMiddleware } from '../../server/semantic-plugin.mjs';
-import { MODEL, MODEL_REVISION } from '../../server/semantic.mjs';
+import { encoders } from '../../server/learning/encoder.mjs';
+import selection from '../../server/learning/selection.json' with { type: 'json' };
 import dev from '../../tests/fixtures/ideas-dev.json' with { type: 'json' };
 
-// Require the on-disk snapshot used by createLocalEncoder's local_files_only branch.
+// The first request includes loading the local snapshot but no network download.
+const ranker = process.argv.includes('--ranker');
+const { model, revision } = encoders[ranker ? selection.id : 'mini'];
 const cache = process.env.MODEL_CACHE_DIR || '.cache/models';
 for (const name of ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx']) {
-  const file = await stat(join(cache, MODEL, MODEL_REVISION, name));
+  const file = await stat(join(cache, model, revision, name));
   if (!file.isFile() || !file.size) throw Error(`Incomplete local model: ${name}`);
 }
-const provider = createInterpretProvider({ INTERPRET_PROVIDER: 'local', MODEL_CACHE_DIR: cache });
+const provider = createInterpretProvider({ INTERPRET_PROVIDER: ranker ? 'ranker' : 'local', MODEL_CACHE_DIR: cache });
 
 // Exclude literal-only requests. Sample across the ordered categories, with
 // disjoint inputs for the two uncached runs and identical inputs for the replay.
@@ -46,7 +49,9 @@ async function burst(inputs, concurrency) {
       });
       if (!response.ok) throw Error(`Inference returned HTTP ${response.status}`);
       const result = await response.json();
-      if (!Array.isArray(result.matches)) throw Error('Invalid inference response');
+      if (!Array.isArray(result.matches) || result.method !== (ranker ? 'ranker' : 'hybrid-v3')) {
+        throw Error('Unexpected inference response');
+      }
       times.push(performance.now() - start);
     }
   }
@@ -66,7 +71,7 @@ async function burst(inputs, concurrency) {
 }
 
 const report = {
-  split: 'dev', model: MODEL, revision: MODEL_REVISION, node: process.version,
+  split: 'dev', model, revision, node: process.version,
   firstRequestWithLocalWeightsMs: (await burst([first], 1)).p50Ms,
   serialUncached: await burst(serial, 1),
   serialCached: await burst(serial, 1),
@@ -75,5 +80,6 @@ const report = {
   processPeakRssMiB: round(process.resourceUsage().maxRSS / 1024),
 };
 await mkdir('.cache/evaluation', { recursive: true });
-await writeFile('.cache/evaluation/load.json', JSON.stringify(report, null, 2) + '\n');
+const output = ranker ? 'load-ranker.json' : 'load.json';
+await writeFile(join('.cache/evaluation', output), JSON.stringify(report, null, 2) + '\n');
 console.log(report);
