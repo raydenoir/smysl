@@ -1,0 +1,48 @@
+{
+  "scaleVersion": 2,
+  "title": "Защита облачных данных",
+  "prompt": "Защита облачных данных",
+  "width": 1200,
+  "height": 800,
+  "detail": "L",
+  "palette": {
+    "key": "mint",
+    "name": "Мятная свежесть",
+    "background": [
+      "#BEEBEB",
+      "#80DADA",
+      "#5ABEBE",
+      "#181817"
+    ],
+    "objects": [
+      "#FFD4F2",
+      "#6D7BFC",
+      "#B6C6FE",
+      "#FFFFFF"
+    ]
+  },
+  "layout": "balanced",
+  "background": true,
+  "backgroundTexture": true,
+  "backgroundPattern": "circles",
+  "layers": [
+    {
+      "id": "cloud-1",
+      "key": "shield",
+      "role": "main",
+      "x": 0.7163089058989199,
+      "y": 0.40730544578244093,
+      "size": 1.978910843511807,
+      "rotation": 0
+    },
+    {
+      "id": "cloud-2",
+      "key": "cloud",
+      "role": "main",
+      "x": 0.28541188613891627,
+      "y": 0.572905445782441,
+      "size": 1.978910843511807,
+      "rotation": 0
+    }
+  ]
+}

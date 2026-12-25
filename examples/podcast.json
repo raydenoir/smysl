@@ -1,0 +1,48 @@
+{
+  "scaleVersion": 2,
+  "title": "Подкаст за чашкой кофе",
+  "prompt": "Подкаст за чашкой кофе",
+  "width": 1200,
+  "height": 800,
+  "detail": "L",
+  "palette": {
+    "key": "violet",
+    "name": "Сиреневый день",
+    "background": [
+      "#D7CDF5",
+      "#AA9BF0",
+      "#7864D7",
+      "#181817"
+    ],
+    "objects": [
+      "#F9ECB0",
+      "#F9A3AA",
+      "#FFE3E1",
+      "#FFFFFF"
+    ]
+  },
+  "layout": "balanced",
+  "background": true,
+  "backgroundTexture": true,
+  "backgroundPattern": "circles",
+  "layers": [
+    {
+      "id": "podcast-1",
+      "key": "cup",
+      "role": "background",
+      "x": 0.7692980304837301,
+      "y": 0.2754244258811452,
+      "size": 2.0228980993675347,
+      "rotation": 0
+    },
+    {
+      "id": "podcast-2",
+      "key": "headphones",
+      "role": "main",
+      "x": 0.2931479543228328,
+      "y": 0.6243101900632464,
+      "size": 2.0228980993675347,
+      "rotation": 0
+    }
+  ]
+}

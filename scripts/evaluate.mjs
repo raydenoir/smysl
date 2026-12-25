@@ -4,7 +4,7 @@ import { createInterpreter, encode, MODEL, MODEL_REVISION } from '../server/sema
 import { objectNames } from '../server/concepts.mjs';
 
 const ideas = JSON.parse(
-  await readFile(new URL('../evaluation/ideas.json', import.meta.url), 'utf8'),
+  await readFile(new URL('../benchmarks/legacy/ideas.json', import.meta.url), 'utf8'),
 );
 const server = await createServer({
   configFile: false,

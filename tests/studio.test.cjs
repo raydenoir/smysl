@@ -312,7 +312,7 @@ test('insertion after a single coin and duplication near an edge keep the whole 
 });
 
 test('published example projects reproduce their SVG exports using original vector sources',()=>{
-  const names=['education-album','team-square','savings-square'];
+  const names=['education-album','team-square','savings-square','vacation','podcast','cloud'];
   for(const name of names) {
     const scene=JSON.parse(fs.readFileSync(path.join(root,'examples',name+'.json'),'utf8'));
     const text=fs.readFileSync(path.join(root,'examples',name+'.svg'),'utf8');
