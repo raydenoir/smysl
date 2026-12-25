@@ -48,10 +48,10 @@ test('list exclusions stop at contrast, commands or case changes and override re
     ['Без монет, смартфона и наушников, но с книгой', ['book'], ['coin', 'phone', 'headphones']],
     ['Без лампы, книга и ручка', ['book', 'pen'], ['lamp']],
     ['Никаких кошельков, вместо монеты добавь папку', ['folder'], ['wallet', 'coin']],
-    ['Без копилок и кошельков, с телефоном', ['phone'], ['wallet']],
+    ['Без копилок и кошельков, с телефоном', ['phone'], ['bank', 'wallet']],
     ['Не лампа, а цветы', ['flowers'], ['lamp']],
     ['Не добавляй телефон и букет, оставь папку', ['folder'], ['phone', 'flowers']],
-    ['Нужна только книга, без денег', ['book'], ['coin', 'wallet']],
+    ['Нужна только книга, без денег', ['book'], ['coin', 'wallet', 'bank', 'card']],
     ['Книга и лампа. Лампу не используй', ['book'], ['lamp']],
     ['Книга и ручка, лампу не добавляй', ['book', 'pen'], ['lamp']],
     ['Не нужны никакие лампы и книги', [], ['lamp', 'book']],
@@ -64,7 +64,7 @@ test('list exclusions stop at contrast, commands or case changes and override re
     ['Книга и будильник, телефон не подходит', ['book', 'clock'], ['phone']],
     ['Без писем и документов', [], ['envelope', 'folder']],
     ['Не нужны ни кошелёк, ни монеты', [], ['wallet', 'coin']],
-    ['Без денежных символов', [], ['coin', 'wallet']],
+    ['Без денежных символов', [], ['coin', 'wallet', 'bank', 'card']],
   ]) {
     const parsed = parsePrompt(prompt);
     assert.deepEqual(parsed.included, included, prompt);

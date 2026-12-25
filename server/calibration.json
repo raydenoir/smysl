@@ -1,0 +1,25 @@
+{
+  "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+  "pipeline": "417764e7960009e1f9132bb65ce66572a378b2cba8939e70ba777427ae5a3c45",
+  "calibration": "5833c993cd29dc8b5b460532d8dab3ceee4854e0bbb88b2f73062e90a3e8a13d",
+  "n": 172,
+  "total": 210,
+  "baseRate": 0.726744186,
+  "target": 0.1,
+  "min": 20,
+  "threshold": 0.8,
+  "bias": 3.185438606,
+  "weights": {
+    "literalShare": -0.103898847,
+    "unresolved": 0.956044659,
+    "cueShare": -0.070286187,
+    "words": -0.884230986,
+    "count": -0.400568369,
+    "bans": 0.212572254,
+    "background": 0.608170342,
+    "score": 0.561344337,
+    "nearest": -0.25643798,
+    "margin": 1.702949181,
+    "competitor": -1.361222136
+  }
+}

@@ -7,7 +7,7 @@ const normalize = text => text.toLowerCase().replaceAll('ё', 'е').replace(/[^\
 export function validateCases(cases, reserved = []) {
   const ids = new Set(), texts = new Set(reserved.map(normalize));
   assert.ok(cases.length, 'Empty evaluation split');
-  for (const { id, text, category, group, must, allowed, forbidden } of cases) {
+  for (const { id, text, category, group, must, allowed, forbidden, roles = {} } of cases) {
     assert.ok(id && !ids.has(id) && group && categories.includes(category), id);
     assert.ok(text.trim().length && text.length <= 200 && !texts.has(normalize(text)), `Duplicate or invalid prompt: ${id}`);
     ids.add(id);
@@ -17,6 +17,9 @@ export function validateCases(cases, reserved = []) {
     }
     assert.ok(must.every(options => options.length && options.every(key => allowed.includes(key))), id);
     assert.ok(forbidden.every(key => !allowed.includes(key)), id);
+    for (const [key, role] of Object.entries(roles)) {
+      assert.ok(must.some(opts => opts.length === 1 && opts.includes(key)) && ['background','main'].includes(role), id);
+    }
     assert.equal(category === 'reject', must.length === 0, id);
     assert.equal(category === 'reject', allowed.length === 0, id);
     if (category === 'multi') assert.ok(must.length >= 2, id);
@@ -31,11 +34,14 @@ export function judge(row, { matches, confidence }) {
   const missed = row.must.filter(options => !options.some(key => keys.includes(key)));
   const extra = keys.filter(key => !row.allowed.includes(key));
   const violations = keys.filter(key => row.forbidden.includes(key));
+  const roles = Object.entries(row.roles ?? {});
+  const roleErrors = roles.filter(([key, role]) => matches.find(m => m.key === key)?.role !== role).map(([key]) => key);
   return {
+    roles: roles.length, roleErrors, background: matches.filter(m => m.role === 'background').map(m => m.key),
     id: row.id, category: row.category, group: row.group, keys, missed, extra, violations,
     required: row.must.length, hasBan: row.forbidden.length > 0,
     automatic: !!keys.length && confidence === 'confident',
-    pass: !missed.length && !extra.length && !violations.length,
+    pass: !missed.length && !extra.length && !violations.length && !roleErrors.length,
   };
 }
 
@@ -52,6 +58,7 @@ export function summarize(rows) {
   const hits = sum(rows, r => r.pass);
   return {
     n: rows.length, hits, strict: ratio(hits, rows.length),
+    roles: sum(rows, r => r.roles), roleErrors: sum(rows, r => r.roleErrors.length),
     recall: ratio(required - sum(rows, r => r.missed.length), required),
     precision: ratio(proposed - sum(rows, r => r.extra.length), proposed),
     rejected: sum(negatives, r => r.pass), negatives: negatives.length,

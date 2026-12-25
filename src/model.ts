@@ -1,4 +1,5 @@
 import { parsePrompt } from '../server/prompt-objects.mjs';
+import { items as collection } from '../server/collection.json';
 import { lexicalKeys } from '../server/topics.mjs';
 import { DEFAULT_FORMAT, MAX_LAYER_POSITION, MAX_SCENE_SCALE, MIN_SCENE_SCALE, fitLayers, fitPlacedLayers, layerBounds, positionLayers, scaleLayers, type CompositionFormat } from './layout';
 
@@ -23,6 +24,7 @@ export const OBJECTS = [
   { key: 'clock', name: 'Будильник', tags: 'будильник часы время срок расписание дедлайн таймер clock alarm time' },
   { key: 'envelope', name: 'Конверт', tags: 'конверт письмо почта открытка приглашение рассылка envelope mail letter' },
   { key: 'target', name: 'Мишень', tags: 'мишень стрела цель успех достижение результат target goal' },
+  ...collection,
 ] as const;
 export const PALETTES: Palette[] = [
   { key: 'violet', name: 'Сиреневый день', background: ['#D7CDF5','#AA9BF0','#7864D7','#181817'], objects: ['#F9ECB0','#F9A3AA','#FFE3E1','#FFFFFF'] },
@@ -85,6 +87,7 @@ const NAME_ALIASES: Record<string, readonly string[]> = {
   pen: ['ручка', 'ручки'], wallet: ['кошелек', 'кошельки', 'портмоне'],
   clock: ['будильник', 'будильники', 'часы'], envelope: ['конверт', 'конверты'],
   target: ['мишень', 'мишени'],
+  ...Object.fromEntries(collection.map(o => [o.key, o.aliases])),
 };
 // Names are deliberately resolved separately from metaphor associations.
 export function parseObjectNames(text: string) {

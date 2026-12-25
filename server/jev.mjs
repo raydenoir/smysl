@@ -1,9 +1,11 @@
 import { concepts as original, objectNames, literalInterpretation } from './concepts.mjs';
 import { excludedObjects } from './prompt-objects.mjs';
+import collection from './collection.json' with { type: 'json' };
 
 const endpoint = 'https://api.typesafe.ai/v1/systemone';
 const concepts = [
   ...original,
+  ...collection.items.map(({ key, label }) => ({ key, label, phrases: [], support: [] })),
   { key: 'clock', label: 'время и расписание', phrases: ['Успеть к сроку, проснуться вовремя.'], support: [] },
   { key: 'envelope', label: 'письма и почта', phrases: ['Получить письмо, отправить приглашение.'], support: [] },
   { key: 'target', label: 'цели и результат', phrases: ['Добиться желаемого, попасть точно в цель.'], support: [] },
@@ -41,7 +43,7 @@ export function createJevInterpreter({ apiKey, model = 'jev-latest', request = f
       || Object.values(theme.probabilities).some(p => p > theme.probabilities[theme.choice] + 1e-6)) {
       throw new Error('Сервис вернул некорректный подбор.');
     }
-    const result = { source: 'semantic', confidence: 'tentative', matches: [] };
+    const result = { source: 'semantic', method: 'jev', confidence: 'tentative', matches: [] };
     if (theme.choice === 'none' || fits.noul < .65) return result;
     const concept = concepts[Number(theme.choice.slice('concept_'.length))];
     if (excluded.has(concept.key)) return result;

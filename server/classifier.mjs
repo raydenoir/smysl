@@ -3,7 +3,10 @@ import { concepts } from './concepts.mjs';
 
 export const examples = [
   ...Object.entries(training).flatMap(([key, texts]) => texts.map(text => ({ key, text }))),
-  ...concepts.flatMap(({ key, phrases }) => phrases.map(text => ({ key, text }))),
+  // The ten-object baseline predates the savings and career classes.
+  ...concepts.flatMap(({ key, phrases }) => phrases.map(text => ({
+    key: /создавать запас|денежный резерв/.test(text) ? 'bank' : /Строить карьеру/.test(text) ? 'briefcase' : key, text,
+  }))),
 ];
 
 export function cosine(a, b) {

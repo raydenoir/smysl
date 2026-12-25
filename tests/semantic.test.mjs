@@ -106,7 +106,9 @@ test('both providers keep every explicitly named object in request order', async
   const jev = createJevInterpreter({ request: () => assert.fail('Literal requests do not need the API') });
   for (const analyzer of [local, jev]) {
     const result = await analyzer.interpret(prompt);
-    assert.equal(result.confidence, 'confident');
+    // A literal match can still have a role or scope error. The local
+    // calibrator may require confirmation while Jev's literal shortcut does not.
+    assert.equal(result.confidence, analyzer === local ? 'tentative' : 'confident');
     assert.deepEqual(result.matches.map(match => match.key), ['book', 'coin', 'headphones']);
     assert.ok(result.matches.every(match => !match.supporting));
   }

@@ -107,6 +107,618 @@
       "svgGeometry": {
         "viewBox": "0 0 375 348"
       }
+    },
+    {
+      "key": "laptop",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/laptop.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 1222 1044"
+      }
+    },
+    {
+      "key": "laptop",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/laptop.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 1222 1044"
+      }
+    },
+    {
+      "key": "laptop",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/laptop.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 611 522"
+      }
+    },
+    {
+      "key": "laptop",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/laptop.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 611 522"
+      }
+    },
+    {
+      "key": "chip",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/chip.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 698 414"
+      }
+    },
+    {
+      "key": "chip",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/chip.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 698 414"
+      }
+    },
+    {
+      "key": "chip",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/chip.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 349 207"
+      }
+    },
+    {
+      "key": "chip",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/chip.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 349 207"
+      }
+    },
+    {
+      "key": "cloud",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/cloud.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 760 550"
+      }
+    },
+    {
+      "key": "cloud",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/cloud.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 760 550"
+      }
+    },
+    {
+      "key": "cloud",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/cloud.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 380 275"
+      }
+    },
+    {
+      "key": "cloud",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/cloud.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 380 275"
+      }
+    },
+    {
+      "key": "robot",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/robot.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 598 702"
+      }
+    },
+    {
+      "key": "robot",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/robot.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 598 702"
+      }
+    },
+    {
+      "key": "robot",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/robot.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 299 351"
+      }
+    },
+    {
+      "key": "robot",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/robot.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 299 351"
+      }
+    },
+    {
+      "key": "briefcase",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/briefcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 834 794"
+      }
+    },
+    {
+      "key": "briefcase",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/briefcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 834 794"
+      }
+    },
+    {
+      "key": "briefcase",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/briefcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 417 397"
+      }
+    },
+    {
+      "key": "briefcase",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/briefcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 417 397"
+      }
+    },
+    {
+      "key": "diploma",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/diploma.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 750 494"
+      }
+    },
+    {
+      "key": "diploma",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/diploma.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 750 494"
+      }
+    },
+    {
+      "key": "diploma",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/diploma.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 375 247"
+      }
+    },
+    {
+      "key": "diploma",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/diploma.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 375 247"
+      }
+    },
+    {
+      "key": "trophy",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/trophy.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 708 716"
+      }
+    },
+    {
+      "key": "trophy",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/trophy.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 708 716"
+      }
+    },
+    {
+      "key": "trophy",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/trophy.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 354 358"
+      }
+    },
+    {
+      "key": "trophy",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/trophy.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 354 358"
+      }
+    },
+    {
+      "key": "card",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/card.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 680 362"
+      }
+    },
+    {
+      "key": "card",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/card.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 680 362"
+      }
+    },
+    {
+      "key": "card",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/card.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 340 181"
+      }
+    },
+    {
+      "key": "card",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/card.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 340 181"
+      }
+    },
+    {
+      "key": "bank",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/bank.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 764 646"
+      }
+    },
+    {
+      "key": "bank",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/bank.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 764 646"
+      }
+    },
+    {
+      "key": "bank",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/bank.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 382 323"
+      }
+    },
+    {
+      "key": "bank",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/bank.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 382 323"
+      }
+    },
+    {
+      "key": "chart",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/chart.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 786 946"
+      }
+    },
+    {
+      "key": "chart",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/chart.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 786 946"
+      }
+    },
+    {
+      "key": "chart",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/chart.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 393 473"
+      }
+    },
+    {
+      "key": "chart",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/chart.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 393 473"
+      }
+    },
+    {
+      "key": "plane",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/plane.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 1104 740"
+      }
+    },
+    {
+      "key": "plane",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/plane.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 1104 740"
+      }
+    },
+    {
+      "key": "plane",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/plane.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 552 370"
+      }
+    },
+    {
+      "key": "plane",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/plane.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 552 370"
+      }
+    },
+    {
+      "key": "compass",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/compass.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 628 424"
+      }
+    },
+    {
+      "key": "compass",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/compass.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 628 424"
+      }
+    },
+    {
+      "key": "compass",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/compass.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 314 212"
+      }
+    },
+    {
+      "key": "compass",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/compass.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 314 212"
+      }
+    },
+    {
+      "key": "suitcase",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/suitcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 656 1046"
+      }
+    },
+    {
+      "key": "suitcase",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/suitcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 656 1046"
+      }
+    },
+    {
+      "key": "suitcase",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/suitcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 328 523"
+      }
+    },
+    {
+      "key": "suitcase",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/suitcase.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 328 523"
+      }
+    },
+    {
+      "key": "shield",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/shield.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 732 678"
+      }
+    },
+    {
+      "key": "shield",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/shield.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 732 678"
+      }
+    },
+    {
+      "key": "shield",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/shield.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 366 339"
+      }
+    },
+    {
+      "key": "shield",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/shield.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 366 339"
+      }
+    },
+    {
+      "key": "key",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/key.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 612 336"
+      }
+    },
+    {
+      "key": "key",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/key.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 612 336"
+      }
+    },
+    {
+      "key": "key",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/key.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 306 168"
+      }
+    },
+    {
+      "key": "key",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/key.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 306 168"
+      }
+    },
+    {
+      "key": "cup",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/cup.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 674 448"
+      }
+    },
+    {
+      "key": "cup",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/cup.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 674 448"
+      }
+    },
+    {
+      "key": "cup",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/cup.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 337 224"
+      }
+    },
+    {
+      "key": "cup",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/cup.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 337 224"
+      }
+    },
+    {
+      "key": "calendar",
+      "size": "L",
+      "role": "main",
+      "path": "assets/L/main/calendar.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 828 734"
+      }
+    },
+    {
+      "key": "calendar",
+      "size": "L",
+      "role": "background",
+      "path": "assets/L/background/calendar.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 828 734"
+      }
+    },
+    {
+      "key": "calendar",
+      "size": "S",
+      "role": "main",
+      "path": "assets/S/main/calendar.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 414 367"
+      }
+    },
+    {
+      "key": "calendar",
+      "size": "S",
+      "role": "background",
+      "path": "assets/S/background/calendar.svg",
+      "svgGeometry": {
+        "viewBox": "0 0 414 367"
+      }
     }
   ]
 }

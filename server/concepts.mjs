@@ -1,4 +1,5 @@
 import { parsePrompt } from './prompt-objects.mjs';
+import collection from './collection.json' with { type: 'json' };
 
 // Semantic descriptions and supporting objects refer only to the source library.
 export const concepts = [
@@ -19,6 +20,7 @@ export const objectNames = {
   book: 'Книга', phone: 'Телефон', puzzle: 'Пазлы', coin: 'Монета', headphones: 'Наушники',
   lamp: 'Лампа', flowers: 'Цветы', folder: 'Папка', pen: 'Ручка', wallet: 'Кошелёк',
   clock: 'Будильник', envelope: 'Конверт', target: 'Мишень',
+  ...Object.fromEntries(collection.items.map(o => [o.key, o.name])),
 };
 
 

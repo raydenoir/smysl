@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { objectNames } from './concepts.mjs';
 import { examples, trainClassifier } from './classifier.mjs';
 import { topicConstraints } from './topics.mjs';
+import collection from './collection.json' with { type: 'json' };
+import { attributes, decision } from './confidence.mjs';
 export { cosine } from './classifier.mjs';
 import { parsePrompt } from './prompt-objects.mjs';
 export { excludedObjects, namedObjects } from './prompt-objects.mjs';
@@ -44,6 +46,7 @@ export function createLocalEncoder(cacheDir) {
 export const encode = createLocalEncoder(process.env.MODEL_CACHE_DIR);
 
 const descriptions = {
+  ...Object.fromEntries(collection.items.map(({ key, label }) => [key, label])),
   book: 'Книга передаёт интерес к чтению, учёбе и новым знаниям.',
   phone: 'Телефон помогает показать общение на расстоянии и цифровые сервисы.',
   headphones: 'Наушники напоминают о звуке и возможности отгородиться от шума.',
@@ -98,7 +101,7 @@ function candidates(parsed, rankings, useCues, catalog) {
       if (hasExcludedCue && !separateClause) continue;
     }
     const strength = score + .25 * nearest + (cue ? .62 : 0);
-    matches.push({ key, strength, cue, confident: cue ? margin > .05 || score > .25 : margin > .30 && score > .56 });
+    matches.push({ key, strength, cue, score, margin, nearest, confident: cue ? margin > .05 || score > .25 : margin > .30 && score > .56 });
   }
   matches.sort((a, b) => b.strength - a.strength);
   const selected = [];
@@ -113,7 +116,7 @@ function candidates(parsed, rankings, useCues, catalog) {
   return selected.slice(0, Math.min(3, 6 - included.length));
 }
 
-export function createInterpreter(embedding = encode, { useCues = true, catalog } = {}) {
+export function createInterpreter(embedding = encode, { useCues = true, catalog, calibrate = useCues && !catalog } = {}) {
   const samples = catalog ? examples.filter(s => s.key === 'none' || catalog.has(s.key)) : examples;
   let classifier;
   const cache = new Map();
@@ -129,15 +132,17 @@ export function createInterpreter(embedding = encode, { useCues = true, catalog 
     if (cache.has(text)) return structuredClone(cache.get(text));
     const parsed = parsePrompt(text, catalog);
     const { included, background, only, topic } = parsed;
-    if (included.length > 6) return { source: 'semantic', confidence: 'tentative', matches: [] };
+    if (included.length > 6) return { result: { source: 'semantic', method: 'hybrid-v2', confidence: 'tentative', matches: [] } };
     const matches = included.map(key => ({
       key, name: objectNames[key], role: background.has(key) ? 'background' : 'main',
       reason: background.has(key) ? 'Вы попросили поместить этот объект на фон.' : 'Этот объект прямо назван в замысле.',
       supporting: false,
     }));
     let confident = true;
+    let selected = [], rankings;
     if (topic && !only && included.length < 6 && /[a-zа-я]/.test(topic)) {
-      const selected = candidates(parsed, await rank(topic), useCues, catalog);
+      rankings = await rank(topic);
+      selected = candidates(parsed, rankings, useCues, catalog);
       for (const { key, cue, confident: strong } of selected) {
         confident &&= strong;
         const reason = cue && cue.word.length <= 50 ? `«${cue.word}» — ${cue.label}. ${descriptions[key]}` : descriptions[key];
@@ -145,19 +150,25 @@ export function createInterpreter(embedding = encode, { useCues = true, catalog 
       }
       if (!selected.length) confident = false;
     }
-    const result = { source: 'semantic', confidence: confident && matches.length ? 'confident' : 'tentative', matches };
+    const features = attributes(text, parsed, selected, rankings?.[0]);
+    const legacy = confident && !!matches.length;
+    const { p, automatic } = calibrate && matches.length ? decision(features) : { automatic: legacy };
+    const result = { source: 'semantic', method: 'hybrid-v2', confidence: automatic ? 'confident' : 'tentative', matches };
+    const analysis = { result, features, legacy, p };
     if (cache.size >= 100) cache.delete(cache.keys().next().value);
-    cache.set(text, result);
-    return structuredClone(result);
+    cache.set(text, analysis);
+    return structuredClone(analysis);
+  }
+  function analyze(prompt) {
+    // Serial inference bounds CPU and memory. Identical queued requests hit the cache.
+    const next = queue.then(() => run(prompt));
+    queue = next.catch(() => {});
+    return next;
   }
   return {
     async rank(prompt) { return (await rank(prompt))[0].filter(r => r.key !== 'none'); },
-    interpret(prompt) {
-      // Serial inference bounds CPU and memory. Identical queued requests hit the cache.
-      const next = queue.then(() => run(prompt));
-      queue = next.catch(() => {});
-      return next;
-    },
+    analyze,
+    async interpret(prompt) { return (await analyze(prompt)).result; },
   };
 }
 

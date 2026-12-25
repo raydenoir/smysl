@@ -5,7 +5,9 @@ import { interpreter } from '../../server/semantic.mjs';
 
 // Downstream integration only. A successful export says nothing about whether
 // a set was relevant or an illustration was visually pleasing.
-const rows = JSON.parse(await readFile(new URL('../../tests/fixtures/ideas-holdout.json', import.meta.url), 'utf8'));
+const split = process.argv[2] ?? 'blind';
+assert.ok(['blind', 'holdout', 'dev'].includes(split));
+const rows = JSON.parse(await readFile(new URL('../../tests/fixtures/ideas-' + split + '.json', import.meta.url), 'utf8'));
 const vite = await createServer({
   configFile: false, server: { middlewareMode: true, watch: null, hmr: false }, appType: 'custom',
 });

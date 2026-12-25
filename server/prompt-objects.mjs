@@ -10,7 +10,18 @@ for (const [key, stem] of [
   ['phone', 'телефон'], ['phone', 'смартфон'], ['puzzle', 'пазл'],
   ['phone', 'айфон'], ['phone', 'мобильник'],
   ['flowers', 'букет'], ['lamp', 'светильник'], ['envelope', 'конверт'],
+  ['laptop','ноут'], ['laptop','компьютер'], ['chip','чип'], ['chip','процессор'],
+  ['robot','робот'], ['diploma','диплом'], ['diploma','сертификат'], ['plane','самолет'],
+  ['plane','авиалайнер'], ['compass','компас'], ['suitcase','чемодан'], ['shield','щит'],
 ]) register(key, stem, ' а у е ом ы ов ам ами ах', 'а ов');
+for (const [key, stem] of [['laptop','ноутбук'], ['chart','график'], ['trophy','кубк']])
+  register(key, stem, ' а у е ом и ов ам ами ах', 'а ов');
+register('key','ключ',' а у е ом и ей ам ами ах','а ей');
+register('wallet','бумажник',' а у е ом и ов ам ами ах','а ов');
+register('cloud','облак','о а у е ом ов ам ами ах','а ов');
+register('trophy','трофе','й я ю е ем и ев ям ями ях','я ев');
+for (const [key, stem] of [['briefcase','портфел'], ['calendar','календар']])
+  register(key, stem, 'ь я ю е ем и ей ям ями ях', 'я ей');
 register('headphones', 'наушник', ' а у е ом и ов ам ами ах', 'а ов');
 register('book', 'учебник', ' а у е ом и ов ам ами ах', 'а ов');
 register('clock', 'будильник', ' а у е ом и ов ам ами ах', 'а ов');
@@ -19,9 +30,11 @@ register('target', 'мишен', 'ь и ью ей ям ями ях', 'и ей');
 for (const [key, stem] of [
   ['book', 'книг'], ['book', 'книжк'], ['folder', 'папк'], ['pen', 'ручк'],
   ['phone', 'мобилк'], ['lamp', 'лампочк'], ['coin', 'монетк'],
+  ['bank','копилк'], ['card','кредитк'], ['cup','чашк'], ['cup','кружк'],
 ]) register(key, stem, 'а и у е ой ою ам ами ах', 'и');
 for (const [key, stem] of [
   ['coin', 'монет'], ['lamp', 'ламп'], ['headphones', 'гарнитур'],
+  ['chip','микросхем'], ['diploma','грамот'], ['card','карт'], ['chart','диаграмм'],
 ]) register(key, stem, ' а ы у е ой ою ам ами ах', ' ы');
 register('wallet', 'кошельк', 'а у е ом и ов ам ами ах', 'а ов');
 register('flowers', 'цвет', 'ы ов ам ами ах ка ку ке ком ки ков кам ками ках', 'ов ка ков');
@@ -29,6 +42,7 @@ for (const [key, word] of [
   ['book', 'книг'], ['book', 'книжек'], ['folder', 'папок'], ['pen', 'ручек'], ['phone', 'мобилок'],
   ['lamp', 'лампочек'], ['coin', 'монеток'], ['wallet', 'кошелек'], ['wallet', 'портмоне'],
   ['flowers', 'цветок'], ['flowers', 'flower'], ['headphones', 'headphone'],
+  ['trophy','кубок'], ['bank','копилок'], ['card','кредиток'], ['cup','чашек'], ['cup','кружек'],
 ]) register(key, word, '', '');
 
 // Singular «час» and «часа» are durations. Plural «часы» is ambiguous.
@@ -49,6 +63,12 @@ function tokenize(prompt, catalog) {
     const nearby = words.slice(Math.max(0, i - 4), i).reverse().join(' ').split(/[,;.!?]/)[0]
       + ' ' + words.slice(i + 1, i + 5).join(' ').split(/[,;.!?]/)[0];
     if (key === 'clock' && word.startsWith('час') && timeUnit(words, i)) key = undefined;
+    if (key === 'pen' && /(?:^| )(сковород|кастрюл|чайник|холодильник|съемн|коляск|чашк)/.test(nearby)) key = undefined;
+    if (key === 'card' && /(?:^| )(географ|картограф|страны|мира|местност|город|дорог|маршрут|сокровищ|путешеств|играль|таро|мастей|колод|памяти|сим |звездн|метро|настольн|погоды)/.test(nearby)) key = undefined;
+    if (key === 'chart' && word.startsWith('график') && /(?:^| )(работ|смен|прием|дежур|рейсов|отпуск|гибк|распис|посещен|движен)/.test(nearby)) key = undefined;
+    if (key === 'key' && /(?:^| )(скрипич|музыкальн|нотн|гаечн|разводн|родник|воды|бьет|забила?|забили|журавлин|успех|побед|понимани)/.test(nearby)) key = undefined;
+    if (key === 'cup' && word.startsWith('кружк') && /(?:^| )(детск|шахмат|вокал|танц|рисован|лепки|школьн|по интересам)/.test(nearby)) key = undefined;
+    if (key === 'briefcase' && /(?:^| )(инвестиц|акций|облигаций|бумаг)/.test(nearby)) key = undefined;
     if (key === 'pen' && (words[i - 1] === 'до' || /(?:^| )(двер|оконн|окн|шкаф|комод|кран|выдвижн|сумк|чемодан|кружк|малыш|ребенк)/.test(nearby))) key = undefined;
     if (key === 'envelope' && /(?:^| )(новорожден|выписк|младен|коляск|зимн|пелен)/.test(nearby)) key = undefined;
     if (key === 'flowers' && /^цвет(ов|ами|ах)$/.test(word)
@@ -58,9 +78,9 @@ function tokenize(prompt, catalog) {
   });
 }
 
-const negative = /^(без|кроме|вместо|никак(их|ой|ого)|ни|убрать|убери(те)?|удали(те|ть)?|исключи(те|ть)?|замени(те|ть)?|поменяй(те)?|избегай(те)?)$/;
+const negative = /^(без|кроме|вместо|никак(их|ой|ого)|ни|убрать|убери(те)?|убираем|отменяем|вычеркни(те)?|удали(те|ть|м)?|исключи(те|ть|м)?|замени(те|ть|м|ла|л)?|поменяй(те)?|избегай(те)?|лишн(ий|яя|ие|ее))$/;
 const commands = new Set([
-  'добавь', 'добавляй', 'используй', 'покажи', 'показывай', 'поставь', 'оставь', 'включи', 'включай',
+  'добавь', 'добавляй', 'используй', 'покажи', 'показывай', 'поставь', 'оставь', 'включи', 'включай', 'берём', 'берем', 'оставляем', 'нужен',
   'бери', 'рисуй', 'помести', 'возьми', 'размести', 'ставь', 'вставляй', 'сделай', 'собери', 'нарисуй', 'изобрази',
 ].flatMap(word => [word, word + 'те']));
 function isCommand(word) {
@@ -87,7 +107,7 @@ function excludeList(tokens, start, step, excluded, checkCase) {
     if ((found || start !== i) && checkCase && token.key && !token.indirect && !genitive.has(token.word) && !/^[a-z]+$/.test(token.word)) break;
     if (token.key) excluded.add(token.key);
     else {
-      excluded.add('coin'); excluded.add('wallet');
+      for (const key of ['coin', 'wallet', 'bank', 'card']) excluded.add(key);
       if (/^(денежн|финансов[а-я])/.test(token.word) && /^(символ|образ|тем|знак|атрибут|элемент|мотив)/.test(tokens[i + step]?.word)) i += step;
     }
     found = true;
@@ -127,9 +147,29 @@ function applyExclusions(tokens) {
     if (word === 'не' && verb) start++;
     if (['про', 'о', 'об', ':'].includes(tokens[start]?.word)) start++;
     const genitiveList = /^(без|вместо|кроме|никак)/.test(word);
-    const found = excludeList(tokens, start, 1, excluded, genitiveList)
-      || (!genitiveList && (verb || word !== 'не') && excludeList(tokens, i - 1, -1, excluded, false));
-    if (found) for (let j = i; j < start; j++) tokens[j].skip = true;
+    let before = i - 1;
+    while (/^(я|мы|бы|тоже|здесь|тут|уже|больше|лучше|пожалуй|—|-)$/.test(tokens[before]?.word)) before--;
+    // A short locative adjunct may separate the subject from its rejection.
+    if (!tokens[before]?.key && (/^лишн|^убер|^удал/.test(word) || verb)) {
+      for (let j = before; j >= Math.max(0, i - 5) && !link.test(tokens[j].word); j--) {
+        if (tokens[j].key || /^[.;!?]$/.test(tokens[j].word)) break;
+        if (/^(из|в|на|с|для)$/.test(tokens[j].word) && tokens[j - 1]?.key) { before = j - 1; break; }
+      }
+    }
+    const replacement = /^замени/.test(word) && tokens[before]?.key;
+    const found = (!replacement && excludeList(tokens, start, 1, excluded, genitiveList))
+      || (!genitiveList && (verb || word !== 'не') && excludeList(tokens, before, -1, excluded, false));
+    if (found) {
+      for (let j = i; j < start; j++) tokens[j].skip = true;
+      if (tokens[before]?.skip) {
+        for (let j = before + 1; j < i; j++) tokens[j].skip = true;
+        let left = before;
+        while (tokens[left - 1]?.skip) left--;
+        if (tokens[left - 1]?.word === 'с' && /^(идею|вариант|версию)$/.test(tokens[left - 2]?.word)) {
+          tokens[left - 1].skip = tokens[left - 2].skip = true;
+        }
+      }
+    }
     else if (word === 'не' && ['про', 'о', 'об'].includes(tokens[i + 1]?.word)) {
       const end = tokens.findIndex((t, j) => j >= start && /^(а|но|[,;.!?])$/.test(t.word));
       for (let j = i; j < (end < 0 ? tokens.length : end); j++) {
@@ -147,11 +187,12 @@ function markRoles(tokens) {
   for (let i = 0; i < tokens.length; i++) {
     if (tokens[i].skip) continue;
     const phrase = tokens.slice(i, i + 4).map(t => t.word).join(' ');
-    const role = /^(на (?:заднем( плане)?|задний план|фоне|фон)|в качестве фона|как фон|фонов[а-я]+|фоном|фон)(?= |$)/.exec(phrase)?.[0];
+    const role = /^(на (?:втором плане|второй план|заднем( плане)?|задний план|фоне|фон)|в качестве фона|как фон|фонов[а-я]+|фоном|фон|позади|сзади)(?= |$)/.exec(phrase)?.[0];
     if (!role) continue;
     const end = i + role.split(' ').length;
     const before = /^[—–:-]$/.test(tokens[i - 1]?.word) || isCommand(tokens[i - 1]?.word) ? i - 2 : i - 1;
-    const after = /^[—–:-]$/.test(tokens[end]?.word) ? end + 1 : end;
+    let after = end;
+    while (/^(?:[—–:-]|пусть|будет|будут|поместить|оставить|нужна|нужен|банковск[а-я]+)$/.test(tokens[after]?.word) || isCommand(tokens[after]?.word)) after++;
     const target = tokens[after]?.key ? after : before;
     if (tokens[target]?.key) {
       if (!tokens[target].skip) background.add(tokens[target].key);
@@ -182,7 +223,8 @@ export function parsePrompt(prompt, catalog) {
       only = tokens[i + 1].skip = true;
       continue;
     }
-    if ((included.length || !words.length) && (instruction.test(word) || isCommand(word))) continue;
+    if ((included.length || !words.length) && (instruction.test(word) || isCommand(word)
+      || /^(банковск|кредитн|дебетов|делово|дорожны|платежн)/.test(word) && tokens[i + 1]?.key)) continue;
     words.push(word);
   }
   if (words.length !== tokens.length) {
