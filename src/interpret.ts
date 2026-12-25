@@ -1,7 +1,7 @@
 import { OBJECTS } from './model';
 import type { Role } from './model';
 
-const methods = ['hybrid-v2', 'hybrid-v3', 'ranker', 'jev'] as const;
+const methods = ['hybrid-v2', 'hybrid-v3', 'ranker', 'cpu-v5', 'jev'] as const;
 
 export interface Interpretation {
   source: 'semantic' | 'lexical';

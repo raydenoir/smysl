@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ch-001", "group": "ch-001", "category": "multi",
+    "text": "Что послушать, чтобы подтянуть разговорный испанский?",
+    "must": [["book"], ["headphones"]], "allowed": ["book", "headphones"], "forbidden": []
+  },
+  {
+    "id": "ch-002", "group": "ch-002", "category": "multi",
+    "text": "Почему в полёте пропадает сотовая связь?",
+    "must": [["phone"], ["plane"]], "allowed": ["phone", "plane"], "forbidden": []
+  },
+  {
+    "id": "ch-003", "group": "ch-003", "category": "multi",
+    "text": "Как командная работа помогла новичкам выиграть чемпионат",
+    "must": [["puzzle"], ["trophy"]], "allowed": ["puzzle", "trophy", "target"], "forbidden": []
+  },
+  {
+    "id": "ch-004", "group": "ch-004", "category": "multi",
+    "text": "Как менялась доходность облигаций за пять лет",
+    "must": [["coin", "wallet"], ["chart"]], "allowed": ["coin", "wallet", "chart"], "forbidden": []
+  },
+  {
+    "id": "ch-005", "group": "ch-005", "category": "multi",
+    "text": "Под какую музыку легче просыпаться?",
+    "must": [["headphones"], ["clock"]], "allowed": ["headphones", "clock"], "forbidden": []
+  },
+  {
+    "id": "ch-006", "group": "ch-006", "category": "multi",
+    "text": "Почему лучшие идеи приходят за кофе?",
+    "must": [["lamp"], ["cup"]], "allowed": ["lamp", "cup"], "forbidden": []
+  },
+  {
+    "id": "ch-007", "group": "ch-007", "category": "multi",
+    "text": "Как отправить живые розы по почте?",
+    "must": [["flowers"], ["envelope"]], "allowed": ["flowers", "envelope"], "forbidden": []
+  },
+  {
+    "id": "ch-008", "group": "ch-008", "category": "multi",
+    "text": "Как уберечь договоры от посторонних глаз",
+    "must": [["folder"], ["shield", "key"]], "allowed": ["folder", "shield", "key"], "forbidden": []
+  },
+  {
+    "id": "ch-009", "group": "ch-009", "category": "multi",
+    "text": "Зачем я веду дневник накоплений",
+    "must": [["pen", "book"], ["bank", "wallet", "coin"]], "allowed": ["pen", "book", "bank", "wallet", "coin"], "forbidden": []
+  },
+  {
+    "id": "ch-010", "group": "ch-010", "category": "multi",
+    "text": "Как уложиться в отпускной бюджет",
+    "must": [["wallet", "coin"], ["suitcase", "plane"]], "allowed": ["wallet", "coin", "suitcase", "plane", "bank"], "forbidden": []
+  },
+  {
+    "id": "ch-011", "group": "ch-011", "category": "multi",
+    "text": "Что делать, если опаздываешь на собеседование?",
+    "must": [["clock"], ["briefcase"]], "allowed": ["clock", "briefcase"], "forbidden": []
+  },
+  {
+    "id": "ch-012", "group": "ch-012", "category": "multi",
+    "text": "Нейросеть отвечает на письма клиентов",
+    "must": [["envelope"], ["robot"]], "allowed": ["envelope", "robot", "pen"], "forbidden": []
+  },
+  {
+    "id": "ch-013", "group": "ch-013", "category": "multi",
+    "text": "Почему спортсмены записывают цели от руки?",
+    "must": [["target"], ["pen"]], "allowed": ["target", "pen", "trophy"], "forbidden": []
+  },
+  {
+    "id": "ch-014", "group": "ch-014", "category": "multi",
+    "text": "Какие цели поставить себе на удалёнке?",
+    "must": [["laptop"], ["target"]], "allowed": ["laptop", "target", "briefcase"], "forbidden": []
+  },
+  {
+    "id": "ch-015", "group": "ch-015", "category": "multi",
+    "text": "Во сколько обойдётся запуск завода полупроводников?",
+    "must": [["chip"], ["coin", "wallet"]], "allowed": ["chip", "coin", "wallet", "briefcase"], "forbidden": []
+  },
+  {
+    "id": "ch-016", "group": "ch-016", "category": "multi",
+    "text": "Кому разрешить доступ к резервным копиям?",
+    "must": [["cloud"], ["key", "shield"]], "allowed": ["cloud", "key", "shield", "folder"], "forbidden": []
+  },
+  {
+    "id": "ch-017", "group": "ch-017", "category": "multi",
+    "text": "Как искусственный интеллект решает головоломки",
+    "must": [["robot"], ["puzzle"]], "allowed": ["robot", "puzzle", "lamp"], "forbidden": []
+  },
+  {
+    "id": "ch-018", "group": "ch-018", "category": "multi",
+    "text": "Куда свернуть на карьерной развилке?",
+    "must": [["briefcase"], ["compass"]], "allowed": ["briefcase", "compass"], "forbidden": []
+  },
+  {
+    "id": "ch-019", "group": "ch-019", "category": "multi",
+    "text": "Пионы на выпускной",
+    "must": [["diploma"], ["flowers"]], "allowed": ["diploma", "flowers", "book"], "forbidden": []
+  },
+  {
+    "id": "ch-020", "group": "ch-020", "category": "multi",
+    "text": "Чья идея взяла гран-при на конкурсе изобретений?",
+    "must": [["trophy"], ["lamp"]], "allowed": ["trophy", "lamp"], "forbidden": []
+  },
+  {
+    "id": "ch-021", "group": "ch-021", "category": "multi",
+    "text": "Переводы по номеру мобильного",
+    "must": [["card", "wallet"], ["phone"]], "allowed": ["card", "wallet", "phone", "coin"], "forbidden": []
+  },
+  {
+    "id": "ch-022", "group": "ch-022", "category": "multi",
+    "text": "Как накопить на учёбу детей",
+    "must": [["bank", "coin", "wallet"], ["book", "diploma"]], "allowed": ["bank", "coin", "wallet", "book", "diploma"], "forbidden": []
+  },
+  {
+    "id": "ch-023", "group": "ch-023", "category": "multi",
+    "text": "Статистика сбоев хостинга за год",
+    "must": [["chart"], ["cloud"]], "allowed": ["chart", "cloud"], "forbidden": []
+  },
+  {
+    "id": "ch-024", "group": "ch-024", "category": "multi",
+    "text": "Как меньше тратить на авиабилеты",
+    "must": [["plane"], ["wallet", "coin"]], "allowed": ["plane", "wallet", "coin", "bank", "card"], "forbidden": []
+  },
+  {
+    "id": "ch-025", "group": "ch-025", "category": "multi",
+    "text": "Планируем маршрут по дням",
+    "must": [["compass"], ["calendar"]], "allowed": ["compass", "calendar", "suitcase", "pen"], "forbidden": []
+  },
+  {
+    "id": "ch-026", "group": "ch-026", "category": "multi",
+    "text": "Отпуск без наличных — где пройдёт оплата?",
+    "must": [["suitcase", "plane"], ["card"]], "allowed": ["suitcase", "plane", "card", "wallet"], "forbidden": []
+  },
+  {
+    "id": "ch-027", "group": "ch-027", "category": "multi",
+    "text": "Что защищает электронику от скачков напряжения?",
+    "must": [["shield"], ["chip"]], "allowed": ["shield", "chip", "laptop"], "forbidden": []
+  },
+  {
+    "id": "ch-028", "group": "ch-028", "category": "multi",
+    "text": "Кому открыт доступ к электронным аттестатам?",
+    "must": [["key", "shield"], ["diploma"]], "allowed": ["key", "shield", "diploma", "folder"], "forbidden": []
+  },
+  {
+    "id": "ch-029", "group": "ch-029", "category": "multi",
+    "text": "Кофейный перерыв на удалёнке",
+    "must": [["cup"], ["laptop"]], "allowed": ["cup", "laptop", "briefcase"], "forbidden": []
+  },
+  {
+    "id": "ch-030", "group": "ch-030", "category": "multi",
+    "text": "В какие даты принимают документы на визу?",
+    "must": [["calendar"], ["folder"]], "allowed": ["calendar", "folder", "clock", "suitcase", "plane"], "forbidden": []
+  },
+  {
+    "id": "ch-031", "group": "ch-031", "category": "figurative",
+    "text": "Сон подождёт, пока я не узнаю, чем кончится глава",
+    "must": [["book"]], "allowed": ["book"], "forbidden": []
+  },
+  {
+    "id": "ch-032", "group": "ch-032", "category": "figurative",
+    "text": "Два гудка — и мама снова рядом",
+    "must": [["phone"]], "allowed": ["phone", "flowers"], "forbidden": []
+  },
+  {
+    "id": "ch-033", "group": "ch-033", "category": "figurative",
+    "text": "Как сплотить тех, кто тянет одеяло на себя?",
+    "must": [["puzzle"]], "allowed": ["puzzle"], "forbidden": []
+  },
+  {
+    "id": "ch-034", "group": "ch-034", "category": "figurative",
+    "text": "Дивиденды капают, пока я сплю",
+    "must": [["coin"]], "allowed": ["coin", "wallet", "bank"], "forbidden": []
+  },
+  {
+    "id": "ch-035", "group": "ch-035", "category": "figurative",
+    "text": "Какой плейлист заглушит соседский ремонт?",
+    "must": [["headphones"]], "allowed": ["headphones"], "forbidden": []
+  },
+  {
+    "id": "ch-036", "group": "ch-036", "category": "figurative",
+    "text": "И тут меня осенило, прямо посреди очереди",
+    "must": [["lamp"]], "allowed": ["lamp"], "forbidden": []
+  },
+  {
+    "id": "ch-037", "group": "ch-037", "category": "figurative",
+    "text": "Весна распустилась на подоконнике",
+    "must": [["flowers"]], "allowed": ["flowers"], "forbidden": []
+  },
+  {
+    "id": "ch-038", "group": "ch-038", "category": "figurative",
+    "text": "Как укротить бумажный хаос на антресолях",
+    "must": [["folder"]], "allowed": ["folder"], "forbidden": []
+  },
+  {
+    "id": "ch-039", "group": "ch-039", "category": "figurative",
+    "text": "Страх чистого листа у начинающего автора",
+    "must": [["pen", "book"]], "allowed": ["pen", "book"], "forbidden": []
+  },
+  {
+    "id": "ch-040", "group": "ch-040", "category": "figurative",
+    "text": "Куда утекает половина зарплаты?",
+    "must": [["wallet", "coin"]], "allowed": ["wallet", "coin", "chart"], "forbidden": []
+  },
+  {
+    "id": "ch-041", "group": "ch-041", "category": "figurative",
+    "text": "Как «ещё пять минуточек» превратились в два часа сна",
+    "must": [["clock"]], "allowed": ["clock"], "forbidden": []
+  },
+  {
+    "id": "ch-042", "group": "ch-042", "category": "figurative",
+    "text": "Почтовый ящик ломится от спама",
+    "must": [["envelope"]], "allowed": ["envelope", "shield"], "forbidden": []
+  },
+  {
+    "id": "ch-043", "group": "ch-043", "category": "figurative",
+    "text": "Первая же стрела угодила точно в яблочко",
+    "must": [["target"]], "allowed": ["target", "trophy"], "forbidden": []
+  },
+  {
+    "id": "ch-044", "group": "ch-044", "category": "figurative",
+    "text": "Код, который стыдно показывать даже коту",
+    "must": [["laptop"]], "allowed": ["laptop"], "forbidden": []
+  },
+  {
+    "id": "ch-045", "group": "ch-045", "category": "figurative",
+    "text": "Почему процессор греется как печка?",
+    "must": [["chip"]], "allowed": ["chip", "laptop"], "forbidden": []
+  },
+  {
+    "id": "ch-046", "group": "ch-046", "category": "figurative",
+    "text": "Диск сгорел, а семейные снимки уцелели на сервере",
+    "must": [["cloud"]], "allowed": ["cloud", "folder", "shield"], "forbidden": []
+  },
+  {
+    "id": "ch-047", "group": "ch-047", "category": "figurative",
+    "text": "Когда нейросеть с умным видом несёт чепуху",
+    "must": [["robot"]], "allowed": ["robot"], "forbidden": []
+  },
+  {
+    "id": "ch-048", "group": "ch-048", "category": "figurative",
+    "text": "Как не сесть в лужу на первом собеседовании",
+    "must": [["briefcase"]], "allowed": ["briefcase"], "forbidden": []
+  },
+  {
+    "id": "ch-049", "group": "ch-049", "category": "figurative",
+    "text": "За плечами пять лет учёбы, впереди выпускной",
+    "must": [["diploma"]], "allowed": ["diploma", "book"], "forbidden": []
+  },
+  {
+    "id": "ch-050", "group": "ch-050", "category": "figurative",
+    "text": "Из аутсайдеров в чемпионы за один сезон",
+    "must": [["trophy"]], "allowed": ["trophy", "target"], "forbidden": []
+  },
+  {
+    "id": "ch-051", "group": "ch-051", "category": "figurative",
+    "text": "Банкомат проглотил карту. Что теперь?",
+    "must": [["card"]], "allowed": ["card", "wallet"], "forbidden": []
+  },
+  {
+    "id": "ch-052", "group": "ch-052", "category": "figurative",
+    "text": "С каждой получки понемногу в заначку",
+    "must": [["bank", "wallet", "coin"]], "allowed": ["bank", "wallet", "coin"], "forbidden": []
+  },
+  {
+    "id": "ch-053", "group": "ch-053", "category": "figurative",
+    "text": "О чём молчит статистика посещений?",
+    "must": [["chart"]], "allowed": ["chart"], "forbidden": []
+  },
+  {
+    "id": "ch-054", "group": "ch-054", "category": "figurative",
+    "text": "Вылет отложили, и я застрял в транзитной зоне",
+    "must": [["plane"]], "allowed": ["plane", "clock", "suitcase"], "forbidden": []
+  },
+  {
+    "id": "ch-055", "group": "ch-055", "category": "figurative",
+    "text": "Как не заблудиться в лесу, если тропу замело?",
+    "must": [["compass"]], "allowed": ["compass"], "forbidden": []
+  },
+  {
+    "id": "ch-056", "group": "ch-056", "category": "figurative",
+    "text": "Весь гардероб в одном чемодане",
+    "must": [["suitcase"]], "allowed": ["suitcase", "plane"], "forbidden": []
+  },
+  {
+    "id": "ch-057", "group": "ch-057", "category": "figurative",
+    "text": "Страховка как спасательный круг для хозяев дачи",
+    "must": [["shield"]], "allowed": ["shield"], "forbidden": []
+  },
+  {
+    "id": "ch-058", "group": "ch-058", "category": "figurative",
+    "text": "Пароль опять вылетел из головы",
+    "must": [["key"]], "allowed": ["key", "shield"], "forbidden": []
+  },
+  {
+    "id": "ch-059", "group": "ch-059", "category": "figurative",
+    "text": "До первого глотка эспрессо я ещё сплю",
+    "must": [["cup"]], "allowed": ["cup"], "forbidden": []
+  },
+  {
+    "id": "ch-060", "group": "ch-060", "category": "figurative",
+    "text": "Календарь забит под завязку, а я ничего не успеваю",
+    "must": [["calendar"]], "allowed": ["calendar", "clock"], "forbidden": []
+  }
+]

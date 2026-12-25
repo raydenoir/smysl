@@ -1,0 +1,132 @@
+{
+  "report": {
+    "hash": "71e6f1ce688ef366a08817edb26cd404fa896be95ca5f184120afa25d1a2bcff",
+    "n": 250,
+    "groups": 233,
+    "training": 2265,
+    "selection": 150,
+    "controlVsTraining": {
+      "exact": 0,
+      "near": 0
+    },
+    "controlVsPrevious": {
+      "exact": 0,
+      "near": 0
+    },
+    "selectionVsTraining": {
+      "exact": 0,
+      "near": 0
+    },
+    "challengeVsAll": {
+      "exact": 0,
+      "near": 0
+    }
+  },
+  "chosen": "cpu",
+  "development": [
+    {
+      "name": "lexical",
+      "hits": 115,
+      "single": 26,
+      "figurative": 16,
+      "multi": 28,
+      "constraints": 20,
+      "reject": 25
+    },
+    {
+      "name": "v3",
+      "hits": 119,
+      "single": 26,
+      "figurative": 22,
+      "multi": 28,
+      "constraints": 20,
+      "reject": 23
+    },
+    {
+      "name": "e5",
+      "hits": 127,
+      "single": 27,
+      "figurative": 25,
+      "multi": 29,
+      "constraints": 20,
+      "reject": 26
+    },
+    {
+      "name": "slots",
+      "hits": 124,
+      "single": 26,
+      "figurative": 16,
+      "multi": 28,
+      "constraints": 29,
+      "reject": 25
+    },
+    {
+      "name": "semantic",
+      "hits": 133,
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 19,
+      "reject": 29,
+      "config": {
+        "threshold": 0.5,
+        "extra": 0.7,
+        "literal": 0.2,
+        "countWeight": 0,
+        "guard": true,
+        "blend": 0.5,
+        "relations": false
+      }
+    },
+    {
+      "name": "cpu",
+      "hits": 142,
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 28,
+      "reject": 29,
+      "config": {
+        "threshold": 0.5,
+        "extra": 0.7,
+        "literal": 0.2,
+        "countWeight": 0,
+        "guard": true,
+        "blend": 0.5,
+        "relations": false
+      }
+    }
+  ],
+  "checksums": {
+    "benchmarks/cpu/protocol.md": "f9e1c02f7a881a6b2e557149a6c7872703b0abe94d1b708765058cdec5da9e28",
+    "benchmarks/locked/freeze.json": "ece7a21547403eb9d9325b93036923abc01fc45f38a88b578c677fdedead9c72",
+    "server/providers.mjs": "aee9388a543ba60e428b4a6fb4d5032620141ba7f120fcaa69cc3f4797e3c158",
+    "scripts/learning/data.mjs": "aae07a1753268e70adf5e799ae73bb85734683405a233f3fd3cf2aa67b1ce2a0",
+    "scripts/learning/fit.py": "de5f69cee426313a4ec3fea3fe05bb25dc03e23bc3473bcf62742889635d6a0e",
+    "tests/fixtures/ideas-cpu-challenge.json": "6ecb3eeaa6d851d959bc52473ad7642e73e787b780f457306e133846ee0dc278",
+    "tests/fixtures/ideas-selection.json": "c65d3c030a706703c3736592067bf071603a2726fc19f3d82e4074e05e5c4ebb",
+    "server/cpu/ranker.json": "55a78f335e58e30dc6b5d11ade1a50d1b975c6a072dc69c76447f4ca7f83690b",
+    "server/cpu/selection.json": "0b8fd1067d1a20ffdbfe04040f1b50d50a4e827d61ebdd91b165df6b0391e2f6",
+    "server/cpu/slots.json": "5654958bf4c99dc73220bdd3afe865f584aef778b36445d4f55aa711aaf066c3",
+    "server/cpu/relations.json": "4b8344c8d9023b007218f3bb6e26c653fd2533c0bced31199fb25c1e416b0102",
+    "server/cpu/ambiguity.json": "d30aa8c934052be526314712b3be755f819e5a69163bd91b9fd2df4a05de8cec",
+    "server/cpu/predict.mjs": "b355bec18597858675a7a85e694af936a82a1e11751a4227e1542317155f06b2",
+    "server/cpu/encode.mjs": "184e06028e2493604111afbde378559dec20ec2e1d6d1dd81b6d5c319ea980c1",
+    "server/cpu/slots.mjs": "a9f8e9e24c916c1316fc0891ab2f956acf2d3635775372acf4dca5adff348847",
+    "server/cpu/pool.mjs": "8a2e2e71e5a9a698d253b4f960cb02bd1922a30ffe95f0869ca1f9a1553eb43f",
+    "server/cpu/count.mjs": "323abd3ddc71f9153255b4d6d406d2853d63b16d98430dbada696feca97dbdae",
+    "scripts/cpu/syntax.mjs": "60e3cefbfb428f22ea56d7b47eb1806ecfa26431c1e1e5595584e7cefde7f0b8",
+    "scripts/cpu/syntax.py": "ed9bbd9482587ee557d27d3e96c06209c9e2355d70222476ebf92277771ae3f4",
+    "scripts/cpu/fit_tokens.py": "7445b8d8d52ef78abf7837aac3d63a7fc0560bdac6264149fe117713885cc0cf",
+    "scripts/cpu/count.mjs": "e8e8a97dad1cc9556f76a27501a948e8f59ea9103d4e43ffe951cad33cd76632",
+    "scripts/cpu/extract.mjs": "69bd49c818f85561e46777a11a3daa4cadc8c1ad104338172b83b0cf61dfa41b",
+    "scripts/cpu/prepare.mjs": "d6ddf0f081b197db912fc5f49ac1f94ba33647abde5d233cd6184ca6524ffe98",
+    "scripts/cpu/data.mjs": "6457c48d1b6225c08257f3da2f0ccce9e91791e488b4a4f363a69efecaaadd79",
+    "scripts/cpu/train.mjs": "043080d09c2ddcae50e34bd7331acf270729e09dce7c166a3048e0d1c3b312b7",
+    "scripts/cpu/develop.mjs": "51957afe8f1fbfefc51c29da618f26be1196c30321956950f320983c729e3812",
+    "scripts/cpu/overlap.mjs": "c822d94fb57c1cdad72d24108d78716b8943d91cd5bf6de33a24600ba98b4ef6",
+    "scripts/cpu/audit.mjs": "33e19a2e8a5a0893b57f7c2b697942a9071116b06e5eb52f74a30eab1c659e58",
+    "scripts/cpu/evaluate.mjs": "ed97f88cacdd92418d9ad222d6f79fbe474185f400ba91464c1b6f8316d33ce6",
+    "scripts/cpu/freeze.mjs": "840dc93a23e354da5c04f6bb6473c7cbf06612cb68137ea6fdf9176210e61788"
+  }
+}

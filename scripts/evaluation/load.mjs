@@ -6,12 +6,11 @@ import { parsePrompt } from '../../server/prompt-objects.mjs';
 import { createInterpretProvider } from '../../server/providers.mjs';
 import { semanticMiddleware } from '../../server/semantic-plugin.mjs';
 import { encoders } from '../../server/learning/encoder.mjs';
-import selection from '../../server/learning/selection.json' with { type: 'json' };
 import dev from '../../tests/fixtures/ideas-dev.json' with { type: 'json' };
 
 // The first request includes loading the local snapshot but no network download.
 const ranker = process.argv.includes('--ranker');
-const { model, revision } = encoders[ranker ? selection.id : 'mini'];
+const { model, revision } = encoders[ranker ? 'e5' : 'mini'];
 const cache = process.env.MODEL_CACHE_DIR || '.cache/models';
 for (const name of ['config.json', 'tokenizer.json', 'tokenizer_config.json', 'onnx/model_quantized.onnx']) {
   const file = await stat(join(cache, model, revision, name));
@@ -49,7 +48,7 @@ async function burst(inputs, concurrency) {
       });
       if (!response.ok) throw Error(`Inference returned HTTP ${response.status}`);
       const result = await response.json();
-      if (!Array.isArray(result.matches) || result.method !== (ranker ? 'ranker' : 'hybrid-v3')) {
+      if (!Array.isArray(result.matches) || result.method !== (ranker ? 'cpu-v5' : 'hybrid-v3')) {
         throw Error('Unexpected inference response');
       }
       times.push(performance.now() - start);

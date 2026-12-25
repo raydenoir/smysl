@@ -1,0 +1,81 @@
+{
+  "chosen": "cpu",
+  "trials": 1732,
+  "models": [
+    {
+      "name": "lexical",
+      "hits": 115,
+      "single": 26,
+      "figurative": 16,
+      "multi": 28,
+      "constraints": 20,
+      "reject": 25
+    },
+    {
+      "name": "v3",
+      "hits": 119,
+      "single": 26,
+      "figurative": 22,
+      "multi": 28,
+      "constraints": 20,
+      "reject": 23
+    },
+    {
+      "name": "e5",
+      "hits": 127,
+      "single": 27,
+      "figurative": 25,
+      "multi": 29,
+      "constraints": 20,
+      "reject": 26
+    },
+    {
+      "name": "slots",
+      "hits": 124,
+      "single": 26,
+      "figurative": 16,
+      "multi": 28,
+      "constraints": 29,
+      "reject": 25
+    },
+    {
+      "name": "semantic",
+      "hits": 133,
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 19,
+      "reject": 29,
+      "config": {
+        "threshold": 0.5,
+        "extra": 0.7,
+        "literal": 0.2,
+        "countWeight": 0,
+        "guard": true,
+        "blend": 0.5,
+        "relations": false
+      }
+    },
+    {
+      "name": "cpu",
+      "hits": 142,
+      "single": 29,
+      "figurative": 27,
+      "multi": 29,
+      "constraints": 28,
+      "reject": 29,
+      "config": {
+        "threshold": 0.5,
+        "extra": 0.7,
+        "literal": 0.2,
+        "countWeight": 0,
+        "guard": true,
+        "blend": 0.5,
+        "relations": false
+      }
+    }
+  ],
+  "weights": "c289d7524aa5950ea8b617fafbfc2896f8c101817ff9c376da293240569a44b9",
+  "slots": "77a1a6c0fdc9607225c9259606670734fee528c1e9b3d2a491708463dbf988da",
+  "training": "4b856f6dca3a12f6f41f58087a63898a0bed5bde353871a6319b817a9df468f0"
+}
