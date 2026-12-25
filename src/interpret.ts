@@ -1,9 +1,11 @@
 import { OBJECTS } from './model';
 import type { Role } from './model';
 
+const methods = ['hybrid-v2', 'hybrid-v3', 'ranker', 'jev'] as const;
+
 export interface Interpretation {
   source: 'semantic' | 'lexical';
-  method?: 'hybrid-v2' | 'hybrid-v3' | 'ranker' | 'qwen3' | 'jev';
+  method?: typeof methods[number];
   confidence: 'confident' | 'tentative';
   matches: { key: string; name: string; role: Role; reason: string; supporting: boolean }[];
 }
@@ -12,7 +14,7 @@ export function validateInterpretation(value: unknown): value is Interpretation 
   if (!value || typeof value !== 'object') return false;
   const v = value as Interpretation;
   return ['semantic','lexical'].includes(v.source) && ['confident','tentative'].includes(v.confidence)
-    && (v.method === undefined || ['hybrid-v2', 'hybrid-v3', 'ranker', 'qwen3', 'jev'].includes(v.method))
+    && (v.method === undefined || methods.includes(v.method))
     && Array.isArray(v.matches) && v.matches.length <= 6
     && v.matches.every(m => m && OBJECTS.some(o => o.key === m.key) && typeof m.reason === 'string' && m.reason.length <= 300
       && typeof m.name === 'string' && typeof m.supporting === 'boolean' && ['main','background'].includes(m.role))

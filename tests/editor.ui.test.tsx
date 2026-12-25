@@ -295,7 +295,7 @@ describe('voluntary local review of a suggestion',()=>{
   it('allows independent corrections to a refusal without attaching the previous canvas',async()=>{
     const user=userEvent.setup();render(<App/>);
     const download=spyDownload();
-    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({...result(),method:'qwen3'})));
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({...result('tentative'),method:'ranker'})));
     vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({...result('tentative'),method:'jev',matches:[]})));
     await user.click(build());
     await user.click(await screen.findByRole('button',{name:'Собрать с этими образами'}));
@@ -370,10 +370,10 @@ describe('voluntary local review of a suggestion',()=>{
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
-  it('only accepts known method identifiers and never attaches a stale proposal to an invalid response',async()=>{
+  it.each(['unrecognized', 'qwen3'])('rejects method %s without retaining a stale proposal',async method=>{
     const user=userEvent.setup();render(<App/>);
     vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({...result(),method:'hybrid-v2'})));
-    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({...result(),method:'unrecognized'})));
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(JSON.stringify({...result(),method})));
     await user.click(build());
     await user.click(await screen.findByRole('button',{name:'Собрать с этими образами'}));
     await screen.findByRole('button',{name:'Оценить подбор'});

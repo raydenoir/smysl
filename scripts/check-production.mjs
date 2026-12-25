@@ -3,11 +3,11 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { parseArgs } from 'node:util';
 
 // Exercise the real distribution, API, model and SVG delivery, without a browser.
-const review = process.argv.includes('--review');
-const ranker = review || process.argv.includes('--ranker');
-const provider = review ? 'review' : ranker ? 'ranker' : 'local';
+const { values: { ranker } } = parseArgs({ options: { ranker: { type: 'boolean' } } });
+const provider = ranker ? 'ranker' : 'local';
 const server = spawn(process.execPath, ['server/start.mjs'], {
   env: { ...process.env, HOST: '127.0.0.1', PORT: '0', INTERPRET_PROVIDER: provider, TRUSTED_PROXY_IPS: '' },
   stdio: ['ignore', 'pipe', 'inherit'], windowsHide: true,
@@ -49,7 +49,6 @@ try {
     ['Покажи чемодан с компасом, но без самолёта', ['compass', 'suitcase']],
     ['Космический пингвин на Марсе', []],
   ];
-  let reviewed = 0;
   for (const [prompt, keys] of prompts) {
     const start = performance.now();
     const response = await fetch(url + '/api/interpret', {
@@ -57,8 +56,7 @@ try {
     });
     assert.equal(response.status, 200);
     const result = await response.json();
-    if (review && result.method === 'qwen3') reviewed++;
-    else assert.equal(result.method, ranker ? 'ranker' : 'hybrid-v3');
+    assert.equal(result.method, ranker ? 'ranker' : 'hybrid-v3');
     assert.ok(!('features' in result || 'p' in result || 'ranking' in result));
     if (ranker) assert.equal(result.confidence, 'tentative');
     if (keys.includes('chip')) assert.equal(result.matches.find(m => m.key === 'chip').role, 'background');
@@ -66,7 +64,6 @@ try {
     if (keys.includes('clock')) assert.equal(result.matches.find(m => m.key === 'clock').role, 'background');
     console.log(`${prompt} → ${keys.join(', ') || '∅'} (${(performance.now() - start).toFixed(1)} ms)`);
   }
-  if (review) assert.ok(reviewed > 0, 'Expected a live response from the Qwen reviewer');
 } finally {
   server.kill();
   await exited;

@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { objectNames } from '../../server/concepts.mjs';
 
 const fields = ['schemaVersion', 'prompt', 'source', 'method', 'confidence', 'proposal', 'rating', 'corrected'];
+// Schema v1 also covers downloads from retired providers.
+const recordedMethods = ['hybrid-v2', 'hybrid-v3', 'ranker', 'jev', 'qwen3'];
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const validChoices = (items, max) => Array.isArray(items) && items.length <= max && items.every(item =>
   record(item) && Object.keys(item).length === 2 && typeof item.key === 'string'
@@ -13,7 +15,7 @@ function valid(row) {
   return record(row) && Object.keys(row).every(key => fields.includes(key)) && row.schemaVersion === 1
     && typeof row.prompt === 'string' && row.prompt.trim().length > 0 && row.prompt.length <= 200
     && ['semantic', 'lexical'].includes(row.source)
-    && (row.method === undefined || (row.source === 'semantic' && ['hybrid-v2', 'hybrid-v3', 'ranker', 'qwen3', 'jev'].includes(row.method)))
+    && (row.method === undefined || (row.source === 'semantic' && recordedMethods.includes(row.method)))
     && ['confident', 'tentative'].includes(row.confidence)
     && ['good', 'partial', 'poor'].includes(row.rating)
     && validChoices(row.proposal, 6) && new Set(row.proposal.map(item => item.key)).size === row.proposal.length

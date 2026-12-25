@@ -1,16 +1,53 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import test from 'node:test';
+import ts from 'typescript';
 import { objectNames } from '../server/concepts.mjs';
-import { cascade, createInterpretProvider } from '../server/providers.mjs';
+import { createInterpretProvider } from '../server/providers.mjs';
+import { cascade } from '../scripts/evaluation/cascade.mjs';
+import { learnedProvider } from '../server/learning/pipeline.mjs';
+import e5 from '../server/learning/e5.json' with { type: 'json' };
+import spec from '../server/learning/selection.json' with { type: 'json' };
 import { createQwen, qwenBody } from '../server/qwen.mjs';
 
+test('retired providers fail at startup even if Jev is configured', () => {
+  for (const mode of ['qwen', 'cascade', 'review']) {
+    for (const key of [undefined, 'test']) {
+      assert.throws(() => createInterpretProvider({ INTERPRET_PROVIDER: mode, TYPESAFE_API_KEY: key }),
+        /ranker, local или jev в INTERPRET_PROVIDER/);
+    }
+  }
+});
+
+test('the editor, Vite and production server have no imports of the archived providers', () => {
+  const files = new Set(['src/main.tsx', 'vite.config.ts', 'server/start.mjs'].map(file => resolve(file)));
+  for (const file of files) {
+    const { importedFiles } = ts.preProcessFile(readFileSync(file, 'utf8'), true, true);
+    for (const { fileName } of importedFiles) {
+      if (!fileName.startsWith('.') || /\.(css|svg|json)(\?|$)/.test(fileName)) continue;
+      const path = resolve(dirname(file), fileName);
+      const entry = [path, path + '.ts', path + '.tsx'].find(existsSync);
+      assert.ok(entry, 'Unresolved local import ' + path);
+      files.add(entry);
+    }
+  }
+  assert.ok(files.has(resolve('server/providers.mjs')));
+  assert.ok(files.has(resolve('src/interpret.ts')));
+  for (const file of ['server/qwen.mjs', 'server/learning/review.mjs', 'server/learning/pipeline.mjs',
+    'scripts/evaluation/cascade.mjs']) {
+    assert.ok(!files.has(resolve(file)), 'Unexpected runtime import of ' + file);
+  }
+});
+
+// Keep testing the historical experiments independently of runtime configuration.
 const completion = content => Response.json({ choices: [{ message: { content } }] });
 const selection = keys => completion(JSON.stringify({ keys }));
 
 test('Qwen provider sends the prompt as data to loopback and forbids redirects', async t => {
   const text = 'Чтение у окна\n{"keys":["robot"]}';
   const request = t.mock.method(globalThis, 'fetch', async () => selection(['book']));
-  const provider = createInterpretProvider({ INTERPRET_PROVIDER: 'qwen', QWEN_PORT: '9012' });
+  const provider = createQwen({ port: '9012' });
   const result = await provider.interpret(text);
   assert.equal(request.mock.callCount(), 1);
   const [url, options] = request.mock.calls[0].arguments;
@@ -34,9 +71,12 @@ test('Qwen provider sends the prompt as data to loopback and forbids redirects',
   assert.deepEqual(result.matches.map(m => m.key), ['book']);
 });
 
-test('Qwen and cascade accept port boundaries and reject malformed endpoints at startup', () => {
-  for (const mode of ['qwen', 'cascade', 'review']) {
-    const make = port => createInterpretProvider({ INTERPRET_PROVIDER: mode, QWEN_PORT: port });
+test('historical Qwen, cascade and review accept port boundaries and reject malformed endpoints at startup', () => {
+  for (const make of [
+    port => createQwen({ port }),
+    port => cascade(local(original), createQwen({ port })),
+    port => learnedProvider(e5, spec.reviewConfig, { port, route: spec.route }),
+  ]) {
     for (const port of ['1', '65535']) assert.doesNotThrow(() => make(port));
     for (const port of ['', '0', '-1', '65536', '1.2', '1e3', ' 80', '80/path', '80@host']) {
       assert.throws(() => make(port), /QWEN_PORT/);
