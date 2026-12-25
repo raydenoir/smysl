@@ -1,0 +1,36 @@
+name: Illustration quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.20.0
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npm test
+      - run: npm run check:svg
+      - run: npm run build
+      - uses: actions/cache@v4
+        with:
+          path: .cache/models
+          key: minilm-q8-${{ runner.os }}-${{ hashFiles('server/semantic.mjs', 'package-lock.json') }}
+      - run: npm run check:quality
+      - run: npm run evaluate:scenes -- transfer
+      - run: npm run bench:http
+      - run: node scripts/evaluation/report.mjs
+      - run: npm run test:production
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: quality-report
+          path: |
+            .cache/evaluation/*.json
+            .cache/evaluation/*.html
+          if-no-files-found: ignore
+          retention-days: 14

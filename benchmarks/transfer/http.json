@@ -1,0 +1,32 @@
+{
+  "split": "dev",
+  "model": "Xenova/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+  "node": "v22.20.0",
+  "firstRequestWithLocalWeightsMs": 1932.61,
+  "serialUncached": {
+    "requests": 20,
+    "concurrency": 1,
+    "elapsedMs": 130.36,
+    "p50Ms": 5.51,
+    "p95Ms": 12.46,
+    "burstRps": 153.43
+  },
+  "serialCached": {
+    "requests": 20,
+    "concurrency": 1,
+    "elapsedMs": 21.94,
+    "p50Ms": 0.92,
+    "p95Ms": 2.19,
+    "burstRps": 911.45
+  },
+  "parallelUncached": {
+    "requests": 20,
+    "concurrency": 4,
+    "elapsedMs": 113.6,
+    "p50Ms": 21.42,
+    "p95Ms": 31.35,
+    "burstRps": 176.05
+  },
+  "processPeakRssMiB": 524.53
+}

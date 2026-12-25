@@ -1,0 +1,1174 @@
+{
+  "split": "ed2e6ea49ef99b30dace7c306a3cc4099818ce534a893358d9c3494a6319c0f8",
+  "revision": "2c4055b12046f11709e9df2c122e59ffbdc2f900",
+  "pipeline": "90dda547232f91144d48b0e4c60b4129d58f1ac6471a1bbd479706249eb0fac5",
+  "node": "v22.20.0",
+  "archive": {
+    "baseline": {
+      "method": "baseline",
+      "input": "8145244d2fb230f3b2fd2c60f3a55c36d5d6a8c2c1048374e9461219ef8bd40c",
+      "node": "v22.20.0",
+      "revision": "0c824b7"
+    },
+    "direct": {
+      "method": "direct",
+      "input": "8145244d2fb230f3b2fd2c60f3a55c36d5d6a8c2c1048374e9461219ef8bd40c",
+      "node": "v22.20.0",
+      "request": "efa022acc8cf3cbe75a8702071b7ac46918e3b7d01a62ffdea85872c3994017a",
+      "model": "Qwen3-8B-Q4_K_M@sha256:d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "rerank": {
+      "method": "rerank",
+      "input": "8145244d2fb230f3b2fd2c60f3a55c36d5d6a8c2c1048374e9461219ef8bd40c",
+      "node": "v22.20.0",
+      "request": "efa022acc8cf3cbe75a8702071b7ac46918e3b7d01a62ffdea85872c3994017a",
+      "model": "Qwen3-8B-Q4_K_M@sha256:d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785"
+    },
+    "v2": {
+      "method": "v2",
+      "input": "8145244d2fb230f3b2fd2c60f3a55c36d5d6a8c2c1048374e9461219ef8bd40c",
+      "node": "v22.20.0",
+      "revision": "a023a0c"
+    }
+  },
+  "comparisons": {
+    "baseline": {
+      "groups": 171,
+      "wins": 87,
+      "losses": 5,
+      "change": 0.45555555555555555,
+      "interval95": [
+        0.37222222222222223,
+        0.5355191256830601
+      ]
+    },
+    "direct": {
+      "groups": 171,
+      "wins": 44,
+      "losses": 21,
+      "change": 0.12777777777777777,
+      "interval95": [
+        0.038461538461538464,
+        0.21666666666666667
+      ]
+    },
+    "rerank": {
+      "groups": 171,
+      "wins": 49,
+      "losses": 15,
+      "change": 0.18888888888888888,
+      "interval95": [
+        0.10112359550561797,
+        0.27717391304347827
+      ]
+    },
+    "v2": {
+      "groups": 171,
+      "wins": 9,
+      "losses": 0,
+      "change": 0.05,
+      "interval95": [
+        0.02197802197802198,
+        0.08426966292134831
+      ]
+    },
+    "lexical": {
+      "groups": 171,
+      "wins": 13,
+      "losses": 1,
+      "change": 0.06666666666666667,
+      "interval95": [
+        0.027624309392265192,
+        0.11173184357541899
+      ]
+    },
+    "dense": {
+      "groups": 171,
+      "wins": 16,
+      "losses": 7,
+      "change": 0.05,
+      "interval95": [
+        0,
+        0.10227272727272728
+      ]
+    },
+    "cascade": {
+      "groups": 171,
+      "wins": 42,
+      "losses": 19,
+      "change": 0.12777777777777777,
+      "interval95": [
+        0.04395604395604396,
+        0.2154696132596685
+      ]
+    }
+  },
+  "feasible": {
+    "baseline": {
+      "n": 86,
+      "hits": 66,
+      "strict": 0.7674418604651163,
+      "roles": 9,
+      "roleErrors": 3,
+      "recall": 0.9076923076923077,
+      "precision": 0.8108108108108109,
+      "rejected": 30,
+      "negatives": 36,
+      "violations": 0,
+      "prohibitions": 7,
+      "missedAll": 1,
+      "automatic": 25,
+      "automaticErrors": 6,
+      "review": 30
+    },
+    "hybrid": {
+      "n": 86,
+      "hits": 69,
+      "strict": 0.8023255813953488,
+      "roles": 9,
+      "roleErrors": 1,
+      "recall": 0.8923076923076924,
+      "precision": 0.8285714285714286,
+      "rejected": 31,
+      "negatives": 36,
+      "violations": 1,
+      "prohibitions": 7,
+      "missedAll": 3,
+      "automatic": 4,
+      "automaticErrors": 2,
+      "review": 48
+    },
+    "delta": {
+      "groups": 82,
+      "wins": 8,
+      "losses": 5,
+      "change": 0.03488372093023256,
+      "interval95": [
+        -0.046511627906976744,
+        0.11764705882352941
+      ]
+    }
+  },
+  "cascadeCalls": 169,
+  "unreachable": 2,
+  "confidence": {
+    "heuristic": {
+      "n": 180,
+      "hits": 148,
+      "strict": 0.8222222222222222,
+      "roles": 35,
+      "roleErrors": 1,
+      "recall": 0.9315068493150684,
+      "precision": 0.9134199134199135,
+      "rejected": 31,
+      "negatives": 36,
+      "violations": 4,
+      "prohibitions": 28,
+      "missedAll": 6,
+      "automatic": 61,
+      "automaticErrors": 7,
+      "review": 82
+    },
+    "calibration": {
+      "n": 143,
+      "brier": 0.15151615059661444,
+      "constantBrier": 0.15512992281211002,
+      "ece": 0.09126142747254945,
+      "bins": [
+        {
+          "lower": 0.3,
+          "n": 1,
+          "predicted": 0.3328310760673059,
+          "observed": 0
+        },
+        {
+          "lower": 0.4,
+          "n": 3,
+          "predicted": 0.45750292306835655,
+          "observed": 0.6666666666666666
+        },
+        {
+          "lower": 0.5,
+          "n": 11,
+          "predicted": 0.5625156437582187,
+          "observed": 0.5454545454545454
+        },
+        {
+          "lower": 0.6,
+          "n": 28,
+          "predicted": 0.6556611424504218,
+          "observed": 0.8571428571428571
+        },
+        {
+          "lower": 0.7,
+          "n": 49,
+          "predicted": 0.7499852908226022,
+          "observed": 0.8367346938775511
+        },
+        {
+          "lower": 0.8,
+          "n": 46,
+          "predicted": 0.8388709151637415,
+          "observed": 0.8695652173913043
+        },
+        {
+          "lower": 0.9,
+          "n": 5,
+          "predicted": 0.9196486153646715,
+          "observed": 0.8
+        }
+      ]
+    },
+    "curve": [
+      {
+        "threshold": 0,
+        "n": 75,
+        "errors": 15,
+        "coverage": 0.4166666666666667,
+        "risk": 0.2
+      },
+      {
+        "threshold": 0.5,
+        "n": 71,
+        "errors": 13,
+        "coverage": 0.39444444444444443,
+        "risk": 0.18309859154929578
+      },
+      {
+        "threshold": 0.6,
+        "n": 64,
+        "errors": 9,
+        "coverage": 0.35555555555555557,
+        "risk": 0.140625
+      },
+      {
+        "threshold": 0.7,
+        "n": 50,
+        "errors": 7,
+        "coverage": 0.2777777777777778,
+        "risk": 0.14
+      },
+      {
+        "threshold": 0.75,
+        "n": 37,
+        "errors": 7,
+        "coverage": 0.20555555555555555,
+        "risk": 0.1891891891891892
+      },
+      {
+        "threshold": 0.8,
+        "n": 28,
+        "errors": 4,
+        "coverage": 0.15555555555555556,
+        "risk": 0.14285714285714285
+      },
+      {
+        "threshold": 0.85,
+        "n": 12,
+        "errors": 2,
+        "coverage": 0.06666666666666667,
+        "risk": 0.16666666666666666
+      },
+      {
+        "threshold": 0.86,
+        "n": 11,
+        "errors": 2,
+        "coverage": 0.06111111111111111,
+        "risk": 0.18181818181818182
+      },
+      {
+        "threshold": 0.9,
+        "n": 5,
+        "errors": 1,
+        "coverage": 0.027777777777777776,
+        "risk": 0.2
+      },
+      {
+        "threshold": 0.95,
+        "n": 0,
+        "errors": 0,
+        "coverage": 0,
+        "risk": null
+      }
+    ]
+  },
+  "runs": {
+    "baseline": {
+      "metrics": {
+        "n": 180,
+        "hits": 66,
+        "strict": 0.36666666666666664,
+        "roles": 35,
+        "roleErrors": 24,
+        "recall": 0.4155251141552511,
+        "precision": 0.7428571428571429,
+        "rejected": 30,
+        "negatives": 36,
+        "violations": 2,
+        "prohibitions": 28,
+        "missedAll": 35,
+        "automatic": 50,
+        "automaticErrors": 31,
+        "review": 65
+      },
+      "latency": {
+        "p50": 3.85,
+        "p95": 9.68
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 10,
+          "strict": 0.2777777777777778,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.4166666666666667,
+          "precision": 0.5555555555555556,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 14,
+          "automatic": 9,
+          "automaticErrors": 7,
+          "review": 13
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 15,
+          "strict": 0.4166666666666667,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.4166666666666667,
+          "precision": 0.8076923076923077,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 10,
+          "automatic": 19,
+          "automaticErrors": 7,
+          "review": 7
+        },
+        "multi": {
+          "n": 36,
+          "hits": 6,
+          "strict": 0.16666666666666666,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.3924050632911392,
+          "precision": 0.8571428571428571,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 4,
+          "automatic": 13,
+          "automaticErrors": 10,
+          "review": 19
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 5,
+          "strict": 0.1388888888888889,
+          "roles": 35,
+          "roleErrors": 24,
+          "recall": 0.4411764705882353,
+          "precision": 0.8205128205128205,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 2,
+          "prohibitions": 28,
+          "missedAll": 7,
+          "automatic": 8,
+          "automaticErrors": 6,
+          "review": 21
+        },
+        "reject": {
+          "n": 36,
+          "hits": 30,
+          "strict": 0.8333333333333334,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 30,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 1,
+          "automaticErrors": 1,
+          "review": 5
+        }
+      }
+    },
+    "direct": {
+      "metrics": {
+        "n": 180,
+        "hits": 125,
+        "strict": 0.6944444444444444,
+        "roles": 35,
+        "roleErrors": 1,
+        "recall": 0.9452054794520548,
+        "precision": 0.7482993197278912,
+        "rejected": 3,
+        "negatives": 36,
+        "violations": 0,
+        "prohibitions": 28,
+        "missedAll": 3,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 174
+      },
+      "latency": {
+        "p50": 337.3,
+        "p95": 490.59
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 34,
+          "strict": 0.9444444444444444,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 1,
+          "precision": 0.9473684210526315,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 23,
+          "strict": 0.6388888888888888,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.8333333333333334,
+          "precision": 0.7884615384615384,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 3,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 33
+        },
+        "multi": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9367088607594937,
+          "precision": 0.987012987012987,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 34,
+          "strict": 0.9444444444444444,
+          "roles": 35,
+          "roleErrors": 1,
+          "recall": 0.9852941176470589,
+          "precision": 1,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "reject": {
+          "n": 36,
+          "hits": 3,
+          "strict": 0.08333333333333333,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 3,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 33
+        }
+      }
+    },
+    "rerank": {
+      "metrics": {
+        "n": 180,
+        "hits": 114,
+        "strict": 0.6333333333333333,
+        "roles": 35,
+        "roleErrors": 1,
+        "recall": 0.9680365296803652,
+        "precision": 0.7213622291021672,
+        "rejected": 7,
+        "negatives": 36,
+        "violations": 0,
+        "prohibitions": 28,
+        "missedAll": 0,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 173
+      },
+      "latency": {
+        "p50": 335.05,
+        "p95": 498.88
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 1,
+          "precision": 0.8372093023255814,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 11,
+          "strict": 0.3055555555555556,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9444444444444444,
+          "precision": 0.6493506493506493,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "multi": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9493670886075949,
+          "precision": 0.975609756097561,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 34,
+          "strict": 0.9444444444444444,
+          "roles": 35,
+          "roleErrors": 1,
+          "recall": 0.9852941176470589,
+          "precision": 0.9710144927536232,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "reject": {
+          "n": 36,
+          "hits": 7,
+          "strict": 0.19444444444444445,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 7,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 29
+        }
+      }
+    },
+    "v2": {
+      "metrics": {
+        "n": 180,
+        "hits": 139,
+        "strict": 0.7722222222222223,
+        "roles": 35,
+        "roleErrors": 5,
+        "recall": 0.9315068493150684,
+        "precision": 0.8940677966101694,
+        "rejected": 28,
+        "negatives": 36,
+        "violations": 5,
+        "prohibitions": 28,
+        "missedAll": 6,
+        "automatic": 26,
+        "automaticErrors": 4,
+        "review": 120
+      },
+      "latency": {
+        "p50": 4.02,
+        "p95": 10.03
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 28,
+          "strict": 0.7777777777777778,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9444444444444444,
+          "precision": 0.8095238095238095,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 3,
+          "automaticErrors": 1,
+          "review": 33
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 26,
+          "strict": 0.7222222222222222,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.7222222222222222,
+          "precision": 0.9375,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 6,
+          "automatic": 19,
+          "automaticErrors": 1,
+          "review": 11
+        },
+        "multi": {
+          "n": 36,
+          "hits": 32,
+          "strict": 0.8888888888888888,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9620253164556962,
+          "precision": 0.9873417721518988,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 3,
+          "automaticErrors": 1,
+          "review": 33
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 25,
+          "strict": 0.6944444444444444,
+          "roles": 35,
+          "roleErrors": 5,
+          "recall": 1,
+          "precision": 0.92,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 5,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "reject": {
+          "n": 36,
+          "hits": 28,
+          "strict": 0.7777777777777778,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 28,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 1,
+          "automaticErrors": 1,
+          "review": 7
+        }
+      }
+    },
+    "lexical": {
+      "metrics": {
+        "n": 180,
+        "hits": 136,
+        "strict": 0.7555555555555555,
+        "roles": 35,
+        "roleErrors": 1,
+        "recall": 0.8858447488584474,
+        "precision": 0.9136363636363637,
+        "rejected": 30,
+        "negatives": 36,
+        "violations": 4,
+        "prohibitions": 28,
+        "missedAll": 17,
+        "automatic": 0,
+        "automaticErrors": 0,
+        "review": 133
+      },
+      "latency": {
+        "p50": 0.04,
+        "p95": 0.21
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 29,
+          "strict": 0.8055555555555556,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9722222222222222,
+          "precision": 0.8536585365853658,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 1,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 35
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 16,
+          "strict": 0.4444444444444444,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.4444444444444444,
+          "precision": 0.9523809523809523,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 16,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 20
+        },
+        "multi": {
+          "n": 36,
+          "hits": 32,
+          "strict": 0.8888888888888888,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9620253164556962,
+          "precision": 0.9873417721518988,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 29,
+          "strict": 0.8055555555555556,
+          "roles": 35,
+          "roleErrors": 1,
+          "recall": 0.9852941176470589,
+          "precision": 0.9315068493150684,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 4,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "reject": {
+          "n": 36,
+          "hits": 30,
+          "strict": 0.8333333333333334,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 30,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 6
+        }
+      }
+    },
+    "dense": {
+      "metrics": {
+        "n": 180,
+        "hits": 139,
+        "strict": 0.7722222222222223,
+        "roles": 35,
+        "roleErrors": 1,
+        "recall": 0.8584474885844748,
+        "precision": 0.9310344827586207,
+        "rejected": 31,
+        "negatives": 36,
+        "violations": 4,
+        "prohibitions": 28,
+        "missedAll": 12,
+        "automatic": 40,
+        "automaticErrors": 8,
+        "review": 97
+      },
+      "latency": {
+        "p50": 3.78,
+        "p95": 9.73
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.8611111111111112,
+          "precision": 0.9117647058823529,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 2,
+          "automatic": 2,
+          "automaticErrors": 0,
+          "review": 32
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 23,
+          "strict": 0.6388888888888888,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.6388888888888888,
+          "precision": 0.9230769230769231,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 10,
+          "automatic": 13,
+          "automaticErrors": 0,
+          "review": 13
+        },
+        "multi": {
+          "n": 36,
+          "hits": 24,
+          "strict": 0.6666666666666666,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.8481012658227848,
+          "precision": 1,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 9,
+          "automaticErrors": 7,
+          "review": 27
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 30,
+          "strict": 0.8333333333333334,
+          "roles": 35,
+          "roleErrors": 1,
+          "recall": 0.9852941176470589,
+          "precision": 0.9436619718309859,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 4,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 16,
+          "automaticErrors": 1,
+          "review": 20
+        },
+        "reject": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 31,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 5
+        }
+      }
+    },
+    "hybrid": {
+      "metrics": {
+        "n": 180,
+        "hits": 148,
+        "strict": 0.8222222222222222,
+        "roles": 35,
+        "roleErrors": 1,
+        "recall": 0.9315068493150684,
+        "precision": 0.9134199134199135,
+        "rejected": 31,
+        "negatives": 36,
+        "violations": 4,
+        "prohibitions": 28,
+        "missedAll": 6,
+        "automatic": 11,
+        "automaticErrors": 2,
+        "review": 132
+      },
+      "latency": {
+        "p50": 3.76,
+        "p95": 9.78
+      },
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 29,
+          "strict": 0.8055555555555556,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9444444444444444,
+          "precision": 0.8292682926829268,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 2,
+          "automaticErrors": 1,
+          "review": 34
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 26,
+          "strict": 0.7222222222222222,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.7222222222222222,
+          "precision": 0.9375,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 6,
+          "automatic": 8,
+          "automaticErrors": 1,
+          "review": 22
+        },
+        "multi": {
+          "n": 36,
+          "hits": 32,
+          "strict": 0.8888888888888888,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9620253164556962,
+          "precision": 0.9873417721518988,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 1,
+          "automaticErrors": 0,
+          "review": 35
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 30,
+          "strict": 0.8333333333333334,
+          "roles": 35,
+          "roleErrors": 1,
+          "recall": 1,
+          "precision": 0.9324324324324325,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 4,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "reject": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 31,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 5
+        }
+      }
+    },
+    "cascade": {
+      "metrics": {
+        "n": 180,
+        "hits": 125,
+        "strict": 0.6944444444444444,
+        "roles": 35,
+        "roleErrors": 1,
+        "recall": 0.9360730593607306,
+        "precision": 0.7448275862068966,
+        "rejected": 3,
+        "negatives": 36,
+        "violations": 0,
+        "prohibitions": 28,
+        "missedAll": 3,
+        "automatic": 11,
+        "automaticErrors": 2,
+        "review": 163
+      },
+      "latency": null,
+      "slices": {
+        "single": {
+          "n": 36,
+          "hits": 33,
+          "strict": 0.9166666666666666,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9722222222222222,
+          "precision": 0.9210526315789473,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 2,
+          "automaticErrors": 1,
+          "review": 34
+        },
+        "figurative": {
+          "n": 36,
+          "hits": 24,
+          "strict": 0.6666666666666666,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.8055555555555556,
+          "precision": 0.7916666666666666,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 3,
+          "automatic": 8,
+          "automaticErrors": 1,
+          "review": 25
+        },
+        "multi": {
+          "n": 36,
+          "hits": 31,
+          "strict": 0.8611111111111112,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": 0.9367088607594937,
+          "precision": 0.987012987012987,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 1,
+          "automaticErrors": 0,
+          "review": 35
+        },
+        "constraints": {
+          "n": 36,
+          "hits": 34,
+          "strict": 0.9444444444444444,
+          "roles": 35,
+          "roleErrors": 1,
+          "recall": 0.9852941176470589,
+          "precision": 1,
+          "rejected": 0,
+          "negatives": 0,
+          "violations": 0,
+          "prohibitions": 28,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 36
+        },
+        "reject": {
+          "n": 36,
+          "hits": 3,
+          "strict": 0.08333333333333333,
+          "roles": 0,
+          "roleErrors": 0,
+          "recall": null,
+          "precision": 0,
+          "rejected": 3,
+          "negatives": 36,
+          "violations": 0,
+          "prohibitions": 0,
+          "missedAll": 0,
+          "automatic": 0,
+          "automaticErrors": 0,
+          "review": 33
+        }
+      }
+    }
+  }
+}

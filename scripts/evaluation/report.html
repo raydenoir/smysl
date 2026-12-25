@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Смысл · Проверка подбора</title>
+<style>
+*{box-sizing:border-box}body{background:#f9f8f3;color:#242126;margin:0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1120px,92%);margin:40px auto 80px}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding-bottom:18px}header b{font-size:24px;letter-spacing:-1px}small,.note{font-size:14px;color:#5c5866}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5vw,68px);font-weight:620;letter-spacing:-.05em;line-height:1.04;margin:36px 0 16px}
+h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;margin:40px 0 14px;line-height:1.2}
+p{max-width:83ch;margin-block:10px}.intro{font-size:19px;max-width:78ch}.stats,.gallery,.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.box,figure{padding:18px 22px;background:#fff;border:1px solid #28252f;border-radius:16px;margin:0;overflow:hidden}
+.stats .box:first-child{background:#d7cdf5}.stats .box:last-child{background:#faedb4}
+strong{font-variant-numeric:tabular-nums}.big{font-size:clamp(30px,4vw,48px);display:block;letter-spacing:-2px;font-weight:600}
+figure{padding:0}figcaption{padding:14px 18px;font-size:15px}img{width:100%;display:block}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair h3{font-size:18px}.pair p{font-size:15px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;line-height:1.4;font-variant-numeric:tabular-nums}
+th,td{text-align:right;font-size:14px;padding:12px 10px;border-bottom:1px solid #ddd9d3;white-space:nowrap}th{font-weight:600}
+th:first-child,td:first-child{text-align:left}.winner{background:#e8e1ff}.warn{color:#8e342b}
+summary{cursor:pointer;font-weight:600;margin:18px 0}.tools{justify-content:flex-start;gap:8px}select,button,input{font:inherit;font-size:15px;color:inherit;padding:10px 12px;border-radius:8px;border:1px solid #8e8999;background:white;max-width:100%}button{background:#2b2634;color:#fff;cursor:pointer}
+#count{margin:12px 0}.item{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;border-top:1px solid #ddd9d3;padding:16px 0}
+.item span,.item small{display:block}.item b{font-size:15px}.yes{color:#206448}.no{color:#94382f}.id{font-size:13px;color:#5c5866}
+@media(max-width:720px){.gallery,.stats,.pair,.item{grid-template-columns:1fr}.stats,.gallery{gap:9px}.stats .box{padding:10px 16px}.box{padding:16px}.intro{font-size:17px}main{margin-top:22px}}
+</style>
+<main>
+<header><b>Смысл</b><span>Проверка подбора · 30 предметов · 120 SVG</span></header>
+<h1>Как фраза становится<br>иллюстрацией</h1>
+<p class="intro">Редактор подбирает предметы по русскому запросу, размещает их на холсте и собирает редактируемый SVG. Для верного ответа нужны все обязательные темы, соблюдение ограничений и отсутствие лишних предметов.</p>
+<div class="stats" id="stats"></div>
+<div class="gallery" id="gallery"></div>
+<p class="note">Три результата автоматической компоновки. Проверка экспорта охватывает пять форматов в двух уровнях детализации. Эстетика и количество повторов одного объекта в оценку подбора не входят.</p>
+<h2>Сравнение на одинаковых запросах</h2>
+<p>180 синтетических примеров, 171 группа близких формулировок. По 36 запросов на категорию. Новый набор подготовлен отдельно после первой проверки и разбора ошибок. Реальные пользовательские запросы здесь не представлены.</p>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>Всего</th><th>Одна тема</th><th>Метафоры</th><th>Несколько</th><th>Условия</th><th>Отказы</th><th>p95, мс</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p class="note">В ячейках число полностью правильных ответов. Время указано для прогретого подбора. Qwen и предыдущие версии воспроизводятся по сохранённым ответам с замерами. Каскад рассчитан по прямым ответам Qwen для неуверенных и пустых предложений.</p>
+<div class="pair"><div class="box" id="delta"></div><div class="box" id="policy"></div></div>
+<details><summary>Как проверялась уверенность и сколько стоит один запрос</summary>
+<div id="calibration"></div><div class="scroll"><table><thead><tr><th>Порог</th><th>Автосборок</th><th>Охват</th><th>Ошибок</th><th>Риск</th></tr></thead><tbody id="curve"></tbody></table></div>
+<p id="timing"></p></details>
+<h2>Разбор по запросам</h2>
+<p>Первый столбец показывает допустимые варианты по разметке. В соседних столбцах можно сопоставить разные методы. Отказ уместен, когда в каталоге нет подходящего образа.</p>
+<div class="tools">
+<select aria-label="С чем сравнить" id="method"></select>
+<select aria-label="Результат" id="filter"><option value="errors">Ошибки гибрида</option><option value="all">Все результаты</option><option value="wins">Гибрид исправил</option><option value="losses">Гибрид ухудшил</option><option value="ban">Нарушен запрет</option><option value="auto">Автоматические решения</option></select>
+<select aria-label="Категория" id="category"><option value="">Все категории</option></select>
+<input type="search" aria-label="Найти запрос" placeholder="Поиск по фразе" id="query">
+</div>
+<p id="count" class="note" aria-live="polite"></p><div id="results"></div>
+</main>
+<script>
+const data=/*DATA*/;
+const {runs,confidence,comparisons,names,scenes,http}=data;
+const el=id=>document.getElementById(id);
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1});
+const pct=n=>n===null?'—':num(n*100)+'%';
+const methods={hybrid:'Гибрид v3',v2:'Гибрид v2',lexical:'Правила',dense:'MiniLM без тем',direct:'Qwen3-8B',rerank:'Qwen по 8 кандидатам',cascade:'Каскад',baseline:'Старый каталог из 13'};
+const categories={single:'Одна тема',figurative:'Метафоры',multi:'Несколько тем',constraints:'Условия',reject:'Отказы'};
+const m=runs.hybrid.metrics;
+const box=(n,t)=>'<div class="box"><strong class="big">'+n+'</strong>'+t+'</div>';
+el('stats').innerHTML=box(m.hits+' / '+m.n,'полностью верных ответов')+box(pct(m.recall),'обязательных тем найдено')+box(pct(m.precision),'предложенных объектов допустимы');
+el('gallery').innerHTML=scenes.map(s=>'<figure><img alt="" src="'+s.image+'"><figcaption>'+esc(s.alt)+'</figcaption></figure>').join('');
+const cells=arr=>arr.map(n=>'<td>'+n+'</td>').join('');
+el('matrix').innerHTML=Object.entries(methods).map(([k,name])=>{
+ const r=runs[k];return '<tr class="'+(k==='hybrid'?'winner':'')+'">'+cells([name,r.metrics.hits,...Object.keys(categories).map(c=>r.slices[c].hits),r.latency?num(r.latency.p95):'—'])+'</tr>';
+}).join('');
+const diff=(key,title)=>{
+ const r=comparisons[key];return '<p>'+title+' <strong>'+(r.change>0?'+':'')+num(100*r.change)+' п. п.</strong> 95% интервал от '+num(100*r.interval95[0])+' до '+num(100*r.interval95[1])+' п. п. Исправлено '+r.wins+', потеряно '+r.losses+'.</p>';
+};
+el('delta').innerHTML='<h3>Что изменилось</h3>'+diff('v2','Относительно v2')+diff('lexical','Относительно правил')+'<small>Парный bootstrap, 5 000 повторов по семействам запросов. Каталог у трёх методов одинаковый.</small>';
+el('policy').innerHTML='<h3>Где требуется проверка</h3><p>Нарушено запретов в '+m.violations+' из '+m.prohibitions+' запросов. Правильно назначено '+(m.roles-m.roleErrors)+' из '+m.roles+' ролей. Верных отказов '+m.rejected+' из '+m.negatives+'.</p><p class="warn">При включённой автоматике ошибок '+m.automaticErrors+' из '+m.automatic+' решений. Фактический риск '+pct(m.automatic?m.automaticErrors/m.automatic:null)+'.</p><small>Порог выбрали на отдельных 210 запросах с целью удержать долю ошибок в пределах 10%. В редакторе включён предпросмотр.</small>';
+const c=confidence.calibration;
+el('calibration').textContent='Логистическая регрессия оценивает корректность непустого предложения целиком. На '+c.n+' предложениях Brier score '+c.brier.toFixed(3)+' при константном прогнозе '+c.constantBrier.toFixed(3)+'. Меньше лучше. ECE по десяти интервалам равна '+pct(c.ece)+'. Охват учитывает все запросы. Риск считается среди автоматически принятых.';
+el('curve').innerHTML=confidence.curve.map(r=>'<tr>'+cells([num(r.threshold*100)+'%',r.n,pct(r.coverage),r.errors,pct(r.risk)])+'</tr>').join('');
+el('timing').textContent='HTTP на одном компьютере с весами на диске. Первый запрос '+num(http.firstRequestWithLocalWeightsMs)+' мс. Прогретые серии по 20 запросов. Для новых p95 '+num(http.serialUncached.p95Ms)+' мс, для повторных '+num(http.serialCached.p95Ms)+' мс. При четырёх одновременных запросах p95 '+num(http.parallelUncached.p95Ms)+' мс. Это короткие серии, длительная нагрузка не измерялась.';
+for(const [k,name] of Object.entries(methods))if(k!=='hybrid')el('method').insertAdjacentHTML('beforeend','<option value="'+k+'">'+name+'</option>');
+for(const [k,name] of Object.entries(categories))el('category').insertAdjacentHTML('beforeend','<option value="'+k+'">'+name+'</option>');
+function show(){
+ const method=el('method').value, filter=el('filter').value, cat=el('category').value, query=el('query').value.toLowerCase().trim();
+ const list=(keys,sep=', ')=>keys.map(k=>names[k]).join(sep);
+ function outcome(r,k){
+  const title='<small>'+methods[k]+'</small>';
+  const labels=r.keys.map(key=>names[key]+(r.background.includes(key)?' (фон)':'')).join(', ')||'Отказ';
+  const details=[r.missed.length?'Пропущено '+r.missed.map(g=>list(g,' / ')).join(', '):'',r.extra.length?'Лишнее — '+list(r.extra):'',r.violations.length?'Запрещено — '+list(r.violations):'',r.roleErrors.length?'Ошибка роли — '+list(r.roleErrors):''].filter(Boolean).join('. ');
+  return '<div>'+title+'<b class="'+(r.pass?'yes':'no')+'">'+(r.pass?'✓ ':'× ')+labels+'</b><small>'+details+'</small></div>';
+ }
+ const html=[];
+ data.cases.forEach((row,i)=>{
+  const a=runs[method].rows[i], b=runs.hybrid.rows[i];
+  if(cat&&cat!==row.category||query&&!row.text.toLowerCase().includes(query))return;
+  if(!({all:true,errors:!b.pass,wins:b.pass&&!a.pass,losses:!b.pass&&a.pass,ban:b.violations.length,auto:b.automatic})[filter])return;
+  const expected=row.must.map(g=>list(g,' / ')).join(' + ')||'Отказ';
+  const background=Object.keys(row.roles||{}).filter(k=>row.roles[k]==='background');
+  const optional=row.allowed.filter(k=>!row.must.flat().includes(k));
+  html.push('<article class="item"><div><span class="id">'+esc(row.id)+' · '+categories[row.category]+'</span><b>'+esc(row.text)+'</b><small>'+expected+(optional.length?'. Допустимо ещё '+list(optional):'')+(background.length?'. На фоне '+list(background):'')+(row.forbidden.length?'. Исключить '+list(row.forbidden):'')+'</small></div>'+outcome(a,method)+outcome(b,'hybrid')+'</article>');
+ });
+ el('count').textContent='Показано '+html.length+' из '+data.cases.length;
+ el('results').innerHTML=html.join('');
+}
+for(const id of ['method','filter','category'])el(id).onchange=show;
+el('query').oninput=show;show();
+</script></html>

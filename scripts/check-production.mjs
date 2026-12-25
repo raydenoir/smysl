@@ -37,6 +37,8 @@ try {
     ['Учёба в своём темпе, будильник на фоне, без ручки', ['book', 'clock']],
     ['Конверт и мишень вместо лампы', ['envelope', 'target']],
     ['Музыка помогает учиться', ['book', 'headphones']],
+    ['Только ноутбук и робот, на фоне микросхема, без карты', ['chip', 'laptop', 'robot']],
+    ['Покажи чемодан с компасом, но без самолёта', ['compass', 'suitcase']],
     ['Космический пингвин на Марсе', []],
   ];
   for (const [prompt, keys] of prompts) {
@@ -46,6 +48,9 @@ try {
     });
     assert.equal(response.status, 200);
     const result = await response.json();
+    assert.equal(result.method, 'hybrid-v3');
+    assert.ok(!('features' in result || 'p' in result));
+    if (keys.includes('chip')) assert.equal(result.matches.find(m => m.key === 'chip').role, 'background');
     assert.deepEqual(result.matches.map(m => m.key).sort(), keys);
     if (keys.includes('clock')) assert.equal(result.matches.find(m => m.key === 'clock').role, 'background');
     console.log(`${prompt} → ${keys.join(', ') || '∅'} (${(performance.now() - start).toFixed(1)} ms)`);
