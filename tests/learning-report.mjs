@@ -36,8 +36,12 @@ try {
   el('query').oninput();
   assert.equal(el('results').querySelectorAll('article').length, 1);
   await el('copy').onclick();
-  assert.ok(copied);
+  assert.equal(el('conclusionsTitle').textContent, 'Для резюме');
   assert.equal(copied, el('conclusionsText').textContent);
+  assert.match(copied, /[Ээ]ксперимент.*обучил.*E5.*выборочную проверку.*Qwen3-8B/);
+  assert.match(copied, /250 синтетических запросов.*85,2% против 76,0% у правил/);
+  assert.match(copied, /\+9,2 п\. п\., 95%-й интервал от \+4,0 до \+14,9 п\. п\..*парный бутстрэп/);
+  assert.doesNotMatch(copied, /Для резюме|Скопировать текст|CPU v5|v6/);
   console.log('Report filters, pagination, search and copy passed.');
 } finally {
   await window.happyDOM.close();

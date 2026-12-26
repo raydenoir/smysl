@@ -20,6 +20,10 @@ summary{cursor:pointer;font-weight:600;margin:18px 0}.tools{justify-content:flex
 #count{margin:12px 0}.item{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;border-top:1px solid #ddd9d3;padding:16px 0}
 .item span,.item small{display:block}.item b{font-size:15px}.yes{color:#206448}.no{color:#94382f}.id{font-size:13px;color:#5c5866}
 @media(max-width:720px){.gallery,.stats,.pair,.item{grid-template-columns:1fr}.stats,.gallery{gap:9px}.stats .box{padding:10px 16px}.box{padding:16px}.intro{font-size:17px}main{margin-top:22px}}
+#conclusions{margin-top:24px;background:#eee9fc;break-inside:avoid}
+#conclusions h2{margin:0;font-size:23px}
+#conclusionsText{user-select:all}
+@media print{#copy,#copyState{display:none}}
 </style>
 <main>
 <header><b>Смысл</b><span>Проверка подбора · 30 предметов · 120 SVG</span></header>
@@ -36,6 +40,14 @@ summary{cursor:pointer;font-weight:600;margin:18px 0}.tools{justify-content:flex
 <details><summary>Как проверялась уверенность и сколько стоит один запрос</summary>
 <div id="calibration"></div><div class="scroll"><table><thead><tr><th>Порог</th><th>Автосборок</th><th>Охват</th><th>Ошибок</th><th>Риск</th></tr></thead><tbody id="curve"></tbody></table></div>
 <p id="timing"></p></details>
+<section class="box" id="conclusions" aria-labelledby="conclusionsTitle">
+  <div class="row">
+    <h2 id="conclusionsTitle">Для резюме</h2>
+    <button id="copy" type="button" aria-controls="conclusionsText">Скопировать текст</button>
+  </div>
+  <p id="conclusionsText"></p>
+  <small role="status" id="copyState"></small>
+</section>
 <h2>Разбор по запросам</h2>
 <p>Первый столбец показывает допустимые варианты по разметке. В соседних столбцах можно сопоставить разные методы. Отказ уместен, когда в каталоге нет подходящего образа.</p>
 <div class="tools">
@@ -56,6 +68,12 @@ const pct=n=>n===null?'—':num(n*100)+'%';
 const methods={hybrid:'Гибрид v3',v2:'Гибрид v2',lexical:'Правила',dense:'MiniLM без тем',direct:'Qwen3-8B',rerank:'Qwen по 8 кандидатам',cascade:'Каскад',baseline:'Старый каталог из 13'};
 const categories={single:'Одна тема',figurative:'Метафоры',multi:'Несколько тем',constraints:'Условия',reject:'Отказы'};
 const m=runs.hybrid.metrics;
+const comparison=comparisons.lexical;
+el('conclusionsText').textContent='Для редактора иллюстраций разработал оценку подбора предметов по тексту. ' +
+  'На '+m.n+' синтетических запросах гибрид правил и MiniLM дал '+m.hits+' полностью верных ответов против '+
+  runs.lexical.metrics.hits+' у правил. Парным бутстрэпом по семействам запросов оценил '+
+  '95%-й интервал разницы от '+num(100*comparison.interval95[0])+' до '+num(100*comparison.interval95[1])+' п. п.';
+el('copy').onclick = /*COPY*/;
 const box=(n,t)=>'<div class="box"><strong class="big">'+n+'</strong>'+t+'</div>';
 el('stats').innerHTML=box(m.hits+' / '+m.n,'полностью верных ответов')+box(pct(m.recall),'обязательных тем найдено')+box(pct(m.precision),'предложенных объектов допустимы');
 el('gallery').innerHTML=scenes.map(s=>'<figure><img alt="" src="'+s.image+'"><figcaption>'+esc(s.alt)+'</figcaption></figure>').join('');

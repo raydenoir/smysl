@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { objectNames } from '../../server/concepts.mjs';
 import { hash } from './calibration.mjs';
+import { copyHandler } from './copy.mjs';
 
 const directory = '.cache/evaluation/';
 const read = file => readFile(directory + file);
@@ -22,5 +23,5 @@ const compact = Object.fromEntries(Object.entries(runs).map(([system,run]) => [s
 const payload = { cases, runs:compact, comparisons, confidence, names:objectNames, scenes, http };
 const template = await readFile(new URL('./report.html',import.meta.url), 'utf8');
 const json = JSON.stringify(payload).replaceAll('<', '\\u003c');
-await writeFile(directory+'report.html',template.replace('/*DATA*/', () => json));
+await writeFile(directory+'report.html',template.replace('/*COPY*/', () => copyHandler).replace('/*DATA*/', () => json));
 console.log('Saved ' + directory + 'report.html');

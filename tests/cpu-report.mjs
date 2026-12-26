@@ -77,6 +77,18 @@ test('the chosen method, both acceptance conditions and split govern the headlin
   }
 });
 
+test('the CV paragraph distinguishes the diagnostic split and keeps its paired comparison', async t => {
+  const { el, copied } = await openReport(t, fixture({ split: 'cpu-challenge', size: 60, tie: true }));
+  assert.equal(el('conclusionsTitle').textContent, 'Для резюме');
+  await el('copy').onclick();
+  assert.deepEqual(copied, [el('conclusionsText').textContent]);
+  assert.match(copied[0], /Разработал.*CPU v5.*E5.*BiGRU.*диагностической выборке из 60 синтетических запросов/);
+  assert.match(copied[0], /90,0% против 90,0% у исходных правил.*Разница 0,0 п\. п\./);
+  assert.ok(copied[0].includes(el('effect-lexical').querySelector('p').textContent));
+  assert.match(copied[0], /парный бутстрэп по семействам/);
+  assert.doesNotMatch(copied[0], /Для резюме|Скопировать текст|контрольной|v6/);
+});
+
 test('offline controls compare each pair, filter examples, paginate and copy only the paragraph', async t => {
   const results = fixture({ size: 50, chosen: 'semantic' });
   const { el, copied, navigator, document } = await openReport(t, results);

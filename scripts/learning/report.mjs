@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { objectNames } from '../../server/concepts.mjs';
+import { copyHandler } from '../evaluation/copy.mjs';
 import { categories, summarize, pairedDelta } from '../evaluation/metrics.mjs';
 
 const [input = '.cache/ml/locked.json', output = '.cache/ml/report.html'] = process.argv.slice(2);
@@ -37,5 +38,5 @@ const payload = { chosen, split, hash, cases, runs: compact, comparisons, cpu, n
 const template = await readFile(new URL('./report.html', import.meta.url), 'utf8');
 const data = JSON.stringify(payload).replaceAll('<', '\\u003c');
 await mkdir(dirname(output), { recursive: true });
-await writeFile(output, template.replace('/*DATA*/', () => data));
+await writeFile(output, template.replace('/*COPY*/', () => copyHandler).replace('/*DATA*/', () => data));
 console.log('Готово · ' + output);

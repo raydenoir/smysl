@@ -67,7 +67,7 @@ h1 { max-width:20ch; line-height:1.04; margin:34px 0 16px }
   <b>Смысл</b>
   <span class="kicker">Подбор иллюстраций на CPU</span>
   <nav aria-label="Разделы отчёта">
-    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a><a href="#conclusions">Краткие выводы</a>
+    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a><a href="#conclusions">Для резюме</a>
   </nav>
 </header>
 <main>
@@ -226,11 +226,13 @@ el('tradeoff').innerHTML = '<h3>Как модель выбирает набор<
   '<p class="method-note">Энкодер E5 в восьмибитном формате Q8 учитывает контекст слов. Сеть BiGRU разбирает роли предметов и запреты. При явном отрицании система проверяет запрет по исходному разбору фразы.</p>' +
   '<p class="method-note">Для одного заголовка модель сравнивает несколько наборов, включая пустой. Она учитывает, какие слова указывают на каждый предмет. При обучении градиентного бустинга на деревьях оценки наборов одного запроса нормировали вместе с помощью softmax.</p>' +
   '<p class="note">Для проверки вклада разбора ограничений к исходным правилам отдельно добавили тот же разбор ролей и явных запретов. Сравнение с CPU v5 при том же разборе показывает, что добавил выбор набора.</p>';
-const method = chosen === 'sets' ? 'Ранжирование наборов v6 с E5 и BiGRU' : selected.label;
-const mainText = 'Метод «' + method + '» дал ' + pct(total.strict) + ' полностью верных ответов на ' +
-  (achieved === null ? '' : 'контрольной ') + 'выборке из ' + total.n + ' синтетических запросов. У исходного словаря — ' +
-  pct(runs.lexical.metrics.strict) + '. Разница ' + delta(primary.change) + ' п. п., ' + range(primary);
-el('conclusionsText').textContent = stressPage ? method + '. ' + stressText : mainText;
+const contribution = chosen === 'sets'
+  ? 'Разработал локальный подбор предметов для редактора иллюстраций на базе E5 и BiGRU. В v6 обучил градиентный бустинг ранжировать целые наборы. '
+  : 'Для редактора иллюстраций проверил подбор предметов методом «' + selected.label + '». ';
+el('conclusionsText').textContent = contribution + (stressPage
+  ? 'Провёл стресс-тест на ' + total.n + ' синтетических запросах. ' + stressText + ' ' +
+    pairedResult(comparisons.cpu, 'Разница с CPU v5 по доле верных ответов за весь тест')
+  : evaluationSummary(achieved === null ? '' : 'контрольной ', 'исходного словаря'));
 /*CONTROLS*/
 if (stressPage) {
   el('base').value = 'cpu';

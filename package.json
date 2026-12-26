@@ -9,7 +9,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "start": "node server/start.mjs",
     "test": "npm run test:unit && npm run test:ui",
-    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs tests/cpu-model.test.mjs tests/cpu-report.mjs tests/cpu-serving.test.mjs tests/sets.test.mjs tests/sets-report.mjs",
+    "test:unit": "node --test tests/studio.test.cjs tests/semantic.test.mjs tests/jev.test.mjs tests/layout.test.mjs tests/prompt-objects.test.mjs tests/evaluation.test.mjs tests/providers.test.mjs tests/feedback.test.mjs tests/quality.test.mjs tests/learning.test.mjs tests/cpu-model.test.mjs tests/cpu-report.mjs tests/cpu-serving.test.mjs tests/sets.test.mjs tests/sets-report.mjs tests/revision-report.mjs",
     "test:ui": "vitest run",
     "test:production": "node scripts/check-production.mjs",
     "examples": "node scripts/export-examples.mjs",

@@ -105,18 +105,30 @@ test('stress requires 45+ pairs, a strict gain on pairs and at most two addition
     assert.doesNotMatch(el('criterion').textContent, /270|90%/);
     assert.doesNotMatch(el('slices').textContent, /Метафоры/);
     assert.match(el('conclusionsText').textContent, /двумя неявными темами.*CPU v5.*одной темой/);
+    const text = el('conclusionsText').textContent;
+    assert.match(text, /стресс-тест на 120 синтетических запросах.*Разница с CPU v5/);
+    assert.ok(text.includes(el('effect-cpu').querySelector('p').textContent));
+    assert.doesNotMatch(text, /исходного словаря|контрольной выборке/);
   }
 });
 
 test('the main page keeps both goals and their denominators separate', async t => {
   const stress = fixture({ split: 'sets-stress', sets: [49, 48] });
-  const { el } = await openReport(t, fixture(), stress);
+  const { el, copied } = await openReport(t, fixture(), stress);
   assert.equal(el('target').textContent, 'Цель достигнута');
   assert.equal(el('stressTarget').textContent, 'Цель не достигнута');
   assert.match(el('countSummary').textContent, /270 из 300/);
   assert.match(el('stressRows').textContent, /49 \/ 60.*44 \/ 60.*48 \/ 60.*52 \/ 60/);
   assert.match(el('stressSummary').textContent, /12 .*CPU v5 — 8/);
   assert.equal(el('diagnostic').querySelector('a').getAttribute('href'), 'stress.html');
+  assert.equal(el('conclusionsTitle').textContent, 'Для резюме');
+  await el('copy').onclick();
+  assert.deepEqual(copied, [el('conclusionsText').textContent]);
+  assert.match(copied[0], /Разработал.*E5.*BiGRU.*v6.*обучил.*ранжировать/);
+  assert.match(copied[0], /300 синтетических запросов.*90,0% против 71,0% у исходного словаря/);
+  assert.ok(copied[0].includes(el('effect-lexical').querySelector('p').textContent));
+  assert.match(copied[0], /парный бутстрэп по семействам/);
+  assert.doesNotMatch(copied[0], /Для резюме|Скопировать текст|стресс-тест|CPU v5/);
 });
 
 test('offline controls compare each pair, filter examples, paginate and copy only the paragraph', async t => {

@@ -61,7 +61,7 @@ h1 { max-width:20ch; line-height:1.04; margin:34px 0 16px }
   <b>Смысл</b>
   <span class="kicker">Подбор иллюстраций на CPU</span>
   <nav aria-label="Разделы отчёта">
-    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a><a href="#conclusions">Краткие выводы</a>
+    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a><a href="#conclusions">Для резюме</a>
   </nav>
 </header>
 <main>
@@ -170,10 +170,11 @@ el('tradeoff').hidden = false;
 el('tradeoff').innerHTML = '<h3>Как устроен новый метод</h3>' +
   '<p class="method-note">Энкодер E5 вычисляет контекстные представления отдельных токенов. На них модель учится находить подходящие предметы, а градиентный бустинг ранжирует кандидатов. Отдельная двунаправленная сеть BiGRU разбирает роли и запреты. Например, она помогает различить просьбы поставить лампу на фон и исключить её из композиции.</p>' +
   '<p class="note">Чтобы проверить вклад отдельных компонентов, в сравнение включили правила с BiGRU и новую модель без BiGRU. Все методы проверены на одной выборке.</p>';
-const method = chosen === 'cpu' ? 'CPU v5 с E5 и BiGRU' : selected.label;
-el('conclusionsText').textContent = 'Метод «' + method + '» дал ' + pct(total.strict) + ' полностью верных ответов на ' +
-  (finalSample ? 'контрольной ' : '') + 'выборке из ' + total.n + ' синтетических запросов. У исходных правил — ' +
-  pct(runs.lexical.metrics.strict) + '. Разница ' + delta(primary.change) + ' п. п., ' + range(primary);
+const contribution = chosen === 'cpu'
+  ? 'Разработал локальный подбор предметов для редактора иллюстраций (CPU v5). Обучил бустинг отбирать предметы по признакам E5, а BiGRU — распознавать роли и запреты. '
+  : 'Для редактора иллюстраций проверил подбор предметов методом «' + selected.label + '». ';
+const sample = split === 'cpu-challenge' ? 'отдельной диагностической ' : finalSample ? 'контрольной ' : '';
+el('conclusionsText').textContent = contribution + evaluationSummary(sample, 'исходных правил');
 /*CONTROLS*/
 </script>
 </body>

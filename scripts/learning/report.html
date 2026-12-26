@@ -130,7 +130,7 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
 <header>
   <b>Смысл</b>
   <nav aria-label="Разделы отчёта">
-    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a>
+    <a href="#methods">Методы</a><a href="#changes">Сравнение</a><a href="#examples">Запросы</a><a href="#conclusions">Для резюме</a>
   </nav>
 </header>
 <main>
@@ -180,8 +180,8 @@ footer { margin-top:40px; padding-top:18px; border-top:1px solid var(--ink) }
   </section>
   <section id="conclusions" class="panel" aria-labelledby="conclusionsTitle">
     <div class="line">
-      <h2 id="conclusionsTitle">Краткие выводы</h2>
-      <button id="copy" type="button">Скопировать текст</button>
+      <h2 id="conclusionsTitle">Для резюме</h2>
+      <button id="copy" type="button" aria-controls="conclusionsText">Скопировать текст</button>
     </div>
     <p id="conclusionsText"></p>
     <small role="status" id="copyState"></small>
@@ -240,6 +240,14 @@ const range = c => '95%-й интервал от ' + delta(c.interval95[0]) + ' 
 const fraction = (count, n) => n ? count + ' / ' + n : '—';
 const ratio = m => fraction(m.hits, m.n);
 const title = run => escape(run.label);
+function pairedResult(pair, metric = 'Разница') {
+  return metric + ' ' + delta(pair.change) + ' п. п., ' + range(pair) + ' (парный бутстрэп по семействам запросов).';
+}
+function evaluationSummary(sample, baseline) {
+  return 'На ' + sample + 'выборке из ' + total.n + ' синтетических запросов оценил первые ответы до правок. ' +
+    'Полностью верных ответов — ' + pct(total.strict) + ' против ' + pct(runs.lexical.metrics.strict) +
+    ' у ' + baseline + '. ' + pairedResult(primary);
+}
 const locked = split === 'locked' && total.n === 250;
 const accuracy = total.strict >= .9, advantage = primary.interval95[0] > 0;
 const success = locked && accuracy && advantage;
@@ -273,30 +281,12 @@ if (cpu) {
     '<p class="note">Сравнение с CPU — дополнительный анализ. Для основного сравнения с правилами метод выбрали на отдельных 150 запросах.</p>';
 }
 
-const method = chosen === 'review' ? 'E5 с бустингом и выборочной проверкой через Qwen3-8B' : selected.label;
-el('conclusionsText').textContent = 'На ' + (locked ? 'контрольной ' : '') + 'выборке из ' + total.n +
-  ' синтетических запросов доля полностью верных ответов у метода «' + method + '» составила ' +
-  pct(total.strict) + ', у правил — ' + pct(runs.lexical.metrics.strict) + '. Разница ' +
-  delta(primary.change) + ' п. п., ' + range(primary);
+const contribution = chosen === 'review'
+  ? 'В эксперименте для редактора иллюстраций обучил градиентный бустинг на признаках E5 и добавил выборочную проверку подбора через Qwen3-8B. '
+  : 'В эксперименте для редактора иллюстраций проверил подбор предметов методом «' + selected.label + '». ';
+el('conclusionsText').textContent = contribution + evaluationSummary(locked ? 'контрольной ' : '', 'правил');
 
-el('copy').onclick = async () => {
-  const paragraph = el('conclusionsText'), status = el('copyState');
-  status.textContent = '';
-  let copied = false;
-  try {
-    await navigator.clipboard.writeText(paragraph.textContent);
-    copied = true;
-  } catch {
-    // Local file viewers may disallow the Clipboard API. Keep the text selected if both paths fail.
-    const selection = document.getSelection();
-    selection?.selectAllChildren(paragraph);
-    try {
-      copied = selection?.toString() === paragraph.textContent && document.execCommand('copy');
-    } catch { /* Manual copying is still available. */ }
-    if (copied) selection.removeAllRanges();
-  }
-  status.textContent = copied ? 'Текст скопирован' : 'Скопируйте текст вручную с помощью Ctrl+C или ⌘C.';
-};
+el('copy').onclick = /*COPY*/;
 
 function addOption(id, key, label) {
   const option = document.createElement('option');

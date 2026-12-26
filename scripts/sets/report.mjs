@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { objectNames } from '../../server/concepts.mjs';
+import { copyHandler } from '../evaluation/copy.mjs';
 import { categories, judge, pairedDelta, summarize, validateCases } from '../evaluation/metrics.mjs';
 
 function prepare({ chosen, split, hash, cases, runs, comparisons }) {
@@ -92,6 +93,7 @@ export async function renderReport(results, diagnostic, diagnosis) {
     .replace('<!--TABLES-->', () => part('<section id="methods">', '</main>'))
     .replace('/*FORMAT*/', () => part('const categories =', 'const locked ='))
     .replace('/*CONTROLS*/', () => part("el('copy').onclick", '</script>'))
+    .replace('/*COPY*/', () => copyHandler)
     .replace('/*DATA*/', () => data);
 }
 
